@@ -1,21 +1,38 @@
 {
-  "updated_at": "2026-12-29 23:29",
+  "updated_at": "2026-12-29 23:36",
   "channels": [
     {
       "id": "secretos_biblia_es",
       "name": "Secretos de la Biblia",
       "language": "es",
+      "retention_pct": null,
       "platforms": {
-        "youtube": true,
-        "facebook": true,
-        "instagram": true,
-        "tiktok": false
+        "youtube": {
+          "connected": true,
+          "subscribers": 6,
+          "views": 153
+        },
+        "facebook": {
+          "connected": true,
+          "subscribers": 0,
+          "views": 0
+        },
+        "instagram": {
+          "connected": true,
+          "subscribers": 0,
+          "views": 0
+        },
+        "tiktok": {
+          "connected": false,
+          "subscribers": 0,
+          "views": 0
+        }
       },
       "daily": [
         {
           "date": "2026-12-29",
-          "new_views": 148,
-          "cumulative_views": 148,
+          "new_views": 153,
+          "cumulative_views": 153,
           "total_likes": 13,
           "video_count": 2
         }
@@ -24,22 +41,38 @@
         {
           "id": "2026-12-29_1727_el_misterio_de_la_sombra_de_pedr",
           "video_id": "M1wjHWaSwTg",
+          "fb_video_id": "",
+          "slot": "18:00",
           "title": "¡El milagro de la SOMBRA que sanaba! 😱 #biblia #curiosidades #shorts",
           "verse": "Hechos 5:15",
           "format": "curiosidad_biblica",
           "date": "2026-12-29",
-          "views": 143,
-          "likes": 13
+          "views": 148,
+          "likes": 13,
+          "platforms_published": {
+            "youtube": true,
+            "facebook": false,
+            "instagram": false,
+            "tiktok": false
+          }
         },
         {
           "id": "2026-12-29_2101_milagro_panuelos_pablo",
           "video_id": "N1Zwgu6pbRY",
+          "fb_video_id": "2252968812299004",
+          "slot": "22:00",
           "title": "¡El SECRETO de los objetos que SANABAN! 😱 #biblia #curiosidades #shorts",
           "verse": "Hechos 19:11-12",
           "format": "curiosidad_biblica",
           "date": "2026-12-29",
           "views": 5,
-          "likes": 0
+          "likes": 0,
+          "platforms_published": {
+            "youtube": true,
+            "facebook": true,
+            "instagram": true,
+            "tiktok": false
+          }
         }
       ]
     }
