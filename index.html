@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Panel Canales" />
+  <meta name="theme-color" content="#0d0c13" />
+  <title>📊 Panel Multi-Canal · Secretos de la Biblia</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0d0c13;
+      --card: #151420;
+      --card-2: #1c1b2b;
+      --border: #28263b;
+      --text: #f2f2f8;
+      --muted: #9a98b0;
+      --gold: #ffd166;
+      --red: #ff5c6c;
+      --green: #3ddc97;
+      --blue: #58a6ff;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 16px 14px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, #ffd166, #ff8c42);
+      display: grid; place-items: center; font-size: 22px;
+      box-shadow: 0 4px 18px rgba(255, 209, 102, 0.25);
+    }
+    .brand h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.2px; }
+    .brand p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    select, .pill-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+    .pill-btn.active {
+      background: var(--gold);
+      color: #111018;
+      border-color: var(--gold);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 680px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .kpi-value { font-size: 26px; font-weight: 800; margin-top: 6px; }
+    .kpi-sub { font-size: 12px; color: var(--green); margin-top: 4px; font-weight: 600; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-title { font-size: 15px; font-weight: 700; }
+    .chart-box { position: relative; height: 270px; width: 100%; }
+
+    .mon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 680px) {
+      .mon-grid { grid-template-columns: 1fr; }
+    }
+    .mon-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .mon-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
+    .badge {
+      font-size: 11px; padding: 3px 8px; border-radius: 999px; font-weight: 700;
+    }
+    .badge.ok { background: rgba(61, 220, 151, 0.16); color: var(--green); }
+    .badge.pending { background: rgba(255, 209, 102, 0.16); color: var(--gold); }
+    .bar-bg {
+      height: 8px; background: #262438; border-radius: 999px; overflow: hidden; margin: 9px 0 6px;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--red)); }
+    .mon-desc { font-size: 11.5px; color: var(--muted); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left; color: var(--muted); font-size: 11px; text-transform: uppercase;
+      padding: 8px 6px; border-bottom: 1px solid var(--border);
+    }
+    td { padding: 10px 6px; border-bottom: 1px solid rgba(40, 38, 59, 0.6); vertical-align: middle; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+    .vid-link { color: var(--text); text-decoration: none; font-weight: 600; display: block; }
+    .vid-link:hover { color: var(--gold); }
+    .vid-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .tag-pill {
+      display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 999px;
+      background: rgba(255, 209, 102, 0.14); color: var(--gold); margin-right: 4px;
+    }
+    footer {
+      text-align: center; color: var(--muted); font-size: 11.5px; margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">📖</div>
+        <div>
+          <h1 id="app-title">Panel Multi-Canal</h1>
+          <p id="updated-at">Cargando datos en tiempo real...</p>
+        </div>
+      </div>
+      <div class="controls">
+        <select id="channel-select"></select>
+        <button class="pill-btn active" data-range="7">7 días</button>
+        <button class="pill-btn" data-range="30">30 días</button>
+        <button class="pill-btn" data-range="90">Todo</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Visitas acumuladas</div>
+        <div class="kpi-value" id="kpi-total" style="color: var(--red);">0</div>
+        <div class="kpi-sub" id="kpi-today">+0 hoy</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Likes totales</div>
+        <div class="kpi-value" id="kpi-likes" style="color: var(--gold);">0</div>
+        <div class="kpi-sub" id="kpi-ratio">Interacción activa</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Vídeos publicados</div>
+        <div class="kpi-value" id="kpi-videos">0</div>
+        <div class="kpi-sub">4× al día automático</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Récord en 1 vídeo</div>
+        <div class="kpi-value" id="kpi-best" style="color: var(--green);">0</div>
+        <div class="kpi-sub" id="kpi-best-label">Top #1</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">📈 Visitas acumuladas y nuevas por día</div>
+        <div style="font-size: 12px; color: var(--muted);">
+          <span style="color: #7c7a98;">■</span> Nuevas/día &nbsp;&nbsp;
+          <span style="color: var(--red);">━</span> Acumuladas
+        </div>
+      </div>
+      <div class="chart-box">
+        <canvas id="viewsChart"></canvas>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">💰 Estado y progreso de monetización (4 plataformas)</div>
+      </div>
+      <div class="mon-grid" id="monetization-grid"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">📅 Evolución día a día</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th class="num">Visitas acumuladas</th>
+            <th class="num">Nuevas ese día</th>
+            <th class="num">Likes</th>
+          </tr>
+        </thead>
+        <tbody id="daily-tbody"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">🏆 Top Vídeos (ordenadas por vistas y likes)</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Vídeo / Versículo</th>
+            <th class="num">Vistas</th>
+            <th class="num">Likes</th>
+          </tr>
+        </thead>
+        <tbody id="videos-tbody"></tbody>
+      </table>
+    </section>
+
+    <footer>
+      Actualizado automáticamente desde la nube (09:00, 10:00, 14:00, 18:00 y 22:00 CET) · Añádelo a tu pantalla de inicio en iPhone/Mac.
+    </footer>
+  </div>
+
+  <script>
+    let DATA = null;
+    let currentChannel = "all";
+    let currentRange = 7;
+    let chartInstance = null;
+
+    const fmt = (n) => Number(n || 0).toLocaleString("es-ES");
+    const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+    function fmtDate(iso) {
+      if (!iso) return "";
+      const [y, m, d] = iso.split("-").map(Number);
+      return `${d} ${MONTHS[(m || 1) - 1]}`;
+    }
+
+    function getSelectedChannels() {
+      if (!DATA || !DATA.channels) return [];
+      if (currentChannel === "all") return DATA.channels;
+      return DATA.channels.filter((c) => c.id === currentChannel);
+    }
+
+    function render() {
+      const channels = getSelectedChannels();
+      if (!channels.length) return;
+
+      // Combine daily series by date across selected channels
+      const dailyMap = {};
+      const allVideos = [];
+      let totalLikes = 0;
+
+      channels.forEach((ch) => {
+        (ch.daily || []).forEach((d) => {
+          if (!dailyMap[d.date]) {
+            dailyMap[d.date] = { date: d.date, new_views: 0, cumulative_views: 0, total_likes: 0 };
+          }
+          dailyMap[d.date].new_views += d.new_views || 0;
+          dailyMap[d.date].cumulative_views += d.cumulative_views || 0;
+          dailyMap[d.date].total_likes += d.total_likes || 0;
+        });
+        (ch.videos || []).forEach((v) => {
+          allVideos.push({ ...v, channel_name: ch.name });
+          totalLikes += v.likes || 0;
+        });
+      });
+
+      const dailySorted = Object.values(dailyMap).sort((a, b) => a.date.localeCompare(b.date));
+      const latest = dailySorted[dailySorted.length - 1] || { new_views: 0, cumulative_views: 0, total_likes: 0 };
+      allVideos.sort((a, b) => (b.views + b.likes * 25) - (a.views + a.likes * 25));
+
+      const totalViews = Math.max(
+        latest.cumulative_views || 0,
+        allVideos.reduce((acc, v) => acc + (v.views || 0), 0)
+      );
+
+      document.getElementById("kpi-total").textContent = fmt(totalViews);
+      document.getElementById("kpi-today").textContent = `+${fmt(latest.new_views)} hoy`;
+      document.getElementById("kpi-likes").textContent = fmt(Math.max(totalLikes, latest.total_likes || 0));
+      document.getElementById("kpi-videos").textContent = fmt(allVideos.length);
+      document.getElementById("kpi-best").textContent = fmt(allVideos[0]?.views || 0);
+      document.getElementById("kpi-best-label").textContent = allVideos[0]?.verse || "Top #1";
+
+      // Chart data (pad to currentRange if <= 30)
+      const slice = dailySorted.slice(-currentRange);
+      const labels = slice.map((d) => fmtDate(d.date));
+      const newVals = slice.map((d) => d.new_views || 0);
+      const cumVals = slice.map((d) => d.cumulative_views || 0);
+
+      if (chartInstance) chartInstance.destroy();
+      const ctx = document.getElementById("viewsChart").getContext("2d");
+      chartInstance = new Chart(ctx, {
+        data: {
+          labels: labels.length ? labels : ["Hoy"],
+          datasets: [
+            {
+              type: "bar",
+              label: "Vistas nuevas",
+              data: newVals.length ? newVals : [0],
+              backgroundColor: "rgba(124, 122, 152, 0.72)",
+              borderColor: "#9a98b0",
+              borderWidth: 1,
+              borderRadius: 6,
+              yAxisID: "y",
+              order: 2,
+            },
+            {
+              type: "line",
+              label: "Vistas acumuladas",
+              data: cumVals.length ? cumVals : [0],
+              borderColor: "#ff5c6c",
+              backgroundColor: "rgba(255, 92, 108, 0.14)",
+              borderWidth: 3,
+              pointRadius: 4,
+              pointBackgroundColor: "#ff5c6c",
+              tension: 0.25,
+              yAxisID: "y1",
+              order: 1,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: "#1c1b2b",
+              titleColor: "#ffd166",
+              bodyColor: "#f2f2f8",
+              borderColor: "#28263b",
+              borderWidth: 1,
+            },
+          },
+          scales: {
+            x: { ticks: { color: "#9a98b0" }, grid: { display: false } },
+            y: {
+              position: "left",
+              beginAtZero: true,
+              ticks: { color: "#9a98b0" },
+              grid: { color: "rgba(40, 38, 59, 0.8)" },
+            },
+            y1: {
+              position: "right",
+              beginAtZero: true,
+              ticks: { color: "#ff5c6c" },
+              grid: { display: false },
+            },
+          },
+        },
+      });
+
+      // Monetization progress cards
+      const primary = channels[0];
+      const ytPct = Math.min(100, (totalViews / 3000000) * 100);
+      const ttPct = Math.min(100, (totalViews / 100000) * 100);
+      const platforms = primary.platforms || {
+        youtube: true,
+        facebook: true,
+        instagram: true,
+        tiktok: false,
+      };
+      const monHtml = `
+        <div class="mon-item">
+          <div class="mon-top">
+            <span>▶ YouTube Shorts</span>
+            <span class="badge ${platforms.youtube ? "ok" : "pending"}">${platforms.youtube ? "Automático 24/7" : "Pendiente"}</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${Math.max(2, ytPct)}%"></div></div>
+          <div class="mon-desc">${fmt(totalViews)} / 3.000.000 vistas (Fan Funding) · Meta Full: 10M (90 días)</div>
+        </div>
+        <div class="mon-item">
+          <div class="mon-top">
+            <span>🎵 TikTok (>62s listo)</span>
+            <span class="badge ${platforms.tiktok ? "ok" : "pending"}">${platforms.tiktok ? "Automático 24/7" : "Conectar mañana"}</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${Math.max(2, ttPct)}%"></div></div>
+          <div class="mon-desc">Meta: 10.000 seguidores + 100.000 vistas (30d) · Vídeos >62s ya activos ✅</div>
+        </div>
+        <div class="mon-item">
+          <div class="mon-top">
+            <span>📘 Facebook Reels</span>
+            <span class="badge ${platforms.facebook ? "ok" : "pending"}">${platforms.facebook ? "Automático 24/7" : "Pendiente"}</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, Math.max(8, allVideos.length * 5))}%"></div></div>
+          <div class="mon-desc">Página Secretosdelabiblia · Meta Content Monetization por constancia</div>
+        </div>
+        <div class="mon-item">
+          <div class="mon-top">
+            <span>📸 Instagram Reels</span>
+            <span class="badge ${platforms.instagram ? "ok" : "pending"}">${platforms.instagram ? "Automático 24/7" : "Pendiente"}</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, Math.max(8, allVideos.length * 5))}%"></div></div>
+          <div class="mon-desc">@secretosdelabiblia_es · Subida directa + sin marcas de agua ✅</div>
+        </div>
+      `;
+      document.getElementById("monetization-grid").innerHTML = monHtml;
+
+      // Daily table (most recent first)
+      const dailyRows = [...slice].reverse().map((d) => `
+        <tr>
+          <td>${fmtDate(d.date)} <span style="color:var(--muted);font-size:11px;">(${d.date})</span></td>
+          <td class="num" style="color:var(--red);">${fmt(d.cumulative_views)}</td>
+          <td class="num" style="color:var(--green);">+${fmt(d.new_views)}</td>
+          <td class="num" style="color:var(--gold);">${fmt(d.total_likes)}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="4" style="color:var(--muted);text-align:center;">Sin datos diarios todavía</td></tr>`;
+      document.getElementById("daily-tbody").innerHTML = dailyRows;
+
+      // Top videos table
+      const videoRows = allVideos.slice(0, 20).map((v, i) => {
+        const url = v.video_id ? `https://www.youtube.com/shorts/${v.video_id}` : "#";
+        const badgeTxt = v.format === "mensaje_de_dios" ? "Mensaje de Dios" : "Dato Bíblico";
+        return `
+          <tr>
+            <td style="color:var(--gold);font-weight:800;">#${i + 1}</td>
+            <td>
+              <a class="vid-link" href="${url}" target="_blank" rel="noopener">${v.title || v.id}</a>
+              <div class="vid-meta">
+                <span class="tag-pill">${badgeTxt}</span>
+                ${v.verse ? `<span>📖 ${v.verse}</span> · ` : ""}
+                <span>${v.date || ""}</span>
+              </div>
+            </td>
+            <td class="num">${fmt(v.views)}</td>
+            <td class="num" style="color:var(--gold);">${fmt(v.likes)}</td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="4" style="color:var(--muted);text-align:center;">Aún no hay vídeos publicados</td></tr>`;
+      document.getElementById("videos-tbody").innerHTML = videoRows;
+    }
+
+    async function init() {
+      try {
+        const res = await fetch(`./stats.json?t=${Date.now()}`);
+        DATA = await res.json();
+        document.getElementById("updated-at").textContent = `Actualizado: ${DATA.updated_at || "ahora"}`;
+
+        const sel = document.getElementById("channel-select");
+        sel.innerHTML = `<option value="all">🌐 Todos los canales (${DATA.channels.length})</option>` +
+          DATA.channels.map((c) => `<option value="${c.id}">📖 ${c.name}</option>`).join("");
+        sel.addEventListener("change", (e) => {
+          currentChannel = e.target.value;
+          render();
+        });
+
+        document.querySelectorAll(".pill-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".pill-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentRange = Number(btn.dataset.range);
+            render();
+          });
+        });
+
+        render();
+      } catch (err) {
+        document.getElementById("updated-at").textContent = "Error cargando stats.json";
+      }
+    }
+    init();
+  </script>
+</body>
+</html>
