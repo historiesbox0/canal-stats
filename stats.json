@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29 23:36",
+  "updated_at": "2026-12-29 23:40",
   "channels": [
     {
       "id": "secretos_biblia_es",
@@ -10,7 +10,7 @@
         "youtube": {
           "connected": true,
           "subscribers": 6,
-          "views": 153
+          "views": 154
         },
         "facebook": {
           "connected": true,
@@ -31,8 +31,8 @@
       "daily": [
         {
           "date": "2026-12-29",
-          "new_views": 153,
-          "cumulative_views": 153,
+          "new_views": 154,
+          "cumulative_views": 154,
           "total_likes": 13,
           "video_count": 2
         }
@@ -47,7 +47,7 @@
           "verse": "Hechos 5:15",
           "format": "curiosidad_biblica",
           "date": "2026-12-29",
-          "views": 148,
+          "views": 149,
           "likes": 13,
           "platforms_published": {
             "youtube": true,
