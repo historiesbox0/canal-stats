@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 21:22 CET",
+  "updated_at": "2026-12-30 21:23 CET",
   "channels": [
     {
       "id": "secretos_biblia_es",
@@ -94,7 +94,7 @@
       "platforms": {
         "youtube": {
           "connected": true,
-          "subscribers": 145,
+          "subscribers": 147,
           "views": 1070,
           "retention_pct": 72.7
         },
