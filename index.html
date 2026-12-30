@@ -141,6 +141,15 @@
     .bar-bg { height: 8px; background: var(--track); border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; background: var(--primary); }
     .bar-fill.green { background: var(--green); }
+    .bar-fill.gold { background: var(--gold); }
+    .bar-fill.red { background: #ef4444; }
+    .bench-wrap { position: relative; height: 10px; background: var(--track); border-radius: 999px; overflow: visible; }
+    .bench-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+    .bench-mark {
+      position: absolute; top: -4px; bottom: -4px; width: 2px;
+      background: var(--gold); border-radius: 2px; pointer-events: none;
+    }
+    .bench-note { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 5px; }
     .empty-state {
       background: var(--card-2); border: 1px dashed var(--border);
       border-radius: 12px; padding: 18px 14px; text-align: center;
@@ -339,6 +348,14 @@
             <div><strong id="ret-leave" style="color:var(--muted);">—</strong><span>Deslizan / se van</span></div>
           </div>
         </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">🎯 Termómetro de salto viral (Tú vs. Meta 10k+)</div>
+          <span class="card-sub"><span style="color:var(--gold);">┃</span> Línea dorada = meta viral</span>
+        </div>
+        <div id="viral-benchmarks"></div>
       </section>
     </main>
 
@@ -776,6 +793,62 @@
         },
         options: { responsive: true, maintainAspectRatio: false, cutout: "74%", plugins: { legend: { display: false } } },
       });
+
+      // VIRAL BENCHMARK THERMOMETER (Interaction %, Sub Conversion %, Instant Swipe-away %)
+      const totalSubsAll = plat.youtube.subs + plat.facebook.subs + plat.instagram.subs + plat.tiktok.subs;
+      const engNum = grandTotal > 0 ? Number((((totalLikes + totalComments) / grandTotal) * 100).toFixed(1)) : 0;
+      const subConvNum = grandTotal > 0 ? Number(((totalSubsAll / grandTotal) * 100).toFixed(2)) : 0;
+      const swipeNum = hasRet ? leave : null;
+
+      // Scale bars cleanly: Interaction (0..25%, target 5%), Sub Conv (0..10%, target 0.5%), Swipe-away (0..100%, max limit 35%)
+      const engWidth = Math.min(100, (engNum / 25) * 100);
+      const engMark = (5 / 25) * 100;
+      const subWidth = Math.min(100, (subConvNum / 10) * 100);
+      const subMark = (0.5 / 10) * 100;
+      const swipeWidth = swipeNum !== null ? Math.min(100, swipeNum) : 0;
+      const swipeMark = 35;
+      const swipeColor = swipeNum === null ? "primary" : (swipeNum <= 30 ? "green" : (swipeNum <= 35 ? "gold" : "red"));
+      const swipeStatus = swipeNum === null
+        ? "Esperando dato 24–48h"
+        : (swipeNum <= 30 ? "Zona viral (≤30%)" : (swipeNum <= 35 ? "En el límite (≤35%)" : "Alerta (>35% deslizan)"));
+
+      document.getElementById("viral-benchmarks").innerHTML = `
+        <div class="metric-row" style="margin-bottom:16px;">
+          <div class="metric-head">
+            <span>Interacción (Likes + Comentarios)</span>
+            <strong style="color:${engNum >= 5 ? "var(--green)" : "var(--gold)"};">${engNum}% &nbsp;·&nbsp; Meta ≥ 5%</strong>
+          </div>
+          <div class="bench-wrap">
+            <div class="bench-fill ${engNum >= 5 ? "green" : "gold"}" style="width:${Math.max(engNum > 0 ? 4 : 0, engWidth)}%"></div>
+            <div class="bench-mark" style="left:${engMark}%" title="Meta viral: 5%"></div>
+          </div>
+          <div class="bench-note"><span>0%</span><span>${engNum >= 5 ? "Superas la meta viral (" + (engNum / 5).toFixed(1) + "×)" : "Sigue subiendo hacia el 5%"}</span><span>25%+</span></div>
+        </div>
+
+        <div class="metric-row" style="margin-bottom:16px;">
+          <div class="metric-head">
+            <span>Conversión a suscriptor (${fmt(totalSubsAll)} subs)</span>
+            <strong style="color:${subConvNum >= 0.5 ? "var(--green)" : "var(--gold)"};">${subConvNum}% &nbsp;·&nbsp; Meta ≥ 0,5%</strong>
+          </div>
+          <div class="bench-wrap">
+            <div class="bench-fill ${subConvNum >= 0.5 ? "green" : "gold"}" style="width:${Math.max(subConvNum > 0 ? 4 : 0, subWidth)}%"></div>
+            <div class="bench-mark" style="left:${subMark}%" title="Meta viral: 0,5%"></div>
+          </div>
+          <div class="bench-note"><span>0%</span><span>${subConvNum >= 0.5 ? "Conversión brutal (" + (subConvNum / 0.5).toFixed(1) + "× la media)" : "Meta viral: 0,5% de las vistas"}</span><span>10%+</span></div>
+        </div>
+
+        <div class="metric-row">
+          <div class="metric-head">
+            <span>Deslizan / se van (límite máximo 35%)</span>
+            <strong style="color:${swipeColor === "green" ? "var(--green)" : (swipeColor === "red" ? "#ef4444" : "var(--gold)")};">${swipeNum !== null ? swipeNum + "%" : "—"} &nbsp;·&nbsp; ${swipeStatus}</strong>
+          </div>
+          <div class="bench-wrap">
+            <div class="bench-fill ${swipeColor}" style="width:${swipeWidth}%"></div>
+            <div class="bench-mark" style="left:${swipeMark}%" title="Límite máximo: 35%"></div>
+          </div>
+          <div class="bench-note"><span>0% (mejor)</span><span>Si supera el 35%, hay que reforzar el gancho del segundo 0</span><span>100%</span></div>
+        </div>
+      `;
 
       // SCREEN 2: AUDIENCE
       renderAudience(channels);
