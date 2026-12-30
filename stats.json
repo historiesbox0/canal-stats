@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 09:14",
+  "updated_at": "2026-12-30 09:20",
   "channels": [
     {
       "id": "secretos_biblia_es",
@@ -12,23 +12,27 @@
       "platforms": {
         "youtube": {
           "connected": true,
-          "subscribers": 0,
-          "views": 177
+          "subscribers": 6,
+          "views": 177,
+          "retention_pct": null
         },
         "facebook": {
           "connected": true,
           "subscribers": 0,
-          "views": 0
+          "views": 0,
+          "retention_pct": null
         },
         "instagram": {
           "connected": true,
           "subscribers": 0,
-          "views": 0
+          "views": 0,
+          "retention_pct": null
         },
         "tiktok": {
           "connected": false,
           "subscribers": 0,
-          "views": 0
+          "views": 0,
+          "retention_pct": null
         }
       },
       "daily": [
