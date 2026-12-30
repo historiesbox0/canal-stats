@@ -2,30 +2,6 @@
   "updated_at": "2026-12-30 21:37 CET",
   "pending_comments": [
     {
-      "id": "Ugxp-SvowmjBq_JnEv14AaABAg",
-      "platform": "youtube",
-      "video_id": "k6tnFy3lHf4",
-      "video_title": "¡El MENSAJE de Jesús para ti HOY! 😱 #biblia #fe #shorts",
-      "verse": "",
-      "parent_id": "Ugxp-SvowmjBq_JnEv14AaABAg",
-      "author": "@silantro-u6x",
-      "comment_text": "Amén",
-      "suggested_reply": "Bendiciones para tu vida. Me encantaría saber, ¿cuál es ese versículo de la Biblia",
-      "published_at": "2026-12-30 20:36"
-    },
-    {
-      "id": "UgwF3RKYX_JAbYI18oZ4AaABAg",
-      "platform": "youtube",
-      "video_id": "k6tnFy3lHf4",
-      "video_title": "¡El MENSAJE de Jesús para ti HOY! 😱 #biblia #fe #shorts",
-      "verse": "",
-      "parent_id": "UgwF3RKYX_JAbYI18oZ4AaABAg",
-      "author": "@LeonardoLorente",
-      "comment_text": "❤❤amne❤❤❤❤",
-      "suggested_reply": "¡Amén, Leonardo! Qué bueno verte por aquí. ¿Desde qué país nos acompañas hoy? ❤️",
-      "published_at": "2026-12-30 20:34"
-    },
-    {
       "id": "UgyRsV69tlJJgisZ1Q94AaABAg",
       "platform": "youtube",
       "video_id": "k6tnFy3lHf4",
@@ -192,7 +168,7 @@
       "platforms": {
         "youtube": {
           "connected": true,
-          "subscribers": 155,
+          "subscribers": 156,
           "views": 1073,
           "retention_pct": 72.7
         },
