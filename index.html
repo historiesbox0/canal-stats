@@ -6,141 +6,150 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Panel Canales" />
-  <meta name="theme-color" content="#0d0c13" />
-  <title>📊 Panel Analítico Multi-Canal · Secretos de la Biblia</title>
+  <meta name="theme-color" content="#0c0c12" />
+  <title>Panel Analítico · Secretos de la Biblia</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #0d0c13;
-      --card: #151420;
-      --card-2: #1c1b2b;
-      --border: #28263b;
-      --text: #f2f2f8;
-      --muted: #9a98b0;
-      --gold: #ffd166;
-      --red: #ff5c6c;
-      --green: #3ddc97;
-      --blue: #4ea8ff;
-      --purple: #d946ef;
-      --tt: #25f4ee;
+      --bg: #0c0c12;
+      --card: #14141f;
+      --card-2: #1b1b29;
+      --border: #26263a;
+      --text: #f4f4fa;
+      --muted: #8e8ea8;
+      --primary: #6366f1;     /* Unified clean indigo for ALL bar charts */
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --gold: #f59e0b;        /* Unified clean gold for cumulative line & highlights */
+      --green: #22c55e;       /* Unified clean green ONLY for positive retention / active */
+      --track: #26263a;       /* Unified neutral track for remaining / swipe-away */
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 16px 14px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      padding: 18px 14px 56px;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 1000px; margin: 0 auto; }
+    .wrap { max-width: 1020px; margin: 0 auto; }
+
+    /* Header & Global Filter Bar (Vercel / Metricool style) */
     header {
       display: flex; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; gap: 12px; margin-bottom: 18px;
+      justify-content: space-between; gap: 14px; margin-bottom: 14px;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-icon {
-      width: 44px; height: 44px; border-radius: 12px;
-      background: linear-gradient(135deg, #ffd166, #ff8c42);
-      display: grid; place-items: center; font-size: 22px;
-      box-shadow: 0 4px 18px rgba(255, 209, 102, 0.25);
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      display: grid; place-items: center; font-size: 20px;
     }
-    .brand h1 { font-size: 19px; font-weight: 800; }
+    .brand h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
     .brand p { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    select, .pill-btn {
-      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+    .top-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    select, .btn {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
       border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 600;
-      cursor: pointer; outline: none;
+      cursor: pointer; outline: none; transition: all 0.15s ease;
     }
-    .pill-btn.active { background: var(--gold); color: #111018; border-color: var(--gold); }
+    .btn:hover, select:hover { border-color: var(--primary); }
+    .btn.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
 
-    .kpi-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px;
+    /* Global Platform Selector Bar */
+    .plat-bar {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 8px 10px; margin-bottom: 16px;
     }
-    @media (max-width: 600px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .plat-tab {
+      background: transparent; color: var(--muted); border: 1px solid transparent;
+      border-radius: 10px; padding: 7px 13px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .plat-tab:hover { color: var(--text); background: var(--card-2); }
+    .plat-tab.active {
+      background: var(--primary-soft); color: var(--text); border-color: var(--primary);
+    }
+    .plat-pct { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .plat-tab.active .plat-pct { color: #a5b4fc; }
+
+    /* 3 Clean KPIs */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px;
+    }
+    @media (max-width: 640px) { .kpi-grid { grid-template-columns: 1fr; } }
     .kpi {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px 16px;
+      border-radius: 16px; padding: 16px 18px;
     }
-    .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-    .kpi-value { font-size: 26px; font-weight: 800; margin-top: 6px; }
-    .kpi-sub { font-size: 12px; color: var(--green); margin-top: 4px; font-weight: 600; }
+    .kpi-label { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+    .kpi-value { font-size: 30px; font-weight: 800; margin-top: 6px; letter-spacing: -0.5px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .kpi-sub strong { color: var(--green); }
 
-    .two-col {
-      display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; margin-bottom: 16px;
-    }
-    .two-col-eq {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;
-    }
-    @media (max-width: 780px) { .two-col, .two-col-eq { grid-template-columns: 1fr; } }
+    .row-main { display: grid; grid-template-columns: 1.65fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .row-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    @media (max-width: 780px) { .row-main, .row-eq { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 16px; margin-bottom: 16px;
+      border-radius: 16px; padding: 18px; margin-bottom: 16px;
     }
-    .two-col .card, .two-col-eq .card { margin-bottom: 0; }
+    .row-main .card, .row-eq .card { margin-bottom: 0; }
     .card-head {
       display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
     }
-    .card-title { font-size: 15px; font-weight: 700; }
+    .card-title { font-size: 14.5px; font-weight: 700; }
+    .card-sub { font-size: 12px; color: var(--muted); }
     .chart-box { position: relative; height: 255px; width: 100%; }
-    .chart-box-sm { position: relative; height: 210px; width: 100%; }
+    .chart-box-sm { position: relative; height: 205px; width: 100%; }
 
-    .plat-strip { margin-bottom: 14px; }
-    .plat-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; font-size: 12px; font-weight: 700; }
-    .plat-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--card-2); border: 1px solid var(--border);
-      padding: 5px 11px; border-radius: 999px; cursor: pointer;
-      transition: all 0.18s ease; user-select: none;
+    /* Center-number Donut for Retention */
+    .donut-wrap { position: relative; height: 185px; width: 100%; display: grid; place-items: center; }
+    .donut-center {
+      position: absolute; text-align: center; pointer-events: none;
     }
-    .plat-pill:hover { border-color: var(--gold); }
-    .plat-pill.selected {
-      background: rgba(255, 209, 102, 0.18);
-      border-color: var(--gold);
-      box-shadow: 0 0 0 1px rgba(255, 209, 102, 0.35);
+    .donut-center strong { font-size: 28px; font-weight: 800; display: block; color: var(--green); }
+    .donut-center span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .ret-legend {
+      display: flex; justify-content: space-around; margin-top: 10px;
+      padding-top: 10px; border-top: 1px solid var(--border); font-size: 12.5px;
     }
-    .share-bar { display: flex; height: 10px; width: 100%; border-radius: 999px; overflow: hidden; background: #262438; }
-    .share-seg { height: 100%; transition: width 0.35s ease; }
+    .ret-legend div { text-align: center; }
+    .ret-legend strong { display: block; font-size: 16px; }
+    .ret-legend span { font-size: 11px; color: var(--muted); }
 
-    .badge { font-size: 11px; padding: 3px 8px; border-radius: 999px; font-weight: 700; }
-    .badge.ok { background: rgba(61, 220, 151, 0.16); color: var(--green); }
-    .badge.pending { background: rgba(255, 209, 102, 0.16); color: var(--gold); }
-    .badge.warn { background: rgba(255, 92, 108, 0.16); color: var(--red); }
+    .badge { font-size: 11px; padding: 3px 9px; border-radius: 999px; font-weight: 700; }
+    .badge.ok { background: rgba(34, 197, 94, 0.14); color: var(--green); }
+    .badge.pending { background: rgba(245, 158, 11, 0.14); color: var(--gold); }
 
-    .diag-list { display: flex; flex-direction: column; gap: 10px; }
-    .diag-item {
-      background: var(--card-2); border-left: 4px solid var(--gold);
-      border-radius: 10px; padding: 11px 13px; font-size: 13px; line-height: 1.45;
-    }
-    .diag-item.good { border-left-color: var(--green); }
-    .diag-item.alert { border-left-color: var(--red); }
-
+    /* A/B Format Boxes */
     .ab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .ab-box {
       background: var(--card-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px;
+      border-radius: 12px; padding: 14px;
     }
-    .ab-box h4 { font-size: 12.5px; color: var(--gold); margin-bottom: 6px; }
-    .ab-big { font-size: 22px; font-weight: 800; }
-    .ab-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+    .ab-box h4 { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+    .ab-big { font-size: 24px; font-weight: 800; }
+    .ab-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
-    .mon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    /* Monetization */
+    .mon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     @media (max-width: 680px) { .mon-grid { grid-template-columns: 1fr; } }
     .mon-item {
       background: var(--card-2); border: 1px solid var(--border);
       border-radius: 12px; padding: 14px;
     }
-    .mon-top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 800; margin-bottom: 10px; }
+    .mon-top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 700; margin-bottom: 10px; }
     .metric-row { margin-bottom: 9px; }
     .metric-row:last-child { margin-bottom: 0; }
     .metric-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
     .metric-head span:first-child { color: var(--muted); }
-    .metric-head strong { color: var(--text); font-variant-numeric: tabular-nums; }
-    .bar-bg { height: 7px; background: #262438; border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--red)); }
+    .metric-head strong { font-variant-numeric: tabular-nums; }
+    .bar-bg { height: 7px; background: var(--track); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--primary); }
     .mon-note { font-size: 11px; color: var(--muted); margin-top: 8px; }
 
     /* Calendar */
@@ -153,39 +162,29 @@
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .cal-day.empty { background: transparent; border-color: transparent; }
-    .cal-day.today { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(255,209,102,0.35); }
-    .cal-num { font-size: 12px; font-weight: 800; color: var(--muted); display: flex; justify-content: space-between; }
-    .cal-day.today .cal-num { color: var(--gold); }
+    .cal-day.today { border-color: var(--primary); box-shadow: 0 0 0 1px rgba(99,102,241,0.4); }
+    .cal-num { font-size: 12px; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; }
+    .cal-day.today .cal-num { color: var(--text); }
     .cal-slots { display: flex; flex-direction: column; gap: 3px; margin-top: 4px; }
     .slot-line {
       display: flex; align-items: center; justify-content: space-between;
-      font-size: 9.5px; color: var(--muted); background: rgba(13,12,19,0.55);
+      font-size: 9.5px; color: var(--muted); background: rgba(12,12,18,0.55);
       border-radius: 5px; padding: 2px 4px;
     }
     .dots { display: flex; gap: 3px; }
-    .dot { width: 6px; height: 6px; border-radius: 50%; background: #33314a; }
-    .dot.yt { background: #ff4d4f; }
-    .dot.fb { background: #4ea8ff; }
-    .dot.ig { background: #d946ef; }
-    .dot.tt { background: #25f4ee; }
-    .cal-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); margin-top: 10px; }
-    .cal-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #33334a; }
+    .dot.on { background: var(--green); }
+    .cal-legend { font-size: 11.5px; color: var(--muted); margin-top: 10px; }
 
-    .ret-stats { display: flex; justify-content: space-around; margin-top: 8px; text-align: center; }
-    .ret-box strong { font-size: 18px; display: block; }
-    .ret-box span { font-size: 11px; color: var(--muted); }
-    .ret-plat-list { display: flex; flex-direction: column; gap: 7px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
-    .ret-plat-row { display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; }
-    .ret-plat-head { display: flex; justify-content: space-between; align-items: center; }
-
+    /* Table */
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th { text-align: left; color: var(--muted); font-size: 11px; text-transform: uppercase; padding: 8px 6px; border-bottom: 1px solid var(--border); }
-    td { padding: 10px 6px; border-bottom: 1px solid rgba(40, 38, 59, 0.6); vertical-align: middle; }
+    td { padding: 10px 6px; border-bottom: 1px solid rgba(38, 38, 58, 0.7); vertical-align: middle; }
     .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
     .vid-link { color: var(--text); text-decoration: none; font-weight: 600; display: block; }
-    .vid-link:hover { color: var(--gold); }
+    .vid-link:hover { color: #a5b4fc; }
     .vid-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .tag-pill { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 999px; background: rgba(255, 209, 102, 0.14); color: var(--gold); margin-right: 4px; }
+    .tag-pill { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 999px; background: var(--primary-soft); color: #a5b4fc; margin-right: 4px; }
     footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top: 14px; }
   </style>
 </head>
@@ -196,71 +195,81 @@
         <div class="brand-icon">📖</div>
         <div>
           <h1>Panel Analítico Multi-Canal</h1>
-          <p id="updated-at">Cargando datos en tiempo real...</p>
+          <p id="updated-at">Cargando datos...</p>
         </div>
       </div>
-      <div class="controls">
+      <div class="top-controls">
         <select id="channel-select"></select>
-        <button class="pill-btn active" data-range="7">7 días</button>
-        <button class="pill-btn" data-range="30">30 días</button>
-        <button class="pill-btn" data-range="9999">Todo</button>
+        <button class="btn active" data-range="7">7 días</button>
+        <button class="btn" data-range="30">30 días</button>
+        <button class="btn" data-range="9999">Todo</button>
       </div>
     </header>
 
+    <!-- Global Platform Filter Bar (keeps consistent colors across the entire app) -->
+    <nav class="plat-bar" id="plat-bar"></nav>
+
     <section class="kpi-grid">
       <div class="kpi">
-        <div class="kpi-label">Visitas acumuladas</div>
-        <div class="kpi-value" id="kpi-total" style="color: var(--red);">0</div>
-        <div class="kpi-sub" id="kpi-today">+0 hoy</div>
+        <div class="kpi-label">Visitas totales del canal</div>
+        <div class="kpi-value" id="kpi-total">0</div>
+        <div class="kpi-sub" id="kpi-today"><strong>+0 hoy</strong> · Suma de todos los vídeos</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">Tasa de Interacción</div>
+        <div class="kpi-label">Tasa de interacción</div>
         <div class="kpi-value" id="kpi-eng" style="color: var(--green);">0%</div>
         <div class="kpi-sub" id="kpi-likes-sub">0 likes totales</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Media por vídeo</div>
-        <div class="kpi-value" id="kpi-avg" style="color: var(--gold);">0</div>
+        <div class="kpi-value" id="kpi-avg">0</div>
         <div class="kpi-sub" id="kpi-videos-sub">0 vídeos publicados</div>
       </div>
     </section>
 
-    <section class="two-col">
+    <section class="row-main">
       <div class="card">
         <div class="card-head">
-          <div class="card-title" id="main-chart-title">📈 Visitas y % por plataforma (Últimos 7 días)</div>
-          <div style="font-size: 11.5px; color: var(--muted);"><span style="color: var(--gold);">━</span> Acumuladas</div>
-        </div>
-        <div class="plat-strip">
-          <div class="plat-pills" id="plat-pills"></div>
+          <div class="card-title" id="main-chart-title">📈 Evolución de visitas</div>
+          <div class="card-sub">
+            <span style="color: var(--primary);">■</span> Nuevas/día &nbsp;&nbsp;
+            <span style="color: var(--gold);">━</span> Acumuladas
+          </div>
         </div>
         <div class="chart-box"><canvas id="viewsChart"></canvas></div>
       </div>
 
       <div class="card">
         <div class="card-head">
-          <div class="card-title">👀 Retención (4 plataformas)</div>
+          <div class="card-title" id="ret-title">👀 Retención (Total 4 redes)</div>
           <span class="badge ok" id="ret-badge">Automático</span>
         </div>
-        <div class="chart-box-sm" style="height:155px;"><canvas id="retentionChart"></canvas></div>
-        <div class="ret-stats">
-          <div class="ret-box"><strong id="ret-stay" style="color:var(--green);">—</strong><span>Media se quedan</span></div>
-          <div class="ret-box"><strong id="ret-leave" style="color:var(--red);">—</strong><span>Media se van</span></div>
+        <div class="donut-wrap">
+          <canvas id="retentionChart"></canvas>
+          <div class="donut-center">
+            <strong id="ret-center">—</strong>
+            <span>se quedan</span>
+          </div>
         </div>
-        <div class="ret-plat-list" id="ret-plat-list"></div>
+        <div class="ret-legend">
+          <div><strong id="ret-stay" style="color:var(--green);">—</strong><span>Se quedan viendo</span></div>
+          <div><strong id="ret-leave" style="color:var(--muted);">—</strong><span>Deslizan / se van</span></div>
+        </div>
       </div>
     </section>
 
-    <section class="two-col-eq">
+    <section class="row-eq">
       <div class="card">
         <div class="card-head">
-          <div class="card-title">🧪 Test A/B de Formatos (qué engancha más)</div>
+          <div class="card-title">🧪 Formatos (qué engancha más)</div>
         </div>
         <div class="ab-grid" id="ab-grid"></div>
       </div>
+
       <div class="card">
         <div class="card-head">
-          <div class="card-title">⏰ Mejor hora de publicación (vistas medias)</div>
+          <div class="card-title">⏰ Visitas medias por hora</div>
+          <span class="card-sub">Mismo color para lectura rápida</span>
         </div>
         <div class="chart-box-sm"><canvas id="hourChart"></canvas></div>
       </div>
@@ -268,33 +277,27 @@
 
     <section class="card">
       <div class="card-head">
-        <div class="card-title">💰 Requisitos exactos de monetización (Suscriptores y Visitas)</div>
+        <div class="card-title">💰 Requisitos de monetización (Suscriptores y Visitas)</div>
       </div>
       <div class="mon-grid" id="monetization-grid"></div>
     </section>
 
     <section class="card">
       <div class="card-head">
-        <div class="card-title">🗓️ Calendario de publicaciones (4 vídeos/día por red)</div>
+        <div class="card-title">🗓️ Calendario de publicaciones (4 vídeos/día: YT · FB · IG · TT)</div>
         <div class="cal-nav">
-          <button class="pill-btn" id="cal-prev" style="padding:5px 10px;">◀</button>
+          <button class="btn" id="cal-prev" style="padding:5px 10px;">◀</button>
           <strong id="cal-month-label" style="font-size:13px;min-width:120px;text-align:center;"></strong>
-          <button class="pill-btn" id="cal-next" style="padding:5px 10px;">▶</button>
+          <button class="btn" id="cal-next" style="padding:5px 10px;">▶</button>
         </div>
       </div>
       <div class="cal-grid" id="calendar-grid"></div>
-      <div class="cal-legend">
-        <span><i class="dot yt"></i> YouTube</span>
-        <span><i class="dot fb"></i> Facebook</span>
-        <span><i class="dot ig"></i> Instagram</span>
-        <span><i class="dot tt"></i> TikTok</span>
-        <span><i class="dot"></i> Pendiente</span>
-      </div>
+      <div class="cal-legend">Cada fila (10h, 14h, 18h, 22h) tiene 4 puntos en orden: <strong>YouTube · Facebook · Instagram · TikTok</strong> (<span style="color:var(--green);">●</span> publicado · ● pendiente).</div>
     </section>
 
     <section class="card">
       <div class="card-head">
-        <div class="card-title">🏆 Top Vídeos (ordenados por vistas, likes y % interacción)</div>
+        <div class="card-title">🏆 Vídeos publicados (ordenados por rendimiento)</div>
       </div>
       <table>
         <thead>
@@ -311,7 +314,7 @@
     </section>
 
     <footer>
-      Actualizado automáticamente desde la nube (09:00, 10:00, 14:00, 18:00 y 22:00 CET) · Añádelo a pantalla de inicio en iPhone/Mac.
+      Sincronizado automáticamente desde la nube (09:00, 10:00, 14:00, 18:00 y 22:00 CET) · 0 €
     </footer>
   </div>
 
@@ -359,7 +362,7 @@
         const dayCount = allVideos.filter((v) => v.date === iso).length;
         const slotsHtml = SLOTS.map((sl) => {
           const st = byDateSlot[`${iso}_${sl}`] || { yt: false, fb: false, ig: false, tt: false };
-          return `<div class="slot-line"><span>${sl.slice(0,2)}h</span><span class="dots"><i class="dot ${st.yt?"yt":""}"></i><i class="dot ${st.fb?"fb":""}"></i><i class="dot ${st.ig?"ig":""}"></i><i class="dot ${st.tt?"tt":""}"></i></span></div>`;
+          return `<div class="slot-line"><span>${sl.slice(0,2)}h</span><span class="dots"><i class="dot ${st.yt?"on":""}" title="YouTube"></i><i class="dot ${st.fb?"on":""}" title="Facebook"></i><i class="dot ${st.ig?"on":""}" title="Instagram"></i><i class="dot ${st.tt?"on":""}" title="TikTok"></i></span></div>`;
         }).join("");
         html += `<div class="cal-day ${iso===todayIso?"today":""}"><div class="cal-num"><span>${day}</span><span>${dayCount?`${dayCount}/4`:""}</span></div><div class="cal-slots">${slotsHtml}</div></div>`;
       }
@@ -373,10 +376,10 @@
       const dailyMap = {}, allVideos = [];
       let totalLikes = 0, totalComments = 0;
       const plat = {
-        youtube: { subs: 0, views: 0, connected: false },
-        facebook: { subs: 0, views: 0, connected: false },
-        instagram: { subs: 0, views: 0, connected: false },
-        tiktok: { subs: 0, views: 0, connected: false },
+        youtube: { name: "YouTube", subs: 0, views: 0, connected: false, ret: null },
+        facebook: { name: "Facebook", subs: 0, views: 0, connected: false, ret: null },
+        instagram: { name: "Instagram", subs: 0, views: 0, connected: false, ret: null },
+        tiktok: { name: "TikTok", subs: 0, views: 0, connected: false, ret: null },
       };
 
       channels.forEach((ch) => {
@@ -397,6 +400,7 @@
             plat[k].subs += p.subscribers || 0;
             plat[k].views += p.views || 0;
             plat[k].connected = plat[k].connected || !!p.connected;
+            if (p.retention_pct !== null && p.retention_pct !== undefined) plat[k].ret = Number(p.retention_pct);
           }
         });
       });
@@ -408,63 +412,65 @@
       plat.youtube.views = Math.max(latest.cumulative_views || 0, plat.youtube.views);
       const grandTotal = plat.youtube.views + plat.facebook.views + plat.instagram.views + plat.tiktok.views;
       const denom = grandTotal || 1;
-      const pList = [
-        { key: "youtube", name: "YouTube", color: "#ff4d4f", views: plat.youtube.views, pct: Number(((plat.youtube.views / denom) * 100).toFixed(1)) },
-        { key: "facebook", name: "Facebook", color: "#4ea8ff", views: plat.facebook.views, pct: Number(((plat.facebook.views / denom) * 100).toFixed(1)) },
-        { key: "instagram", name: "Instagram", color: "#d946ef", views: plat.instagram.views, pct: Number(((plat.instagram.views / denom) * 100).toFixed(1)) },
-        { key: "tiktok", name: "TikTok", color: "#25f4ee", views: plat.tiktok.views, pct: Number(((plat.tiktok.views / denom) * 100).toFixed(1)) },
-      ];
+      const pArr = Object.entries(plat).map(([key, obj]) => ({
+        key, ...obj, pct: Number(((obj.views / denom) * 100).toFixed(1)),
+      }));
 
-      const activePlatObj = currentPlatform === "all" ? null : pList.find((p) => p.key === currentPlatform);
-      const displayViews = activePlatObj ? activePlatObj.views : grandTotal;
-      const activeRatio = activePlatObj ? (activePlatObj.pct / 100) : 1;
-      const displayToday = Math.round((latest.new_views || 0) * activeRatio);
-      const engRate = displayViews > 0 ? (((totalLikes + totalComments) / grandTotal) * 100).toFixed(1) : "0.0";
-      const avgPerVid = allVideos.length ? Math.round(displayViews / allVideos.length) : 0;
+      // Global Platform Filter Bar
+      document.getElementById("plat-bar").innerHTML =
+        `<button class="plat-tab ${currentPlatform === "all" ? "active" : ""}" data-plat="all">Todas <span class="plat-pct">100%</span></button>` +
+        pArr.map((p) =>
+          `<button class="plat-tab ${currentPlatform === p.key ? "active" : ""}" data-plat="${p.key}">${p.name} <span class="plat-pct">${p.pct}%</span></button>`
+        ).join("");
+      document.querySelectorAll(".plat-tab[data-plat]").forEach((btn) => {
+        btn.addEventListener("click", () => { currentPlatform = btn.dataset.plat; render(); });
+      });
 
-      document.getElementById("kpi-total").textContent = fmt(displayViews);
-      document.getElementById("kpi-today").textContent = activePlatObj ? `${activePlatObj.name} (${activePlatObj.pct}%)` : `+${fmt(displayToday)} hoy`;
+      const activeP = currentPlatform === "all" ? null : pArr.find((p) => p.key === currentPlatform);
+      const ratio = activeP ? (activeP.pct / 100) : 1;
+      const shownViews = activeP ? activeP.views : grandTotal;
+      const shownToday = Math.round((latest.new_views || 0) * ratio);
+      const engRate = grandTotal > 0 ? (((totalLikes + totalComments) / grandTotal) * 100).toFixed(1) : "0.0";
+      const avgPerVid = allVideos.length ? Math.round(shownViews / allVideos.length) : 0;
+
+      document.getElementById("kpi-total").textContent = fmt(shownViews);
+      document.getElementById("kpi-today").innerHTML = activeP
+        ? `<strong>${activeP.name}</strong> · ${activeP.pct}% del total`
+        : `<strong>+${fmt(shownToday)} hoy</strong> · Suma de ${allVideos.length} vídeos`;
       document.getElementById("kpi-eng").textContent = `${engRate}%`;
-      document.getElementById("kpi-likes-sub").textContent = `${fmt(totalLikes)} likes (meta >5%)`;
+      document.getElementById("kpi-likes-sub").textContent = `${fmt(totalLikes)} likes totales`;
       document.getElementById("kpi-avg").textContent = fmt(avgPerVid);
       document.getElementById("kpi-videos-sub").textContent = `${fmt(allVideos.length)} vídeos publicados`;
 
-      // 1. Unified Daily Views + Clickable Platform Filter Pills
+      // 1. Unified Views Chart (ALWAYS same clean indigo bars + gold cumulative line)
       const rangeLabel = currentRange >= 9000 ? "Todo el histórico" : `Últimos ${currentRange} días`;
-      const platTitleSuffix = activePlatObj ? ` · Solo ${activePlatObj.name}` : "";
-      document.getElementById("main-chart-title").textContent = `📈 Visitas y % por plataforma (${rangeLabel}${platTitleSuffix})`;
+      document.getElementById("main-chart-title").textContent = `📈 Evolución de visitas (${rangeLabel}${activeP ? " · " + activeP.name : ""})`;
       const slice = currentRange >= 9000 ? dailySorted : dailySorted.slice(-currentRange);
-
-      document.getElementById("plat-pills").innerHTML =
-        `<span class="plat-pill ${currentPlatform === "all" ? "selected" : ""}" data-plat="all">🌐 Todas</span>` +
-        pList.map((p) =>
-          `<span class="plat-pill ${currentPlatform === p.key ? "selected" : ""}" data-plat="${p.key}"><i class="dot" style="background:${p.color};width:8px;height:8px;"></i>${p.name}: <span style="color:${p.color};">${p.pct}%</span></span>`
-        ).join("");
-      document.querySelectorAll(".plat-pill[data-plat]").forEach((el) => {
-        el.addEventListener("click", () => {
-          const clicked = el.dataset.plat;
-          currentPlatform = (currentPlatform === clicked && clicked !== "all") ? "all" : clicked;
-          render();
-        });
-      });
-
-      const rawDaily = slice.length ? slice.map((d) => d.new_views || 0) : [0];
-      const visiblePlats = activePlatObj ? [activePlatObj] : pList;
       if (viewsChart) viewsChart.destroy();
       viewsChart = new Chart(document.getElementById("viewsChart").getContext("2d"), {
         data: {
           labels: slice.length ? slice.map((d) => fmtDate(d.date)) : ["Hoy"],
           datasets: [
-            ...visiblePlats.map((p) => ({
-              type: "bar", label: `${p.name} (${p.pct}%)`,
-              data: rawDaily.map((v) => Math.round(v * (p.pct / 100))),
-              backgroundColor: p.color, borderRadius: 4, stack: "plat", yAxisID: "y", order: 2,
-            })),
             {
-              type: "line", label: activePlatObj ? `Acumuladas (${activePlatObj.name})` : "Acumuladas",
-              data: slice.length ? slice.map((d) => Math.round((d.cumulative_views || 0) * activeRatio)) : [0],
-              borderColor: "#ffd166", borderWidth: 3, pointRadius: 4, pointBackgroundColor: "#ffd166",
-              tension: 0.25, yAxisID: "y1", order: 1,
+              type: "bar",
+              label: "Nuevas ese día",
+              data: slice.length ? slice.map((d) => Math.round((d.new_views || 0) * ratio)) : [0],
+              backgroundColor: "#6366f1",
+              borderRadius: 6,
+              yAxisID: "y",
+              order: 2,
+            },
+            {
+              type: "line",
+              label: "Acumuladas",
+              data: slice.length ? slice.map((d) => Math.round((d.cumulative_views || 0) * ratio)) : [0],
+              borderColor: "#f59e0b",
+              borderWidth: 3,
+              pointRadius: 4,
+              pointBackgroundColor: "#f59e0b",
+              tension: 0.25,
+              yAxisID: "y1",
+              order: 1,
             },
           ],
         },
@@ -473,62 +479,52 @@
           interaction: { mode: "index", intersect: false },
           plugins: { legend: { display: false } },
           scales: {
-            x: { stacked: true, ticks: { color: "#9a98b0" }, grid: { display: false } },
-            y: { stacked: true, position: "left", beginAtZero: true, ticks: { color: "#9a98b0" }, grid: { color: "rgba(40,38,59,0.8)" } },
-            y1: { position: "right", beginAtZero: true, ticks: { color: "#ffd166" }, grid: { display: false } },
+            x: { ticks: { color: "#8e8ea8" }, grid: { display: false } },
+            y: { position: "left", beginAtZero: true, ticks: { color: "#8e8ea8" }, grid: { color: "rgba(38,38,58,0.8)" } },
+            y1: { position: "right", beginAtZero: true, ticks: { color: "#f59e0b" }, grid: { display: false } },
           },
         },
       });
 
-      // 2. 4-Platform Retention Donut + Per-Platform Bars
-      const ch0 = channels[0];
-      const pRets = [
-        { name: "YouTube", color: "#ff4d4f", val: ch0.platforms?.youtube?.retention_pct ?? ch0.retention_pct },
-        { name: "Facebook", color: "#4ea8ff", val: ch0.platforms?.facebook?.retention_pct ?? null },
-        { name: "Instagram", color: "#d946ef", val: ch0.platforms?.instagram?.retention_pct ?? null },
-        { name: "TikTok", color: "#25f4ee", val: ch0.platforms?.tiktok?.retention_pct ?? null },
-      ];
-      const validRets = pRets.filter((x) => x.val !== null && x.val !== undefined && !Number.isNaN(Number(x.val))).map((x) => Number(x.val));
-      const hasRet = validRets.length > 0;
-      const stay = hasRet ? Number((validRets.reduce((a, b) => a + b, 0) / validRets.length).toFixed(1)) : 0;
-      const leave = hasRet ? Number((100 - stay).toFixed(1)) : 0;
-      document.getElementById("ret-stay").textContent = hasRet ? `${stay}%` : "Procesando";
-      document.getElementById("ret-leave").textContent = hasRet ? `${leave}%` : "24-48h";
-      const badgeEl = document.getElementById("ret-badge");
-      if (hasRet) {
-        badgeEl.className = `badge ${stay >= 70 ? "ok" : stay >= 50 ? "pending" : "warn"}`;
-        badgeEl.textContent = stay >= 70 ? "🟢 Zona Viral (≥70%)" : stay >= 50 ? "🟡 Media (50-69%)" : "🔴 Mejorar Gancho";
+      // 2. Unified Retention Donut (ALWAYS green = stay, dark neutral = leave — never changes colors!)
+      let retVal = null;
+      if (activeP) {
+        retVal = activeP.ret;
+        document.getElementById("ret-title").textContent = `👀 Retención (${activeP.name})`;
       } else {
-        badgeEl.className = "badge pending";
-        badgeEl.textContent = "Esperando datos";
+        const vals = pArr.map((p) => p.ret).filter((v) => v !== null && !Number.isNaN(v));
+        retVal = vals.length ? Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1)) : null;
+        document.getElementById("ret-title").textContent = "👀 Retención total (4 plataformas)";
       }
+      const hasRet = retVal !== null;
+      const stay = hasRet ? Math.max(0, Math.min(100, retVal)) : 0;
+      const leave = hasRet ? Number((100 - stay).toFixed(1)) : 0;
+
+      document.getElementById("ret-center").textContent = hasRet ? `${stay}%` : "—";
+      document.getElementById("ret-stay").textContent = hasRet ? `${stay}%` : "Sin dato aún";
+      document.getElementById("ret-leave").textContent = hasRet ? `${leave}%` : "—";
+      const badgeEl = document.getElementById("ret-badge");
+      badgeEl.className = `badge ${hasRet && stay >= 70 ? "ok" : "pending"}`;
+      badgeEl.textContent = hasRet ? (stay >= 70 ? "Zona Viral (≥70%)" : "En crecimiento") : "Esperando vistas";
+
       if (retentionChart) retentionChart.destroy();
       retentionChart = new Chart(document.getElementById("retentionChart").getContext("2d"), {
         type: "doughnut",
         data: {
           labels: ["Se quedan viendo", "Deslizan / se van"],
-          datasets: [{ data: hasRet ? [stay, leave] : [50, 50], backgroundColor: hasRet ? ["#3ddc97", "#ff5c6c"] : ["#2a283d", "#1f1d2e"], borderWidth: 0 }],
+          datasets: [{
+            data: hasRet ? [stay, leave] : [0, 100],
+            backgroundColor: ["#22c55e", "#26263a"],
+            borderWidth: 0,
+          }],
         },
-        options: { responsive: true, maintainAspectRatio: false, cutout: "66%", plugins: { legend: { display: false } } },
+        options: { responsive: true, maintainAspectRatio: false, cutout: "74%", plugins: { legend: { display: false } } },
       });
-      document.getElementById("ret-plat-list").innerHTML = pRets.map((p) => {
-        const ok = p.val !== null && p.val !== undefined && !Number.isNaN(Number(p.val));
-        const pct = ok ? Math.max(0, Math.min(100, Number(p.val))) : 0;
-        const label = ok ? `${pct}% se quedan · ${(100 - pct).toFixed(0)}% se van` : "Esperando datos";
-        return `
-          <div class="ret-plat-row">
-            <div class="ret-plat-head">
-              <span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;"><i class="dot" style="background:${p.color};width:7px;height:7px;"></i>${p.name}</span>
-              <span style="color:${ok ? "var(--text)" : "var(--muted)"};font-weight:600;">${label}</span>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:${p.color};"></div></div>
-          </div>`;
-      }).join("");
 
-      // 3. A/B Format Comparison
+      // 3. A/B Formats
       const fmtStats = {
-        mensaje_de_dios: { label: "✨ Mensaje de Dios", views: 0, likes: 0, n: 0 },
-        curiosidad_biblica: { label: "🤯 Dato Bíblico", views: 0, likes: 0, n: 0 },
+        mensaje_de_dios: { label: "Mensaje de Dios", views: 0, likes: 0, n: 0 },
+        curiosidad_biblica: { label: "Dato Bíblico", views: 0, likes: 0, n: 0 },
       };
       allVideos.forEach((v) => {
         const key = v.format === "mensaje_de_dios" ? "mensaje_de_dios" : "curiosidad_biblica";
@@ -547,7 +543,7 @@
           </div>`;
       }).join("");
 
-      // 4. Best Posting Hour Bar Chart
+      // 4. Best Posting Hour (ALL bars same clean indigo #6366f1!)
       const slotMap = { "10:00": [], "14:00": [], "18:00": [], "22:00": [] };
       allVideos.forEach((v) => { if (slotMap[v.slot]) slotMap[v.slot].push(v.views || 0); });
       const slotAvgs = SLOTS.map((s) => {
@@ -559,44 +555,44 @@
         type: "bar",
         data: {
           labels: SLOTS,
-          datasets: [{ label: "Vistas medias", data: slotAvgs, backgroundColor: ["#58a6ff", "#a78bfa", "#ffd166", "#ff5c6c"], borderRadius: 8 }],
+          datasets: [{ label: "Vistas medias", data: slotAvgs, backgroundColor: "#6366f1", borderRadius: 8 }],
         },
         options: {
           responsive: true, maintainAspectRatio: false,
           plugins: { legend: { display: false } },
           scales: {
-            x: { ticks: { color: "#f2f2f8", font: { weight: "700" } }, grid: { display: false } },
-            y: { beginAtZero: true, ticks: { color: "#9a98b0" }, grid: { color: "rgba(40,38,59,0.8)" } },
+            x: { ticks: { color: "#f4f4fa", font: { weight: "700" } }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { color: "#8e8ea8" }, grid: { color: "rgba(38,38,58,0.8)" } },
           },
         },
       });
 
-      // 5. Clean Monetization Requirements
+      // 5. Monetization (Clean Subscribers + Views targets only)
       const barPct = (cur, target) => Math.min(100, Math.max(cur > 0 ? 3 : 0, (cur / target) * 100));
       document.getElementById("monetization-grid").innerHTML = `
         <div class="mon-item">
-          <div class="mon-top"><span>▶ YouTube Shorts</span><span class="badge ${plat.youtube.connected?"ok":"pending"}">${plat.youtube.connected?"Activo 24/7":"Pendiente"}</span></div>
+          <div class="mon-top"><span>YouTube Shorts</span><span class="badge ${plat.youtube.connected?"ok":"pending"}">${plat.youtube.connected?"Activo":"Pendiente"}</span></div>
           <div class="metric-row"><div class="metric-head"><span>Suscriptores</span><strong>${fmt(plat.youtube.subs)} / 1.000</strong></div><div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.youtube.subs,1000)}%"></div></div></div>
           <div class="metric-row"><div class="metric-head"><span>Visualizaciones (90 días)</span><strong>${fmt(plat.youtube.views)} / 20.000.000</strong></div><div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.youtube.views,20000000)}%"></div></div></div>
-          <div class="mon-note">⚠️ Cambio oficial 1 feb 2027: sube de 10M a 20M vistas en 90 días.</div>
+          <div class="mon-note">Cambio 1 feb 2027: sube de 10M a 20M vistas en 90 días.</div>
         </div>
         <div class="mon-item">
-          <div class="mon-top"><span>🎵 TikTok (Creator Rewards)</span><span class="badge ${plat.tiktok.connected?"ok":"pending"}">${plat.tiktok.connected?"Activo 24/7":"Pendiente"}</span></div>
+          <div class="mon-top"><span>TikTok</span><span class="badge ${plat.tiktok.connected?"ok":"pending"}">${plat.tiktok.connected?"Activo":"Pendiente"}</span></div>
           <div class="metric-row"><div class="metric-head"><span>Seguidores</span><strong>${fmt(plat.tiktok.subs)} / 10.000</strong></div><div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.tiktok.subs,10000)}%"></div></div></div>
           <div class="metric-row"><div class="metric-head"><span>Visualizaciones (30 días)</span><strong>${fmt(plat.tiktok.views)} / 100.000</strong></div><div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.tiktok.views,100000)}%"></div></div></div>
-          <div class="mon-note">Crecer rápido con 26–33s; al llegar a 10k activamos >60s para cobrar.</div>
+          <div class="mon-note">Creator Rewards paga en vídeos >60 s al llegar a 10k.</div>
         </div>
         <div class="mon-item">
-          <div class="mon-top"><span>📘 Facebook Reels</span><span class="badge ${plat.facebook.connected?"ok":"pending"}">${plat.facebook.connected?"Activo 24/7":"Pendiente"}</span></div>
+          <div class="mon-top"><span>Facebook Reels</span><span class="badge ${plat.facebook.connected?"ok":"pending"}">${plat.facebook.connected?"Activo":"Pendiente"}</span></div>
           <div class="metric-row"><div class="metric-head"><span>Seguidores</span><strong>${fmt(plat.facebook.subs)} / 5.000</strong></div><div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.facebook.subs,5000)}%"></div></div></div>
           <div class="metric-row"><div class="metric-head"><span>Visualizaciones (60 días)</span><strong>${fmt(plat.facebook.views)} / 100.000</strong></div><div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.facebook.views,100000)}%"></div></div></div>
-          <div class="mon-note">Meta Content Monetization (invitación por constancia y 60.000 min).</div>
+          <div class="mon-note">Meta Content Monetization (invitación por constancia).</div>
         </div>
         <div class="mon-item">
-          <div class="mon-top"><span>📸 Instagram Reels</span><span class="badge ${plat.instagram.connected?"ok":"pending"}">${plat.instagram.connected?"Activo 24/7":"Pendiente"}</span></div>
-          <div class="metric-row"><div class="metric-head"><span>Seguidores (Suscripciones)</span><strong>${fmt(plat.instagram.subs)} / 10.000</strong></div><div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.instagram.subs,10000)}%"></div></div></div>
-          <div class="metric-row"><div class="metric-head"><span>Visualizaciones (sin mínimo fijo)</span><strong>${fmt(plat.instagram.views)}</strong></div><div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.instagram.views,100000)}%"></div></div></div>
-          <div class="mon-note">Regalos en Reels se desbloquean desde 500 seguidores.</div>
+          <div class="mon-top"><span>Instagram Reels</span><span class="badge ${plat.instagram.connected?"ok":"pending"}">${plat.instagram.connected?"Activo":"Pendiente"}</span></div>
+          <div class="metric-row"><div class="metric-head"><span>Seguidores</span><strong>${fmt(plat.instagram.subs)} / 10.000</strong></div><div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.instagram.subs,10000)}%"></div></div></div>
+          <div class="metric-row"><div class="metric-head"><span>Visualizaciones</span><strong>${fmt(plat.instagram.views)}</strong></div><div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.instagram.views,100000)}%"></div></div></div>
+          <div class="mon-note">Regalos en Reels desde 500 seguidores; sin mínimo fijo de vistas.</div>
         </div>`;
 
       renderCalendar(allVideos);
@@ -612,7 +608,7 @@
               <div class="vid-meta"><span class="tag-pill">${badgeTxt}</span>${v.verse ? `<span>📖 ${v.verse}</span> · ` : ""}<span>${v.date || ""} (${v.slot || ""})</span></div>
             </td>
             <td class="num">${fmt(v.views)}</td>
-            <td class="num" style="color:var(--gold);">${fmt(v.likes)}</td>
+            <td class="num">${fmt(v.likes)}</td>
             <td class="num" style="color:var(--green);">${v.engagement_rate || 0}%</td>
           </tr>`;
       }).join("") || `<tr><td colspan="5" style="color:var(--muted);text-align:center;">Aún no hay vídeos publicados</td></tr>`;
@@ -623,12 +619,12 @@
       DATA = await res.json();
       document.getElementById("updated-at").textContent = `Actualizado: ${DATA.updated_at || "ahora"}`;
       const sel = document.getElementById("channel-select");
-      sel.innerHTML = `<option value="all">🌐 Todos los canales (${DATA.channels.length})</option>` +
-        DATA.channels.map((c) => `<option value="${c.id}">📖 ${c.name}</option>`).join("");
+      sel.innerHTML = `<option value="all">Todos los canales (${DATA.channels.length})</option>` +
+        DATA.channels.map((c) => `<option value="${c.id}">${c.name}</option>`).join("");
       sel.addEventListener("change", (e) => { currentChannel = e.target.value; render(); });
-      document.querySelectorAll(".pill-btn[data-range]").forEach((btn) => {
+      document.querySelectorAll(".btn[data-range]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          document.querySelectorAll(".pill-btn[data-range]").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".btn[data-range]").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           currentRange = Number(btn.dataset.range);
           render();
