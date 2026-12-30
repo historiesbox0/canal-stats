@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 22:30 CET",
+  "updated_at": "2026-12-30 22:33 CET",
   "recent_replies": [],
   "channels": [
     {
@@ -96,7 +96,7 @@
         "youtube": {
           "connected": true,
           "subscribers": 159,
-          "views": 1084,
+          "views": 1885,
           "retention_pct": 72.7
         },
         "facebook": {
@@ -128,10 +128,10 @@
         },
         {
           "date": "2026-12-30",
-          "new_views": 936,
-          "cumulative_views": 1084,
-          "total_likes": 200,
-          "video_count": 4
+          "new_views": 1737,
+          "cumulative_views": 1885,
+          "total_likes": 433,
+          "video_count": 5
         }
       ],
       "videos": [
@@ -212,6 +212,26 @@
             "youtube": true,
             "facebook": true,
             "instagram": true,
+            "tiktok": false
+          }
+        },
+        {
+          "id": "2026-12-30_1801_mensaje_dios_no_temas",
+          "video_id": "k6tnFy3lHf4",
+          "fb_video_id": "",
+          "slot": "19:00",
+          "title": "¡El MENSAJE de Jesús para ti HOY! 😱 #biblia #fe #shorts",
+          "verse": "Isaías 41:10",
+          "format": "mensaje_de_dios",
+          "date": "2026-12-30",
+          "views": 801,
+          "likes": 233,
+          "comments": 23,
+          "engagement_rate": 31.96,
+          "platforms_published": {
+            "youtube": true,
+            "facebook": false,
+            "instagram": false,
             "tiktok": false
           }
         }
