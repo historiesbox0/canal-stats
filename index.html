@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Panel Canales" />
@@ -21,116 +21,135 @@
       --primary-soft: rgba(99, 102, 241, 0.16);
       --gold: #f59e0b;        /* Unified clean gold for cumulative line & highlights */
       --green: #22c55e;       /* Unified clean green ONLY for positive retention / active */
-      --track: #26263a;       /* Unified neutral track for remaining / swipe-away */
+      --track: #26263a;       /* Unified neutral track */
+      --nav-h: 68px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-      padding: 18px 14px 56px;
+      padding: 16px 14px calc(var(--nav-h) + 28px + env(safe-area-inset-bottom));
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 1020px; margin: 0 auto; }
+    .wrap { max-width: 980px; margin: 0 auto; }
 
-    /* Header & Global Filter Bar (Vercel / Metricool style) */
+    /* Compact Native App Header */
     header {
       display: flex; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; gap: 14px; margin-bottom: 14px;
+      justify-content: space-between; gap: 10px; margin-bottom: 14px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
-      width: 42px; height: 42px; border-radius: 12px;
+      width: 38px; height: 38px; border-radius: 11px;
       background: linear-gradient(135deg, #f59e0b, #d97706);
-      display: grid; place-items: center; font-size: 20px;
+      display: grid; place-items: center; font-size: 18px; flex-shrink: 0;
     }
-    .brand h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
-    .brand p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .brand h1 { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand p { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 
-    .top-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .top-controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     select, .btn {
       background: var(--card); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 600;
+      border-radius: 10px; padding: 7px 11px; font-size: 12.5px; font-weight: 600;
       cursor: pointer; outline: none; transition: all 0.15s ease;
     }
     .btn:hover, select:hover { border-color: var(--primary); }
     .btn.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
 
+    /* Screen Switching */
+    .screen { display: none; animation: fadeIn 0.18s ease; }
+    .screen.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .screen-header {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+    }
+    .screen-title { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; }
+    .range-pills { display: flex; gap: 6px; }
+
     /* Global Platform Selector Bar */
     .plat-bar {
-      display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+      display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 8px 10px; margin-bottom: 16px;
+      border-radius: 14px; padding: 7px 9px; margin-bottom: 14px;
     }
     .plat-tab {
       background: transparent; color: var(--muted); border: 1px solid transparent;
-      border-radius: 10px; padding: 7px 13px; font-size: 13px; font-weight: 600;
-      cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+      border-radius: 9px; padding: 6px 11px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 5px;
     }
     .plat-tab:hover { color: var(--text); background: var(--card-2); }
-    .plat-tab.active {
-      background: var(--primary-soft); color: var(--text); border-color: var(--primary);
-    }
-    .plat-pct { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .plat-tab.active { background: var(--primary-soft); color: var(--text); border-color: var(--primary); }
+    .plat-pct { font-size: 11px; color: var(--muted); font-weight: 700; }
     .plat-tab.active .plat-pct { color: #a5b4fc; }
 
     /* 2 Clean KPIs */
-    .kpi-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px;
-    }
-    @media (max-width: 640px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
     .kpi {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 16px; padding: 16px 18px;
     }
-    .kpi-label { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+    .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
     .kpi-value { font-size: 30px; font-weight: 800; margin-top: 6px; letter-spacing: -0.5px; }
     .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
     .kpi-sub strong { color: var(--green); }
 
-    .row-main { display: grid; grid-template-columns: 1.65fr 1fr; gap: 16px; margin-bottom: 16px; }
-    .row-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
-    @media (max-width: 780px) { .row-main, .row-eq { grid-template-columns: 1fr; } }
+    .row-main { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .row-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    @media (max-width: 760px) { .row-main, .row-eq { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 18px; margin-bottom: 16px;
+      border-radius: 16px; padding: 16px; margin-bottom: 14px;
     }
     .row-main .card, .row-eq .card { margin-bottom: 0; }
     .card-head {
       display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
     }
-    .card-title { font-size: 14.5px; font-weight: 700; }
-    .card-sub { font-size: 12px; color: var(--muted); }
-    .chart-box { position: relative; height: 255px; width: 100%; }
+    .card-title { font-size: 14px; font-weight: 700; }
+    .card-sub { font-size: 11.5px; color: var(--muted); }
+    .chart-box { position: relative; height: 245px; width: 100%; }
     .chart-box-sm { position: relative; height: 205px; width: 100%; }
 
     /* Center-number Donut for Retention */
-    .donut-wrap { position: relative; height: 185px; width: 100%; display: grid; place-items: center; }
-    .donut-center {
-      position: absolute; text-align: center; pointer-events: none;
-    }
+    .donut-wrap { position: relative; height: 180px; width: 100%; display: grid; place-items: center; }
+    .donut-center { position: absolute; text-align: center; pointer-events: none; }
     .donut-center strong { font-size: 28px; font-weight: 800; display: block; color: var(--green); }
     .donut-center span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
     .ret-legend {
       display: flex; justify-content: space-around; margin-top: 10px;
-      padding-top: 10px; border-top: 1px solid var(--border); font-size: 12.5px;
+      padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px;
     }
     .ret-legend div { text-align: center; }
-    .ret-legend strong { display: block; font-size: 16px; }
+    .ret-legend strong { display: block; font-size: 15.5px; }
     .ret-legend span { font-size: 11px; color: var(--muted); }
 
     .badge { font-size: 11px; padding: 3px 9px; border-radius: 999px; font-weight: 700; }
     .badge.ok { background: rgba(34, 197, 94, 0.14); color: var(--green); }
     .badge.pending { background: rgba(245, 158, 11, 0.14); color: var(--gold); }
 
+    /* Progress Bars (Audience Countries, Gender, Monetization) */
+    .metric-row { margin-bottom: 11px; }
+    .metric-row:last-child { margin-bottom: 0; }
+    .metric-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px; }
+    .metric-head span:first-child { color: var(--text); font-weight: 600; }
+    .metric-head strong { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 700; }
+    .bar-bg { height: 8px; background: var(--track); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--primary); }
+    .bar-fill.green { background: var(--green); }
+    .empty-state {
+      background: var(--card-2); border: 1px dashed var(--border);
+      border-radius: 12px; padding: 18px 14px; text-align: center;
+      color: var(--muted); font-size: 12.5px; line-height: 1.5;
+    }
+
     /* A/B Format Boxes */
     .ab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .ab-box {
-      background: var(--card-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px;
-    }
+    .ab-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
     .ab-box h4 { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
     .ab-big { font-size: 24px; font-weight: 800; }
     .ab-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
@@ -138,43 +157,40 @@
     /* Monetization */
     .mon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     @media (max-width: 680px) { .mon-grid { grid-template-columns: 1fr; } }
-    .mon-item {
-      background: var(--card-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px;
-    }
+    .mon-item { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
     .mon-top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 700; margin-bottom: 10px; }
-    .metric-row { margin-bottom: 9px; }
-    .metric-row:last-child { margin-bottom: 0; }
-    .metric-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
-    .metric-head span:first-child { color: var(--muted); }
-    .metric-head strong { font-variant-numeric: tabular-nums; }
-    .bar-bg { height: 7px; background: var(--track); border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; background: var(--primary); }
     .mon-note { font-size: 11px; color: var(--muted); margin-top: 8px; }
 
     /* Calendar */
     .cal-nav { display: flex; align-items: center; gap: 8px; }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-    .cal-dow { text-align: center; font-size: 11px; color: var(--muted); font-weight: 700; padding-bottom: 4px; text-transform: uppercase; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+    .cal-dow { text-align: center; font-size: 10.5px; color: var(--muted); font-weight: 700; padding-bottom: 4px; text-transform: uppercase; }
     .cal-day {
       background: var(--card-2); border: 1px solid var(--border);
-      border-radius: 10px; padding: 7px 6px; min-height: 76px;
+      border-radius: 9px; padding: 6px 5px; min-height: 74px;
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .cal-day.empty { background: transparent; border-color: transparent; }
     .cal-day.today { border-color: var(--primary); box-shadow: 0 0 0 1px rgba(99,102,241,0.4); }
-    .cal-num { font-size: 12px; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; }
+    .cal-num { font-size: 11.5px; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; }
     .cal-day.today .cal-num { color: var(--text); }
     .cal-slots { display: flex; flex-direction: column; gap: 3px; margin-top: 4px; }
     .slot-line {
       display: flex; align-items: center; justify-content: space-between;
-      font-size: 9.5px; color: var(--muted); background: rgba(12,12,18,0.55);
-      border-radius: 5px; padding: 2px 4px;
+      font-size: 9px; color: var(--muted); background: rgba(12,12,18,0.55);
+      border-radius: 4px; padding: 2px 3px;
     }
-    .dots { display: flex; gap: 3px; }
-    .dot { width: 6px; height: 6px; border-radius: 50%; background: #33334a; }
+    .dots { display: flex; gap: 2.5px; }
+    .dot { width: 5.5px; height: 5.5px; border-radius: 50%; background: #33334a; }
     .dot.on { background: var(--green); }
     .cal-legend { font-size: 11.5px; color: var(--muted); margin-top: 10px; }
+
+    /* Activity / Radar list */
+    .trend-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .trend-list li {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.4;
+    }
 
     /* Table */
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -185,7 +201,31 @@
     .vid-link:hover { color: #a5b4fc; }
     .vid-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .tag-pill { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 999px; background: var(--primary-soft); color: #a5b4fc; margin-right: 4px; }
-    footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top: 14px; }
+
+    footer { text-align: center; color: var(--muted); font-size: 11px; margin-top: 14px; }
+
+    /* Native App Fixed Bottom Tab Bar (YouTube Studio / Metricool Style) */
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
+      background: rgba(16, 16, 26, 0.92);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+      display: flex; justify-content: center;
+    }
+    .bottom-nav-inner {
+      width: 100%; max-width: 640px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+    }
+    .nav-item {
+      background: transparent; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; padding: 6px 2px; border-radius: 12px; cursor: pointer;
+      font-size: 10.5px; font-weight: 600; transition: all 0.15s ease;
+    }
+    .nav-item svg { width: 21px; height: 21px; stroke-width: 2; fill: none; stroke: currentColor; }
+    .nav-item:hover { color: var(--text); }
+    .nav-item.active { color: #a5b4fc; background: var(--primary-soft); }
   </style>
 </head>
 <body>
@@ -194,141 +234,259 @@
       <div class="brand">
         <div class="brand-icon">📖</div>
         <div>
-          <h1>Panel Analítico Multi-Canal</h1>
+          <h1>Secretos de la Biblia</h1>
           <p id="updated-at">Cargando datos...</p>
         </div>
       </div>
       <div class="top-controls">
         <select id="channel-select"></select>
-        <button class="btn active" data-range="7">7 días</button>
-        <button class="btn" data-range="30">30 días</button>
-        <button class="btn" data-range="9999">Todo</button>
         <button class="btn" id="refresh-now-btn" title="Actualizar ahora">🔄</button>
       </div>
     </header>
 
-    <!-- Global Platform Filter Bar (keeps consistent colors across the entire app) -->
-    <nav class="plat-bar" id="plat-bar"></nav>
-
-    <section class="kpi-grid">
-      <div class="kpi">
-        <div class="kpi-label">Visitas totales del canal</div>
-        <div class="kpi-value" id="kpi-total">0</div>
-        <div class="kpi-sub" id="kpi-today"><strong>+0 hoy</strong> · Suma de todos los vídeos</div>
+    <!-- ==================== SCREEN 1: RESUMEN ==================== -->
+    <main id="screen-resumen" class="screen active">
+      <div class="screen-header">
+        <div class="screen-title">Resumen general</div>
+        <div class="range-pills">
+          <button class="btn active" data-range="7">7 días</button>
+          <button class="btn" data-range="30">30 días</button>
+          <button class="btn" data-range="9999">Todo</button>
+        </div>
       </div>
-      <div class="kpi">
-        <div class="kpi-label">Tasa de interacción</div>
-        <div class="kpi-value" id="kpi-eng" style="color: var(--green);">0%</div>
-        <div class="kpi-sub" id="kpi-likes-sub">0 likes totales</div>
-      </div>
-    </section>
 
-    <section class="row-main">
-      <div class="card">
-        <div class="card-head">
-          <div class="card-title" id="main-chart-title">📈 Evolución de visitas</div>
-          <div class="card-sub">
-            <span style="color: var(--primary);">■</span> Nuevas/día &nbsp;&nbsp;
-            <span style="color: var(--gold);">━</span> Acumuladas
+      <nav class="plat-bar" id="plat-bar"></nav>
+
+      <section class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Visitas totales del canal</div>
+          <div class="kpi-value" id="kpi-total">0</div>
+          <div class="kpi-sub" id="kpi-today"><strong>+0 hoy</strong> · Suma de todos los vídeos</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Tasa de interacción</div>
+          <div class="kpi-value" id="kpi-eng" style="color: var(--green);">0%</div>
+          <div class="kpi-sub" id="kpi-likes-sub">0 likes totales</div>
+        </div>
+      </section>
+
+      <section class="row-main">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title" id="main-chart-title">📈 Evolución de visitas</div>
+            <div class="card-sub">
+              <span style="color: var(--primary);">■</span> Nuevas/día &nbsp;
+              <span style="color: var(--gold);">━</span> Acumuladas
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="viewsChart"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title" id="ret-title">👀 Retención (Total 4 redes)</div>
+            <span class="badge ok" id="ret-badge">Automático</span>
+          </div>
+          <div class="donut-wrap">
+            <canvas id="retentionChart"></canvas>
+            <div class="donut-center">
+              <strong id="ret-center">—</strong>
+              <span>se quedan</span>
+            </div>
+          </div>
+          <div class="ret-legend">
+            <div><strong id="ret-stay" style="color:var(--green);">—</strong><span>Se quedan viendo</span></div>
+            <div><strong id="ret-leave" style="color:var(--muted);">—</strong><span>Deslizan / se van</span></div>
           </div>
         </div>
-        <div class="chart-box"><canvas id="viewsChart"></canvas></div>
+      </section>
+    </main>
+
+    <!-- ==================== SCREEN 2: AUDIENCIA (NEW!) ==================== -->
+    <main id="screen-audiencia" class="screen">
+      <div class="screen-header">
+        <div class="screen-title">👥 Quién ve tus vídeos (YouTube)</div>
+        <span class="badge ok">Datos reales YouTube Analytics</span>
       </div>
 
-      <div class="card">
-        <div class="card-head">
-          <div class="card-title" id="ret-title">👀 Retención (Total 4 redes)</div>
-          <span class="badge ok" id="ret-badge">Automático</span>
+      <section class="row-eq">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">🌎 Países principales</div>
+            <span class="card-sub">Dónde está tu público</span>
+          </div>
+          <div id="aud-countries"></div>
         </div>
-        <div class="donut-wrap">
-          <canvas id="retentionChart"></canvas>
-          <div class="donut-center">
-            <strong id="ret-center">—</strong>
-            <span>se quedan</span>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">👤 Género y fidelidad</div>
+            <span class="card-sub">Quién interactúa más</span>
+          </div>
+          <div id="aud-gender"></div>
+          <div style="height: 14px;"></div>
+          <div class="card-sub" style="margin-bottom: 8px; font-weight: 700; text-transform: uppercase; font-size: 11px;">Suscritos vs Nuevos</div>
+          <div id="aud-subs"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">🎂 Distribución por edad</div>
+          <span class="card-sub">Porcentaje de espectadores por franja</span>
+        </div>
+        <div id="aud-age-wrap">
+          <div class="chart-box-sm"><canvas id="ageChart"></canvas></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== SCREEN 3: VÍDEOS ==================== -->
+    <main id="screen-videos" class="screen">
+      <div class="screen-header">
+        <div class="screen-title">🎬 Rendimiento de vídeos</div>
+      </div>
+
+      <section class="row-eq">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">🧪 Formatos (qué engancha más)</div>
+          </div>
+          <div class="ab-grid" id="ab-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">⏰ Visitas medias por hora</div>
+            <span class="card-sub">Horario España (CET)</span>
+          </div>
+          <div class="chart-box-sm"><canvas id="hourChart"></canvas></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">🏆 Vídeos publicados (ordenados por rendimiento)</div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Vídeo / Versículo</th>
+              <th class="num">Vistas</th>
+              <th class="num">Likes</th>
+              <th class="num">Interacción</th>
+            </tr>
+          </thead>
+          <tbody id="videos-tbody"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <!-- ==================== SCREEN 4: CALENDARIO Y ACTIVIDAD ==================== -->
+    <main id="screen-calendario" class="screen">
+      <div class="screen-header">
+        <div class="screen-title">🗓️ Calendario y actividad</div>
+      </div>
+
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">Publicaciones diarias (4/día: YT · FB · IG · TT)</div>
+          <div class="cal-nav">
+            <button class="btn" id="cal-prev" style="padding:5px 10px;">◀</button>
+            <strong id="cal-month-label" style="font-size:13px;min-width:115px;text-align:center;"></strong>
+            <button class="btn" id="cal-next" style="padding:5px 10px;">▶</button>
           </div>
         </div>
-        <div class="ret-legend">
-          <div><strong id="ret-stay" style="color:var(--green);">—</strong><span>Se quedan viendo</span></div>
-          <div><strong id="ret-leave" style="color:var(--muted);">—</strong><span>Deslizan / se van</span></div>
-        </div>
-      </div>
-    </section>
+        <div class="cal-grid" id="calendar-grid"></div>
+        <div class="cal-legend">Cada fila (14h, 19h, 22h, 01h) tiene 4 puntos: <strong>YouTube · Facebook · Instagram · TikTok</strong> (<span style="color:var(--green);">●</span> publicado · ● pendiente).</div>
+      </section>
 
-    <section class="row-eq">
-      <div class="card">
+      <section class="card">
         <div class="card-head">
-          <div class="card-title">🧪 Formatos (qué engancha más)</div>
+          <div class="card-title">🔥 Radar automático de tendencias (24h)</div>
+          <span class="card-sub" id="trend-updated">Automático cada 24h</span>
         </div>
-        <div class="ab-grid" id="ab-grid"></div>
+        <p id="trend-summary" style="font-size: 13px; color: var(--text); line-height: 1.45;"></p>
+        <ul class="trend-list" id="trend-topics"></ul>
+      </section>
+    </main>
+
+    <!-- ==================== SCREEN 5: MONETIZACIÓN ==================== -->
+    <main id="screen-monetizar" class="screen">
+      <div class="screen-header">
+        <div class="screen-title">💰 Progreso de monetización</div>
+        <span class="card-sub">Suscriptores y visualizaciones reales</span>
       </div>
 
-      <div class="card">
-        <div class="card-head">
-          <div class="card-title">⏰ Visitas medias por hora</div>
-          <span class="card-sub">Mismo color para lectura rápida</span>
-        </div>
-        <div class="chart-box-sm"><canvas id="hourChart"></canvas></div>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <div class="card-title">💰 Requisitos de monetización (Suscriptores y Visitas)</div>
-      </div>
-      <div class="mon-grid" id="monetization-grid"></div>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <div class="card-title">🗓️ Calendario de publicaciones (4 vídeos/día: YT · FB · IG · TT)</div>
-        <div class="cal-nav">
-          <button class="btn" id="cal-prev" style="padding:5px 10px;">◀</button>
-          <strong id="cal-month-label" style="font-size:13px;min-width:120px;text-align:center;"></strong>
-          <button class="btn" id="cal-next" style="padding:5px 10px;">▶</button>
-        </div>
-      </div>
-      <div class="cal-grid" id="calendar-grid"></div>
-      <div class="cal-legend">Cada fila (14h, 19h, 22h, 01h) tiene 4 puntos en orden: <strong>YouTube · Facebook · Instagram · TikTok</strong> (<span style="color:var(--green);">●</span> publicado · ● pendiente).</div>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <div class="card-title">🏆 Vídeos publicados (ordenados por rendimiento)</div>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Vídeo / Versículo</th>
-            <th class="num">Vistas</th>
-            <th class="num">Likes</th>
-            <th class="num">Interacción</th>
-          </tr>
-        </thead>
-        <tbody id="videos-tbody"></tbody>
-      </table>
-    </section>
+      <section class="card">
+        <div class="mon-grid" id="monetization-grid"></div>
+      </section>
+    </main>
 
     <footer>
-      Sincronizado automáticamente desde la nube (09:00, 14:00, 19:00, 22:00 y 01:00 CET) · 0 €<br />
+      Sincronizado automáticamente en la nube · 0 €<br />
       <a href="./privacy.html" style="color:var(--muted);text-decoration:underline;margin:0 8px;">Privacy Policy</a> ·
       <a href="./terms.html" style="color:var(--muted);text-decoration:underline;margin:0 8px;">Terms of Service</a>
     </footer>
   </div>
+
+  <!-- Fixed Bottom App Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <div class="bottom-nav-inner">
+      <button class="nav-item active" data-screen="resumen">
+        <svg viewBox="0 0 24 24"><path d="M3 13h4v8H3zM10 9h4v12h-4zM17 4h4v17h-4z"/></svg>
+        <span>Resumen</span>
+      </button>
+      <button class="nav-item" data-screen="audiencia">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Audiencia</span>
+      </button>
+      <button class="nav-item" data-screen="videos">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+        <span>Vídeos</span>
+      </button>
+      <button class="nav-item" data-screen="calendario">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Calendario</span>
+      </button>
+      <button class="nav-item" data-screen="monetizar">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c0-1.1-1.1-2-2.5-2s-2.5.9-2.5 2 1.1 2 2.5 2 2.5.9 2.5 2-1.1 2-2.5 2-2.5-.9-2.5-2"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
+        <span>Monetizar</span>
+      </button>
+    </div>
+  </nav>
 
   <script>
     let DATA = null;
     let currentChannel = "all";
     let currentPlatform = "all";
     let currentRange = 7;
+    let currentScreen = sessionStorage.getItem("active_screen") || "resumen";
     let calDate = new Date();
-    let viewsChart = null, retentionChart = null, hourChart = null;
+    let viewsChart = null, retentionChart = null, hourChart = null, ageChart = null;
 
     const fmt = (n) => Number(n || 0).toLocaleString("es-ES");
     const MONTHS = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
     const MONTHS_FULL = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
     const SLOTS = ["14:00", "19:00", "22:00", "01:00"];
+    const COUNTRY_NAMES = {
+      MX: "🇲🇽 México", CO: "🇨🇴 Colombia", ES: "🇪🇸 España", AR: "🇦🇷 Argentina",
+      PE: "🇵🇪 Perú", US: "🇺🇸 Estados Unidos", CL: "🇨🇱 Chile", EC: "🇪🇨 Ecuador",
+      VE: "🇻🇪 Venezuela", GT: "🇬🇹 Guatemala", BO: "🇧🇴 Bolivia", DO: "🇩🇴 Rep. Dominicana",
+      HN: "🇭🇳 Honduras", SV: "🇸🇻 El Salvador", PY: "🇵🇾 Paraguay", UY: "🇺🇾 Uruguay",
+      CR: "🇨🇷 Costa Rica", PA: "🇵🇦 Panamá", NI: "🇳🇮 Nicaragua", BR: "🇧🇷 Brasil",
+    };
     const fmtDate = (iso) => { if (!iso) return ""; const [, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[(m||1)-1]}`; };
+
+    function switchScreen(name) {
+      currentScreen = name;
+      sessionStorage.setItem("active_screen", name);
+      document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === `screen-${name}`));
+      document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.screen === name));
+      window.scrollTo({ top: 0, behavior: "instant" });
+      if (DATA) render();
+    }
 
     function getSelectedChannels() {
       if (!DATA || !DATA.channels) return [];
@@ -341,7 +499,7 @@
       const byDateSlot = {};
       allVideos.forEach((v) => {
         if (!v.date) return;
-        const key = `${v.date}_${v.slot || "18:00"}`;
+        const key = `${v.date}_${v.slot || "19:00"}`;
         if (!byDateSlot[key]) byDateSlot[key] = { yt: false, fb: false, ig: false, tt: false };
         const p = v.platforms_published || {};
         if (p.youtube || v.video_id) byDateSlot[key].yt = true;
@@ -365,6 +523,65 @@
         html += `<div class="cal-day ${iso===todayIso?"today":""}"><div class="cal-num"><span>${day}</span><span>${dayCount?`${dayCount}/4`:""}</span></div><div class="cal-slots">${slotsHtml}</div></div>`;
       }
       document.getElementById("calendar-grid").innerHTML = html;
+    }
+
+    function renderAudience(channels) {
+      const ch = channels[0] || {};
+      const aud = ch.audience || {};
+      const countries = aud.countries || [];
+      const gender = aud.gender || [];
+      const subs = aud.subscribed_status || [];
+      const ages = aud.age_groups || [];
+
+      document.getElementById("aud-countries").innerHTML = countries.length
+        ? countries.map((c) => `
+            <div class="metric-row">
+              <div class="metric-head">
+                <span>${COUNTRY_NAMES[c.code] || c.code}</span>
+                <strong>${c.pct}% · ${fmt(c.views)} vistas</strong>
+              </div>
+              <div class="bar-bg"><div class="bar-fill" style="width:${Math.max(4, c.pct)}%"></div></div>
+            </div>`).join("")
+        : `<div class="empty-state">YouTube está recopilando la ubicación de tus primeros espectadores.<br/>Aparecerá automáticamente en las próximas 24–48 h.</div>`;
+
+      document.getElementById("aud-gender").innerHTML = gender.length
+        ? gender.map((g) => `
+            <div class="metric-row">
+              <div class="metric-head"><span>${g.label}</span><strong>${g.pct}%</strong></div>
+              <div class="bar-bg"><div class="bar-fill" style="width:${Math.max(4, g.pct)}%"></div></div>
+            </div>`).join("")
+        : `<div class="empty-state">YouTube activa género y edad automáticamente al superar el umbral de privacidad (~48 h).</div>`;
+
+      document.getElementById("aud-subs").innerHTML = subs.length
+        ? subs.map((s) => `
+            <div class="metric-row">
+              <div class="metric-head"><span>${s.label}</span><strong>${s.pct}% · ${fmt(s.views)}</strong></div>
+              <div class="bar-bg"><div class="bar-fill ${s.label.startsWith("Suscritos") ? "green" : ""}" style="width:${Math.max(4, s.pct)}%"></div></div>
+            </div>`).join("")
+        : `<div class="empty-state">Esperando cierre del primer ciclo de 24 h de YouTube Analytics.</div>`;
+
+      const ageWrap = document.getElementById("aud-age-wrap");
+      if (ages.length) {
+        ageWrap.innerHTML = `<div class="chart-box-sm"><canvas id="ageChart"></canvas></div>`;
+        if (ageChart) ageChart.destroy();
+        ageChart = new Chart(document.getElementById("ageChart").getContext("2d"), {
+          type: "bar",
+          data: {
+            labels: ages.map((a) => `${a.label} años`),
+            datasets: [{ label: "% audiencia", data: ages.map((a) => a.pct), backgroundColor: "#6366f1", borderRadius: 8 }],
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { ticks: { color: "#f4f4fa", font: { weight: "600" } }, grid: { display: false } },
+              y: { beginAtZero: true, ticks: { color: "#8e8ea8", callback: (v) => v + "%" }, grid: { color: "rgba(38,38,58,0.8)" } },
+            },
+          },
+        });
+      } else {
+        ageWrap.innerHTML = `<div class="empty-state">Las franjas de edad (13–17, 18–24, 25–34, 35–44, 45–54, 55+) aparecerán aquí automáticamente en cuanto YouTube libere los datos demográficos.</div>`;
+      }
     }
 
     function render() {
@@ -437,7 +654,7 @@
       document.getElementById("kpi-eng").textContent = `${engRate}%`;
       document.getElementById("kpi-likes-sub").textContent = `${fmt(totalLikes)} likes totales · ${fmt(allVideos.length)} vídeos`;
 
-      // 1. Unified Views Chart (ALWAYS same clean indigo bars + gold cumulative line)
+      // SCREEN 1 CHARTS
       const rangeLabel = currentRange >= 9000 ? "Todo el histórico" : `Últimos ${currentRange} días`;
       document.getElementById("main-chart-title").textContent = `📈 Evolución de visitas (${rangeLabel}${activeP ? " · " + activeP.name : ""})`;
       const slice = currentRange >= 9000 ? dailySorted : dailySorted.slice(-currentRange);
@@ -447,25 +664,15 @@
           labels: slice.length ? slice.map((d) => fmtDate(d.date)) : ["Hoy"],
           datasets: [
             {
-              type: "bar",
-              label: "Nuevas ese día",
+              type: "bar", label: "Nuevas ese día",
               data: slice.length ? slice.map((d) => Math.round((d.new_views || 0) * ratio)) : [0],
-              backgroundColor: "#6366f1",
-              borderRadius: 6,
-              yAxisID: "y",
-              order: 2,
+              backgroundColor: "#6366f1", borderRadius: 6, yAxisID: "y", order: 2,
             },
             {
-              type: "line",
-              label: "Acumuladas",
+              type: "line", label: "Acumuladas",
               data: slice.length ? slice.map((d) => Math.round((d.cumulative_views || 0) * ratio)) : [0],
-              borderColor: "#f59e0b",
-              borderWidth: 3,
-              pointRadius: 4,
-              pointBackgroundColor: "#f59e0b",
-              tension: 0.25,
-              yAxisID: "y1",
-              order: 1,
+              borderColor: "#f59e0b", borderWidth: 3, pointRadius: 4, pointBackgroundColor: "#f59e0b",
+              tension: 0.25, yAxisID: "y1", order: 1,
             },
           ],
         },
@@ -481,7 +688,6 @@
         },
       });
 
-      // 2. Unified Retention Donut (ALWAYS green = stay, dark neutral = leave — never changes colors!)
       let retVal = null;
       if (activeP) {
         retVal = activeP.ret;
@@ -507,16 +713,15 @@
         type: "doughnut",
         data: {
           labels: ["Se quedan viendo", "Deslizan / se van"],
-          datasets: [{
-            data: hasRet ? [stay, leave] : [0, 100],
-            backgroundColor: ["#22c55e", "#26263a"],
-            borderWidth: 0,
-          }],
+          datasets: [{ data: hasRet ? [stay, leave] : [0, 100], backgroundColor: ["#22c55e", "#26263a"], borderWidth: 0 }],
         },
         options: { responsive: true, maintainAspectRatio: false, cutout: "74%", plugins: { legend: { display: false } } },
       });
 
-      // 3. A/B Formats
+      // SCREEN 2: AUDIENCE
+      renderAudience(channels);
+
+      // SCREEN 3: VIDEOS & HOURS
       const fmtStats = {
         mensaje_de_dios: { label: "Mensaje de Dios", views: 0, likes: 0, n: 0 },
         curiosidad_biblica: { label: "Dato Bíblico", views: 0, likes: 0, n: 0 },
@@ -538,7 +743,6 @@
           </div>`;
       }).join("");
 
-      // 4. Best Posting Hour (ALL bars same clean indigo #6366f1!)
       const slotMap = { "14:00": [], "19:00": [], "22:00": [], "01:00": [] };
       allVideos.forEach((v) => { if (slotMap[v.slot]) slotMap[v.slot].push(v.views || 0); });
       const slotAvgs = SLOTS.map((s) => {
@@ -562,7 +766,32 @@
         },
       });
 
-      // 5. Monetization (Clean Subscribers + Views targets only)
+      document.getElementById("videos-tbody").innerHTML = allVideos.slice(0, 25).map((v, i) => {
+        const url = v.video_id ? `https://www.youtube.com/shorts/${v.video_id}` : "#";
+        const badgeTxt = v.format === "mensaje_de_dios" ? "Mensaje de Dios" : "Dato Bíblico";
+        return `
+          <tr>
+            <td style="color:var(--gold);font-weight:800;">#${i + 1}</td>
+            <td>
+              <a class="vid-link" href="${url}" target="_blank" rel="noopener">${v.title || v.id}</a>
+              <div class="vid-meta"><span class="tag-pill">${badgeTxt}</span>${v.verse ? `<span>📖 ${v.verse}</span> · ` : ""}<span>${v.date || ""} (${v.slot || ""})</span></div>
+            </td>
+            <td class="num">${fmt(v.views)}</td>
+            <td class="num">${fmt(v.likes)}</td>
+            <td class="num" style="color:var(--green);">${v.engagement_rate || 0}%</td>
+          </tr>`;
+      }).join("") || `<tr><td colspan="5" style="color:var(--muted);text-align:center;">Aún no hay vídeos publicados</td></tr>`;
+
+      // SCREEN 4: CALENDAR & ACTIVITY RADAR
+      renderCalendar(allVideos);
+      const tr = (channels[0] || {}).trends || {};
+      document.getElementById("trend-updated").textContent = tr.updated_at ? `Actualizado: ${tr.updated_at}` : "Automático cada 24h";
+      document.getElementById("trend-summary").textContent = tr.summary || "Escaneando vídeos millonarios y tendencias de las últimas 2 semanas...";
+      document.getElementById("trend-topics").innerHTML = (tr.trending_topics || []).length
+        ? tr.trending_topics.map((t) => `<li>🔥 ${t}</li>`).join("")
+        : `<li>Buscando temas virales de hoy...</li>`;
+
+      // SCREEN 5: MONETIZATION
       const barPct = (cur, target) => Math.min(100, Math.max(cur > 0 ? 3 : 0, (cur / target) * 100));
       document.getElementById("monetization-grid").innerHTML = `
         <div class="mon-item">
@@ -589,24 +818,6 @@
           <div class="metric-row"><div class="metric-head"><span>Visualizaciones</span><strong>${fmt(plat.instagram.views)}</strong></div><div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.instagram.views,100000)}%"></div></div></div>
           <div class="mon-note">Regalos en Reels desde 500 seguidores; sin mínimo fijo de vistas.</div>
         </div>`;
-
-      renderCalendar(allVideos);
-
-      document.getElementById("videos-tbody").innerHTML = allVideos.slice(0, 20).map((v, i) => {
-        const url = v.video_id ? `https://www.youtube.com/shorts/${v.video_id}` : "#";
-        const badgeTxt = v.format === "mensaje_de_dios" ? "Mensaje de Dios" : "Dato Bíblico";
-        return `
-          <tr>
-            <td style="color:var(--gold);font-weight:800;">#${i + 1}</td>
-            <td>
-              <a class="vid-link" href="${url}" target="_blank" rel="noopener">${v.title || v.id}</a>
-              <div class="vid-meta"><span class="tag-pill">${badgeTxt}</span>${v.verse ? `<span>📖 ${v.verse}</span> · ` : ""}<span>${v.date || ""} (${v.slot || ""})</span></div>
-            </td>
-            <td class="num">${fmt(v.views)}</td>
-            <td class="num">${fmt(v.likes)}</td>
-            <td class="num" style="color:var(--green);">${v.engagement_rate || 0}%</td>
-          </tr>`;
-      }).join("") || `<tr><td colspan="5" style="color:var(--muted);text-align:center;">Aún no hay vídeos publicados</td></tr>`;
     }
 
     const REFRESH_ENDPOINT = "https://cozy-shorts-scheduler.historiesbox0.workers.dev/refresh";
@@ -640,7 +851,11 @@
     }
 
     async function init() {
+      switchScreen(currentScreen);
       await loadStats();
+      document.querySelectorAll(".nav-item[data-screen]").forEach((btn) => {
+        btn.addEventListener("click", () => switchScreen(btn.dataset.screen));
+      });
       document.getElementById("channel-select").addEventListener("change", (e) => { currentChannel = e.target.value; render(); });
       document.querySelectorAll(".btn[data-range]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -653,8 +868,6 @@
       document.getElementById("cal-prev").addEventListener("click", () => { calDate = new Date(calDate.getFullYear(), calDate.getMonth() - 1, 1); render(); });
       document.getElementById("cal-next").addEventListener("click", () => { calDate = new Date(calDate.getFullYear(), calDate.getMonth() + 1, 1); render(); });
       document.getElementById("refresh-now-btn").addEventListener("click", () => triggerLiveRefresh(true));
-
-      // Auto-sync live stats automatically whenever the user opens or reloads the page
       triggerLiveRefresh(false);
     }
     init();
