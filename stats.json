@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 21:30 CET",
+  "updated_at": "2026-12-30 21:32 CET",
   "pending_comments": [],
   "channels": [
     {
@@ -95,7 +95,7 @@
       "platforms": {
         "youtube": {
           "connected": true,
-          "subscribers": 152,
+          "subscribers": 153,
           "views": 1073,
           "retention_pct": 72.7
         },
