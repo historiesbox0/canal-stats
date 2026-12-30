@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 21:20 CET",
+  "updated_at": "2026-12-30 21:22 CET",
   "channels": [
     {
       "id": "secretos_biblia_es",
@@ -94,7 +94,7 @@
       "platforms": {
         "youtube": {
           "connected": true,
-          "subscribers": 143,
+          "subscribers": 145,
           "views": 1070,
           "retention_pct": 72.7
         },
@@ -129,7 +129,7 @@
           "date": "2026-12-30",
           "new_views": 922,
           "cumulative_views": 1070,
-          "total_likes": 194,
+          "total_likes": 195,
           "video_count": 4
         }
       ],
@@ -204,9 +204,9 @@
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
           "views": 872,
-          "likes": 180,
+          "likes": 181,
           "comments": 21,
-          "engagement_rate": 23.05,
+          "engagement_rate": 23.17,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
