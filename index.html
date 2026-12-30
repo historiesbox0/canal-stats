@@ -93,7 +93,14 @@
     .plat-pill {
       display: inline-flex; align-items: center; gap: 6px;
       background: var(--card-2); border: 1px solid var(--border);
-      padding: 4px 10px; border-radius: 999px;
+      padding: 5px 11px; border-radius: 999px; cursor: pointer;
+      transition: all 0.18s ease; user-select: none;
+    }
+    .plat-pill:hover { border-color: var(--gold); }
+    .plat-pill.selected {
+      background: rgba(255, 209, 102, 0.18);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(255, 209, 102, 0.35);
     }
     .share-bar { display: flex; height: 10px; width: 100%; border-radius: 999px; overflow: hidden; background: #262438; }
     .share-seg { height: 100%; transition: width 0.35s ease; }
@@ -312,6 +319,7 @@
   <script>
     let DATA = null;
     let currentChannel = "all";
+    let currentPlatform = "all";
     let currentRange = 7;
     let calDate = new Date();
     let viewsChart = null, retentionChart = null, hourChart = null;
@@ -400,48 +408,67 @@
 
       plat.youtube.views = Math.max(latest.cumulative_views || 0, plat.youtube.views);
       const grandTotal = plat.youtube.views + plat.facebook.views + plat.instagram.views + plat.tiktok.views;
-      const engRate = grandTotal > 0 ? (((totalLikes + totalComments) / grandTotal) * 100).toFixed(1) : "0.0";
-      const avgPerVid = allVideos.length ? Math.round(grandTotal / allVideos.length) : 0;
+      const denom = grandTotal || 1;
+      const pList = [
+        { key: "youtube", name: "YouTube", color: "#ff4d4f", views: plat.youtube.views, pct: Number(((plat.youtube.views / denom) * 100).toFixed(1)) },
+        { key: "facebook", name: "Facebook", color: "#4ea8ff", views: plat.facebook.views, pct: Number(((plat.facebook.views / denom) * 100).toFixed(1)) },
+        { key: "instagram", name: "Instagram", color: "#d946ef", views: plat.instagram.views, pct: Number(((plat.instagram.views / denom) * 100).toFixed(1)) },
+        { key: "tiktok", name: "TikTok", color: "#25f4ee", views: plat.tiktok.views, pct: Number(((plat.tiktok.views / denom) * 100).toFixed(1)) },
+      ];
 
-      document.getElementById("kpi-total").textContent = fmt(grandTotal);
-      document.getElementById("kpi-today").textContent = `+${fmt(latest.new_views)} hoy`;
+      const activePlatObj = currentPlatform === "all" ? null : pList.find((p) => p.key === currentPlatform);
+      const displayViews = activePlatObj ? activePlatObj.views : grandTotal;
+      const activeRatio = activePlatObj ? (activePlatObj.pct / 100) : 1;
+      const displayToday = Math.round((latest.new_views || 0) * activeRatio);
+      const engRate = displayViews > 0 ? (((totalLikes + totalComments) / grandTotal) * 100).toFixed(1) : "0.0";
+      const avgPerVid = allVideos.length ? Math.round(displayViews / allVideos.length) : 0;
+
+      document.getElementById("kpi-total").textContent = fmt(displayViews);
+      document.getElementById("kpi-today").textContent = activePlatObj ? `${activePlatObj.name} (${activePlatObj.pct}%)` : `+${fmt(displayToday)} hoy`;
       document.getElementById("kpi-eng").textContent = `${engRate}%`;
       document.getElementById("kpi-likes-sub").textContent = `${fmt(totalLikes)} likes (meta >5%)`;
       document.getElementById("kpi-avg").textContent = fmt(avgPerVid);
       document.getElementById("kpi-videos-sub").textContent = `${fmt(allVideos.length)} vídeos publicados`;
 
-      // 1. Unified Daily Views + Platform %
+      // 1. Unified Daily Views + Clickable Platform Filter Pills
       const rangeLabel = currentRange >= 9000 ? "Todo el histórico" : `Últimos ${currentRange} días`;
-      document.getElementById("main-chart-title").textContent = `📈 Visitas y % por plataforma (${rangeLabel})`;
+      const platTitleSuffix = activePlatObj ? ` · Solo ${activePlatObj.name}` : "";
+      document.getElementById("main-chart-title").textContent = `📈 Visitas y % por plataforma (${rangeLabel}${platTitleSuffix})`;
       const slice = currentRange >= 9000 ? dailySorted : dailySorted.slice(-currentRange);
-      const denom = grandTotal || 1;
-      const pList = [
-        { name: "YouTube", color: "#ff4d4f", views: plat.youtube.views, pct: Number(((plat.youtube.views / denom) * 100).toFixed(1)) },
-        { name: "Facebook", color: "#4ea8ff", views: plat.facebook.views, pct: Number(((plat.facebook.views / denom) * 100).toFixed(1)) },
-        { name: "Instagram", color: "#d946ef", views: plat.instagram.views, pct: Number(((plat.instagram.views / denom) * 100).toFixed(1)) },
-        { name: "TikTok", color: "#25f4ee", views: plat.tiktok.views, pct: Number(((plat.tiktok.views / denom) * 100).toFixed(1)) },
-      ];
-      document.getElementById("plat-pills").innerHTML = pList.map((p) =>
-        `<span class="plat-pill"><i class="dot" style="background:${p.color};width:8px;height:8px;"></i>${p.name}: <span style="color:${p.color};">${p.pct}%</span></span>`
-      ).join("");
-      document.getElementById("share-bar").innerHTML = pList.map((p) =>
-        `<div class="share-seg" style="width:${p.pct}%;background:${p.color};"></div>`
-      ).join("");
+
+      document.getElementById("plat-pills").innerHTML =
+        `<span class="plat-pill ${currentPlatform === "all" ? "selected" : ""}" data-plat="all">🌐 Todas</span>` +
+        pList.map((p) =>
+          `<span class="plat-pill ${currentPlatform === p.key ? "selected" : ""}" data-plat="${p.key}"><i class="dot" style="background:${p.color};width:8px;height:8px;"></i>${p.name}: <span style="color:${p.color};">${p.pct}%</span></span>`
+        ).join("");
+      document.querySelectorAll(".plat-pill[data-plat]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const clicked = el.dataset.plat;
+          currentPlatform = (currentPlatform === clicked && clicked !== "all") ? "all" : clicked;
+          render();
+        });
+      });
+
+      document.getElementById("share-bar").innerHTML = pList.map((p) => {
+        const dim = currentPlatform !== "all" && currentPlatform !== p.key ? "opacity:0.22;" : "";
+        return `<div class="share-seg" style="width:${p.pct}%;background:${p.color};${dim}"></div>`;
+      }).join("");
 
       const rawDaily = slice.length ? slice.map((d) => d.new_views || 0) : [0];
+      const visiblePlats = activePlatObj ? [activePlatObj] : pList;
       if (viewsChart) viewsChart.destroy();
       viewsChart = new Chart(document.getElementById("viewsChart").getContext("2d"), {
         data: {
           labels: slice.length ? slice.map((d) => fmtDate(d.date)) : ["Hoy"],
           datasets: [
-            ...pList.map((p) => ({
+            ...visiblePlats.map((p) => ({
               type: "bar", label: `${p.name} (${p.pct}%)`,
               data: rawDaily.map((v) => Math.round(v * (p.pct / 100))),
               backgroundColor: p.color, borderRadius: 4, stack: "plat", yAxisID: "y", order: 2,
             })),
             {
-              type: "line", label: "Acumuladas",
-              data: slice.length ? slice.map((d) => d.cumulative_views || 0) : [0],
+              type: "line", label: activePlatObj ? `Acumuladas (${activePlatObj.name})` : "Acumuladas",
+              data: slice.length ? slice.map((d) => Math.round((d.cumulative_views || 0) * activeRatio)) : [0],
               borderColor: "#ffd166", borderWidth: 3, pointRadius: 4, pointBackgroundColor: "#ffd166",
               tension: 0.25, yAxisID: "y1", order: 1,
             },
