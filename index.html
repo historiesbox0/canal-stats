@@ -470,12 +470,17 @@
     const MONTHS = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
     const MONTHS_FULL = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
     const SLOTS = ["14:00", "19:00", "22:00", "01:00"];
-    const COUNTRY_NAMES = {
-      MX: "🇲🇽 México", CO: "🇨🇴 Colombia", ES: "🇪🇸 España", AR: "🇦🇷 Argentina",
-      PE: "🇵🇪 Perú", US: "🇺🇸 Estados Unidos", CL: "🇨🇱 Chile", EC: "🇪🇨 Ecuador",
-      VE: "🇻🇪 Venezuela", GT: "🇬🇹 Guatemala", BO: "🇧🇴 Bolivia", DO: "🇩🇴 Rep. Dominicana",
-      HN: "🇭🇳 Honduras", SV: "🇸🇻 El Salvador", PY: "🇵🇾 Paraguay", UY: "🇺🇾 Uruguay",
-      CR: "🇨🇷 Costa Rica", PA: "🇵🇦 Panamá", NI: "🇳🇮 Nicaragua", BR: "🇧🇷 Brasil",
+    const regionNamesEs = (typeof Intl !== "undefined" && Intl.DisplayNames)
+      ? new Intl.DisplayNames(["es"], { type: "region" })
+      : null;
+    const countryNameEs = (code) => {
+      if (!code) return "Desconocido";
+      try {
+        const name = regionNamesEs ? regionNamesEs.of(String(code).toUpperCase()) : null;
+        return name || String(code).toUpperCase();
+      } catch {
+        return String(code).toUpperCase();
+      }
     };
     const fmtDate = (iso) => { if (!iso) return ""; const [, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[(m||1)-1]}`; };
 
@@ -537,7 +542,7 @@
         ? countries.map((c) => `
             <div class="metric-row">
               <div class="metric-head">
-                <span>${COUNTRY_NAMES[c.code] || c.code}</span>
+                <span>${countryNameEs(c.code)}</span>
                 <strong>${c.pct}% · ${fmt(c.views)} vistas</strong>
               </div>
               <div class="bar-bg"><div class="bar-fill" style="width:${Math.max(4, c.pct)}%"></div></div>
