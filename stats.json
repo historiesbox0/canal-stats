@@ -1,6 +1,30 @@
 {
-  "updated_at": "2026-12-30 21:37 CET",
+  "updated_at": "2026-12-30 21:39 CET",
   "pending_comments": [
+    {
+      "id": "UgxIujk9LC24I8tiIPF4AaABAg",
+      "platform": "youtube",
+      "video_id": "k6tnFy3lHf4",
+      "video_title": "¡El MENSAJE de Jesús para ti HOY! 😱 #biblia #fe #shorts",
+      "verse": "",
+      "parent_id": "UgxIujk9LC24I8tiIPF4AaABAg",
+      "author": "@julialimonsanchez",
+      "comment_text": "Jesús",
+      "suggested_reply": "El nombre más hermoso de todos. Que su paz llene tu vida siempre. ¿Cuál es el versículo bíblico que más te fortalece hoy? 🙏",
+      "published_at": "2026-12-30 20:39"
+    },
+    {
+      "id": "Ugxp-SvowmjBq_JnEv14AaABAg",
+      "platform": "youtube",
+      "video_id": "k6tnFy3lHf4",
+      "video_title": "¡El MENSAJE de Jesús para ti HOY! 😱 #biblia #fe #shorts",
+      "verse": "",
+      "parent_id": "Ugxp-SvowmjBq_JnEv14AaABAg",
+      "author": "@silantro-u6x",
+      "comment_text": "Amén",
+      "suggested_reply": "Amén para ti también. Que tengas un día lleno de paz. ¿Desde qué país nos miras? 🙏",
+      "published_at": "2026-12-30 20:36"
+    },
     {
       "id": "UgyRsV69tlJJgisZ1Q94AaABAg",
       "platform": "youtube",
@@ -10,7 +34,7 @@
       "parent_id": "UgyRsV69tlJJgisZ1Q94AaABAg",
       "author": "@lucialuna2730",
       "comment_text": "Amén 🙏",
-      "suggested_reply": "Que estas palabras fortalezcan tu caminar hoy. Me da mucha curiosidad saber, ¿desde",
+      "suggested_reply": "Amén, Lucía. Que tengas una hermosa semana llena de paz. ¿Desde qué país nos acompañas hoy? 🙏",
       "published_at": "2026-12-30 20:30"
     },
     {
@@ -22,7 +46,7 @@
       "parent_id": "UgzLarWUW8stBruG6Jt4AaABAg",
       "author": "@MAXLINESINE",
       "comment_text": "Amén amén",
-      "suggested_reply": "Que estas palabras fortalezcan tu camino hoy. Me encantaría saber, ¿desde qué parte del mundo nos acompa",
+      "suggested_reply": "¡Amén! Recibe muchas bendiciones hoy. Me encantaría saber, ¿cuál es ese versículo que siempre te da fuerzas en los momentos difíciles? 🙏",
       "published_at": "2026-12-30 20:28"
     },
     {
@@ -34,7 +58,7 @@
       "parent_id": "UgxyTewfXqaOFv7VIIh4AaABAg",
       "author": "@BelenTugnoli",
       "comment_text": "AME😇😇😇😇😇😇😇😇😇😇😇😇🙏🙏🙏🙏🙏🙏🙏🙏🙏🙏",
-      "suggested_reply": "Amén, Belén. Me da mucha paz que te gustara el video. ¿Cuál es ese vers",
+      "suggested_reply": "¡Amén, Belén! Que Dios llene tu día de mucha paz y bendiciones. ¿Desde qué país nos miras? 🙏",
       "published_at": "2026-12-30 20:12"
     },
     {
@@ -46,7 +70,7 @@
       "parent_id": "Ugxb8CeensvcVjPL0hh4AaABAg",
       "author": "@EliemFigueroa",
       "comment_text": "Amén 😇😇🙏🙏😇🙏🙏",
-      "suggested_reply": "¡Amén, Eliem! Que la paz del Señor llene tu hogar siempre. Me encantaría",
+      "suggested_reply": "Amén, Eliem. Que Dios te bendiga mucho hoy. ¿Desde qué país nos miras? 🙏",
       "published_at": "2026-12-30 19:22"
     },
     {
@@ -58,7 +82,7 @@
       "parent_id": "UgzLnkICOGjfmdeqBnB4AaABAg",
       "author": "@JerovanCastro",
       "comment_text": "Amén",
-      "suggested_reply": "Amén, que la paz del Señor te acompañe siempre. ¿Hay alguna historia bíblica especial que te gustaría que",
+      "suggested_reply": "¡Amén para ti también, Jerovan! Que Dios guíe tus pasos hoy. ¿Desde qué país nos acompañas? 🙏",
       "published_at": "2026-12-30 19:09"
     },
     {
@@ -168,7 +192,7 @@
       "platforms": {
         "youtube": {
           "connected": true,
-          "subscribers": 156,
+          "subscribers": 157,
           "views": 1073,
           "retention_pct": 72.7
         },
