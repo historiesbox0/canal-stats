@@ -74,9 +74,9 @@
     .plat-pct { font-size: 11.5px; color: var(--muted); font-weight: 700; }
     .plat-tab.active .plat-pct { color: #a5b4fc; }
 
-    /* 3 Clean KPIs */
+    /* 2 Clean KPIs */
     .kpi-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px;
     }
     @media (max-width: 640px) { .kpi-grid { grid-template-columns: 1fr; } }
     .kpi {
@@ -220,11 +220,6 @@
         <div class="kpi-label">Tasa de interacción</div>
         <div class="kpi-value" id="kpi-eng" style="color: var(--green);">0%</div>
         <div class="kpi-sub" id="kpi-likes-sub">0 likes totales</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Media por vídeo</div>
-        <div class="kpi-value" id="kpi-avg">0</div>
-        <div class="kpi-sub" id="kpi-videos-sub">0 vídeos publicados</div>
       </div>
     </section>
 
@@ -434,16 +429,13 @@
       const shownViews = activeP ? activeP.views : grandTotal;
       const shownToday = Math.round((latest.new_views || 0) * ratio);
       const engRate = grandTotal > 0 ? (((totalLikes + totalComments) / grandTotal) * 100).toFixed(1) : "0.0";
-      const avgPerVid = allVideos.length ? Math.round(shownViews / allVideos.length) : 0;
 
       document.getElementById("kpi-total").textContent = fmt(shownViews);
       document.getElementById("kpi-today").innerHTML = activeP
         ? `<strong>${activeP.name}</strong> · ${activeP.pct}% del total`
         : `<strong>+${fmt(shownToday)} hoy</strong> · Suma de ${allVideos.length} vídeos`;
       document.getElementById("kpi-eng").textContent = `${engRate}%`;
-      document.getElementById("kpi-likes-sub").textContent = `${fmt(totalLikes)} likes totales`;
-      document.getElementById("kpi-avg").textContent = fmt(avgPerVid);
-      document.getElementById("kpi-videos-sub").textContent = `${fmt(allVideos.length)} vídeos publicados`;
+      document.getElementById("kpi-likes-sub").textContent = `${fmt(totalLikes)} likes totales · ${fmt(allVideos.length)} vídeos`;
 
       // 1. Unified Views Chart (ALWAYS same clean indigo bars + gold cumulative line)
       const rangeLabel = currentRange >= 9000 ? "Todo el histórico" : `Últimos ${currentRange} días`;
@@ -504,11 +496,11 @@
       const leave = hasRet ? Number((100 - stay).toFixed(1)) : 0;
 
       document.getElementById("ret-center").textContent = hasRet ? `${stay}%` : "—";
-      document.getElementById("ret-stay").textContent = hasRet ? `${stay}%` : "Sin dato aún";
+      document.getElementById("ret-stay").textContent = hasRet ? `${stay}%` : "Procesando";
       document.getElementById("ret-leave").textContent = hasRet ? `${leave}%` : "—";
       const badgeEl = document.getElementById("ret-badge");
       badgeEl.className = `badge ${hasRet && stay >= 70 ? "ok" : "pending"}`;
-      badgeEl.textContent = hasRet ? (stay >= 70 ? "Zona Viral (≥70%)" : "En crecimiento") : "Esperando vistas";
+      badgeEl.textContent = hasRet ? (stay >= 70 ? "Zona Viral (≥70%)" : "En crecimiento") : "Retraso API 24–48h";
 
       if (retentionChart) retentionChart.destroy();
       retentionChart = new Chart(document.getElementById("retentionChart").getContext("2d"), {
