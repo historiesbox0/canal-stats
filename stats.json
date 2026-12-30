@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 22:34 CET",
+  "updated_at": "2026-12-30 22:36 CET",
   "recent_replies": [],
   "channels": [
     {
@@ -96,7 +96,7 @@
         "youtube": {
           "connected": true,
           "subscribers": 159,
-          "views": 1885,
+          "views": 1896,
           "retention_pct": 72.7
         },
         "facebook": {
@@ -128,10 +128,10 @@
         },
         {
           "date": "2026-12-30",
-          "new_views": 1737,
-          "cumulative_views": 1885,
+          "new_views": 1748,
+          "cumulative_views": 1896,
           "total_likes": 433,
-          "video_count": 5
+          "video_count": 6
         }
       ],
       "videos": [
@@ -224,14 +224,34 @@
           "verse": "Isaías 41:10",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 801,
+          "views": 804,
           "likes": 233,
           "comments": 23,
-          "engagement_rate": 31.96,
+          "engagement_rate": 31.84,
           "platforms_published": {
             "youtube": true,
             "facebook": false,
             "instagram": false,
+            "tiktok": false
+          }
+        },
+        {
+          "id": "2026-12-30_2111_mensaje_promesa_ano_nuevo_2027",
+          "video_id": "ve-NjXvcVQY",
+          "fb_video_id": "1217359697288857",
+          "slot": "22:00",
+          "title": "¡La PROMESA de DIOS para tu 2027! 🙏✨ #biblia #fe #shorts",
+          "verse": "Jeremías 29:11",
+          "format": "mensaje_de_dios",
+          "date": "2026-12-30",
+          "views": 8,
+          "likes": 0,
+          "comments": 1,
+          "engagement_rate": 12.5,
+          "platforms_published": {
+            "youtube": true,
+            "facebook": true,
+            "instagram": true,
             "tiktok": false
           }
         }
