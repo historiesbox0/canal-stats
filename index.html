@@ -204,24 +204,64 @@
 
     footer { text-align: center; color: var(--muted); font-size: 11px; margin-top: 14px; }
 
+    /* Pending Comments Approval Queue */
+    .cm-list { display: flex; flex-direction: column; gap: 12px; }
+    .cm-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 15px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .cm-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cm-author { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .cm-meta { font-size: 11px; color: var(--muted); }
+    .cm-quote {
+      background: var(--card-2); border-left: 3px solid var(--primary);
+      border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.45; color: var(--text);
+    }
+    .cm-label { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+    .cm-textarea {
+      width: 100%; min-height: 74px; resize: vertical;
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-family: inherit; font-size: 13px; line-height: 1.45; outline: none;
+    }
+    .cm-textarea:focus { border-color: var(--primary); }
+    .cm-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-approve {
+      flex: 1; background: var(--green); color: #052e16; border: none;
+      border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .btn-approve:hover { filter: brightness(1.06); }
+    .btn-reject {
+      background: var(--card-2); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .btn-reject:hover { color: var(--text); border-color: #ef4444; }
+    .nav-badge {
+      position: absolute; top: 2px; right: 12%;
+      background: #ef4444; color: #fff; font-size: 9.5px; font-weight: 800;
+      min-width: 16px; height: 16px; border-radius: 999px;
+      display: none; place-items: center; padding: 0 4px;
+    }
+    .nav-badge.show { display: grid; }
+
     /* Native App Fixed Bottom Tab Bar (YouTube Studio / Metricool Style) */
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
       background: rgba(16, 16, 26, 0.92);
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
-      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+      padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
       display: flex; justify-content: center;
     }
     .bottom-nav-inner {
-      width: 100%; max-width: 640px;
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+      width: 100%; max-width: 680px;
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px;
     }
     .nav-item {
+      position: relative;
       background: transparent; border: none; color: var(--muted);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 4px; padding: 6px 2px; border-radius: 12px; cursor: pointer;
-      font-size: 10.5px; font-weight: 600; transition: all 0.15s ease;
+      gap: 3px; padding: 6px 2px; border-radius: 12px; cursor: pointer;
+      font-size: 10px; font-weight: 600; transition: all 0.15s ease;
     }
     .nav-item svg { width: 21px; height: 21px; stroke-width: 2; fill: none; stroke: currentColor; }
     .nav-item:hover { color: var(--text); }
@@ -412,6 +452,15 @@
       </section>
     </main>
 
+    <!-- ==================== SCREEN 6: COMENTARIOS (APROBACIÓN) ==================== -->
+    <main id="screen-comentarios" class="screen">
+      <div class="screen-header">
+        <div class="screen-title">💬 Comentarios pendientes de aprobar</div>
+        <span class="card-sub" id="cm-count-label">0 pendientes</span>
+      </div>
+      <div class="cm-list" id="comments-queue"></div>
+    </main>
+
     <!-- ==================== SCREEN 5: MONETIZACIÓN ==================== -->
     <main id="screen-monetizar" class="screen">
       <div class="screen-header">
@@ -441,6 +490,11 @@
       <button class="nav-item" data-screen="audiencia">
         <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         <span>Audiencia</span>
+      </button>
+      <button class="nav-item" data-screen="comentarios">
+        <span class="nav-badge" id="nav-cm-badge">0</span>
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Comentarios</span>
       </button>
       <button class="nav-item" data-screen="videos">
         <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
@@ -726,6 +780,9 @@
       // SCREEN 2: AUDIENCE
       renderAudience(channels);
 
+      // SCREEN 6: PENDING COMMENTS QUEUE
+      renderCommentsQueue();
+
       // SCREEN 3: VIDEOS & HOURS
       const fmtStats = {
         mensaje_de_dios: { label: "Mensaje de Dios", views: 0, likes: 0, n: 0 },
@@ -826,6 +883,60 @@
     }
 
     const REFRESH_ENDPOINT = "https://cozy-shorts-scheduler.historiesbox0.workers.dev/refresh";
+    const COMMENT_ACTION_ENDPOINT = "https://cozy-shorts-scheduler.historiesbox0.workers.dev/comment-action";
+
+    function renderCommentsQueue() {
+      const items = (DATA && DATA.pending_comments) || [];
+      const badge = document.getElementById("nav-cm-badge");
+      badge.textContent = items.length;
+      badge.classList.toggle("show", items.length > 0);
+      document.getElementById("cm-count-label").textContent = `${items.length} ${items.length === 1 ? "pendiente" : "pendientes"}`;
+
+      const container = document.getElementById("comments-queue");
+      if (!items.length) {
+        container.innerHTML = `<div class="empty-state">No tienes comentarios pendientes de aprobar ahora mismo.<br/>Cuando alguien comente en tus vídeos, aquí aparecerá el borrador listo para editar o aceptar en 1 clic.</div>`;
+        return;
+      }
+      container.innerHTML = items.map((c, idx) => `
+        <div class="cm-card" id="cm-card-${idx}">
+          <div class="cm-top">
+            <div>
+              <div class="cm-author">${c.author || "Espectador"}</div>
+              <div class="cm-meta">${c.platform === "facebook" ? "Facebook" : "YouTube"} · ${c.video_title || ""}</div>
+            </div>
+            <span class="cm-meta">${c.published_at || ""}</span>
+          </div>
+          <div class="cm-quote">${(c.comment_text || "").replace(/</g, "&lt;")}</div>
+          <div class="cm-label">Respuesta sugerida (puedes editarla antes de aceptar)</div>
+          <textarea class="cm-textarea" id="cm-text-${idx}">${(c.suggested_reply || "").replace(/</g, "&lt;")}</textarea>
+          <div class="cm-actions">
+            <button class="btn-approve" onclick="handleCommentAction('approve', '${c.id}', ${idx})">✓ Aprobar y publicar</button>
+            <button class="btn-reject" onclick="handleCommentAction('reject', '${c.id}', ${idx})">Descartar</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function handleCommentAction(action, commentId, idx) {
+      const card = document.getElementById(`cm-card-${idx}`);
+      const textarea = document.getElementById(`cm-text-${idx}`);
+      const replyText = textarea ? textarea.value.trim() : "";
+      if (card) {
+        card.innerHTML = `<div class="empty-state">${action === "approve" ? "Publicando respuesta en directo (~20 s)..." : "Descartando comentario..."}</div>`;
+      }
+      try {
+        await fetch(COMMENT_ACTION_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action, comment_id: commentId, reply_text: replyText }),
+        });
+        DATA.pending_comments = (DATA.pending_comments || []).filter((c) => c.id !== commentId);
+        renderCommentsQueue();
+        setTimeout(() => loadStats().catch(() => {}), 25000);
+      } catch {
+        if (card) card.innerHTML = `<div class="empty-state">Error de conexión. Recarga la página e inténtalo de nuevo.</div>`;
+      }
+    }
 
     async function loadStats() {
       const res = await fetch(`./stats.json?t=${Date.now()}`, { cache: "no-store" });
