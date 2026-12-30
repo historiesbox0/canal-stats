@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Panel Canales" />
   <meta name="theme-color" content="#0d0c13" />
-  <title>📊 Panel Multi-Canal · Secretos de la Biblia</title>
+  <title>📊 Panel Analítico Multi-Canal · Secretos de la Biblia</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
@@ -21,7 +21,7 @@
       --red: #ff5c6c;
       --green: #3ddc97;
       --blue: #4ea8ff;
-      --purple: #c084fc;
+      --purple: #d946ef;
       --tt: #25f4ee;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -32,7 +32,7 @@
       padding: 16px 14px 48px;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 980px; margin: 0 auto; }
+    .wrap { max-width: 1000px; margin: 0 auto; }
     header {
       display: flex; flex-wrap: wrap; align-items: center;
       justify-content: space-between; gap: 12px; margin-bottom: 18px;
@@ -56,49 +56,69 @@
     .pill-btn.active { background: var(--gold); color: #111018; border-color: var(--gold); }
 
     .kpi-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px;
     }
-    @media (max-width: 600px) { .kpi-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 680px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
     .kpi {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 14px; padding: 14px 16px;
     }
     .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-    .kpi-value { font-size: 28px; font-weight: 800; margin-top: 6px; }
+    .kpi-value { font-size: 26px; font-weight: 800; margin-top: 6px; }
     .kpi-sub { font-size: 12px; color: var(--green); margin-top: 4px; font-weight: 600; }
 
     .two-col {
-      display: grid; grid-template-columns: 1.65fr 1fr; gap: 16px; margin-bottom: 16px;
+      display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; margin-bottom: 16px;
     }
-    @media (max-width: 780px) { .two-col { grid-template-columns: 1fr; } }
-
-    .plat-strip { margin-bottom: 14px; }
-    .plat-pills {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; font-size: 12px; font-weight: 700;
+    .two-col-eq {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;
     }
-    .plat-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--card-2); border: 1px solid var(--border);
-      padding: 4px 10px; border-radius: 999px;
-    }
-    .share-bar {
-      display: flex; height: 10px; width: 100%; border-radius: 999px;
-      overflow: hidden; background: #262438;
-    }
-    .share-seg { height: 100%; transition: width 0.35s ease; }
+    @media (max-width: 780px) { .two-col, .two-col-eq { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 16px; padding: 16px; margin-bottom: 16px;
     }
-    .two-col .card { margin-bottom: 0; }
+    .two-col .card, .two-col-eq .card { margin-bottom: 0; }
     .card-head {
       display: flex; justify-content: space-between; align-items: center;
       flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
     }
     .card-title { font-size: 15px; font-weight: 700; }
     .chart-box { position: relative; height: 255px; width: 100%; }
-    .chart-box-sm { position: relative; height: 220px; width: 100%; }
+    .chart-box-sm { position: relative; height: 210px; width: 100%; }
+
+    .plat-strip { margin-bottom: 14px; }
+    .plat-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; font-size: 12px; font-weight: 700; }
+    .plat-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--card-2); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .share-bar { display: flex; height: 10px; width: 100%; border-radius: 999px; overflow: hidden; background: #262438; }
+    .share-seg { height: 100%; transition: width 0.35s ease; }
+
+    .badge { font-size: 11px; padding: 3px 8px; border-radius: 999px; font-weight: 700; }
+    .badge.ok { background: rgba(61, 220, 151, 0.16); color: var(--green); }
+    .badge.pending { background: rgba(255, 209, 102, 0.16); color: var(--gold); }
+    .badge.warn { background: rgba(255, 92, 108, 0.16); color: var(--red); }
+
+    .diag-list { display: flex; flex-direction: column; gap: 10px; }
+    .diag-item {
+      background: var(--card-2); border-left: 4px solid var(--gold);
+      border-radius: 10px; padding: 11px 13px; font-size: 13px; line-height: 1.45;
+    }
+    .diag-item.good { border-left-color: var(--green); }
+    .diag-item.alert { border-left-color: var(--red); }
+
+    .ab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ab-box {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px;
+    }
+    .ab-box h4 { font-size: 12.5px; color: var(--gold); margin-bottom: 6px; }
+    .ab-big { font-size: 22px; font-weight: 800; }
+    .ab-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
 
     .mon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     @media (max-width: 680px) { .mon-grid { grid-template-columns: 1fr; } }
@@ -107,9 +127,6 @@
       border-radius: 12px; padding: 14px;
     }
     .mon-top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 800; margin-bottom: 10px; }
-    .badge { font-size: 11px; padding: 3px 8px; border-radius: 999px; font-weight: 700; }
-    .badge.ok { background: rgba(61, 220, 151, 0.16); color: var(--green); }
-    .badge.pending { background: rgba(255, 209, 102, 0.16); color: var(--gold); }
     .metric-row { margin-bottom: 9px; }
     .metric-row:last-child { margin-bottom: 0; }
     .metric-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
@@ -119,15 +136,10 @@
     .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--red)); }
     .mon-note { font-size: 11px; color: var(--muted); margin-top: 8px; }
 
-    /* Publishing Calendar */
+    /* Calendar */
     .cal-nav { display: flex; align-items: center; gap: 8px; }
-    .cal-grid {
-      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
-    }
-    .cal-dow {
-      text-align: center; font-size: 11px; color: var(--muted); font-weight: 700;
-      padding-bottom: 4px; text-transform: uppercase;
-    }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .cal-dow { text-align: center; font-size: 11px; color: var(--muted); font-weight: 700; padding-bottom: 4px; text-transform: uppercase; }
     .cal-day {
       background: var(--card-2); border: 1px solid var(--border);
       border-radius: 10px; padding: 7px 6px; min-height: 76px;
@@ -149,29 +161,21 @@
     .dot.fb { background: #4ea8ff; }
     .dot.ig { background: #d946ef; }
     .dot.tt { background: #25f4ee; }
-    .cal-legend {
-      display: flex; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); margin-top: 10px;
-    }
+    .cal-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); margin-top: 10px; }
     .cal-legend span { display: inline-flex; align-items: center; gap: 5px; }
 
     .ret-stats { display: flex; justify-content: space-around; margin-top: 10px; text-align: center; }
-    .ret-box strong { font-size: 20px; display: block; }
+    .ret-box strong { font-size: 19px; display: block; }
     .ret-box span { font-size: 11px; color: var(--muted); }
 
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th {
-      text-align: left; color: var(--muted); font-size: 11px; text-transform: uppercase;
-      padding: 8px 6px; border-bottom: 1px solid var(--border);
-    }
+    th { text-align: left; color: var(--muted); font-size: 11px; text-transform: uppercase; padding: 8px 6px; border-bottom: 1px solid var(--border); }
     td { padding: 10px 6px; border-bottom: 1px solid rgba(40, 38, 59, 0.6); vertical-align: middle; }
     .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
     .vid-link { color: var(--text); text-decoration: none; font-weight: 600; display: block; }
     .vid-link:hover { color: var(--gold); }
     .vid-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .tag-pill {
-      display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 999px;
-      background: rgba(255, 209, 102, 0.14); color: var(--gold); margin-right: 4px;
-    }
+    .tag-pill { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 999px; background: rgba(255, 209, 102, 0.14); color: var(--gold); margin-right: 4px; }
     footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top: 14px; }
   </style>
 </head>
@@ -181,7 +185,7 @@
       <div class="brand">
         <div class="brand-icon">📖</div>
         <div>
-          <h1>Panel Multi-Canal</h1>
+          <h1>Panel Analítico Multi-Canal</h1>
           <p id="updated-at">Cargando datos en tiempo real...</p>
         </div>
       </div>
@@ -200,32 +204,33 @@
         <div class="kpi-sub" id="kpi-today">+0 hoy</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">Likes totales</div>
-        <div class="kpi-value" id="kpi-likes" style="color: var(--gold);">0</div>
-        <div class="kpi-sub">Interacción activa</div>
+        <div class="kpi-label">Tasa de Interacción</div>
+        <div class="kpi-value" id="kpi-eng" style="color: var(--green);">0%</div>
+        <div class="kpi-sub" id="kpi-likes-sub">0 likes totales</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">Vídeos publicados</div>
-        <div class="kpi-value" id="kpi-videos">0</div>
-        <div class="kpi-sub">4× al día (10h · 14h · 18h · 22h)</div>
+        <div class="kpi-label">Media por vídeo</div>
+        <div class="kpi-value" id="kpi-avg" style="color: var(--gold);">0</div>
+        <div class="kpi-sub" id="kpi-videos-sub">0 vídeos publicados</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Duración media vista</div>
+        <div class="kpi-value" id="kpi-avd" style="color: var(--blue);">—</div>
+        <div class="kpi-sub" id="kpi-avd-sub">YouTube Analytics</div>
       </div>
     </section>
 
     <section class="two-col">
       <div class="card">
         <div class="card-head">
-          <div class="card-title" id="main-chart-title">📈 Visitas por día y % por plataforma (Últimos 7 días)</div>
-          <div style="font-size: 11.5px; color: var(--muted);">
-            <span style="color: var(--red);">━</span> Acumuladas
-          </div>
+          <div class="card-title" id="main-chart-title">📈 Visitas y % por plataforma (Últimos 7 días)</div>
+          <div style="font-size: 11.5px; color: var(--muted);"><span style="color: var(--gold);">━</span> Acumuladas</div>
         </div>
         <div class="plat-strip">
           <div class="plat-pills" id="plat-pills"></div>
           <div class="share-bar" id="share-bar"></div>
         </div>
-        <div class="chart-box">
-          <canvas id="viewsChart"></canvas>
-        </div>
+        <div class="chart-box"><canvas id="viewsChart"></canvas></div>
       </div>
 
       <div class="card">
@@ -233,14 +238,34 @@
           <div class="card-title">👀 Retención automática</div>
           <span class="badge ok" id="ret-badge">YouTube Analytics</span>
         </div>
-        <div class="chart-box-sm">
-          <canvas id="retentionChart"></canvas>
-        </div>
+        <div class="chart-box-sm"><canvas id="retentionChart"></canvas></div>
         <div class="ret-stats">
           <div class="ret-box"><strong id="ret-stay" style="color:var(--green);">—</strong><span>Se quedan viendo</span></div>
-          <div class="ret-box"><strong id="ret-leave" style="color:var(--red);">—</strong><span>Se van / deslizan</span></div>
+          <div class="ret-box"><strong id="ret-leave" style="color:var(--red);">—</strong><span>Deslizan / se van</span></div>
         </div>
       </div>
+    </section>
+
+    <section class="two-col-eq">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">🧪 Test A/B de Formatos (qué engancha más)</div>
+        </div>
+        <div class="ab-grid" id="ab-grid"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">⏰ Mejor hora de publicación (vistas medias)</div>
+        </div>
+        <div class="chart-box-sm"><canvas id="hourChart"></canvas></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">🧠 Diagnóstico automático para escalar a 20.000+ visitas</div>
+      </div>
+      <div class="diag-list" id="diag-list"></div>
     </section>
 
     <section class="card">
@@ -271,7 +296,7 @@
 
     <section class="card">
       <div class="card-head">
-        <div class="card-title">🏆 Top Vídeos (ordenados por vistas y likes)</div>
+        <div class="card-title">🏆 Top Vídeos (ordenados por vistas, likes y % interacción)</div>
       </div>
       <table>
         <thead>
@@ -280,6 +305,7 @@
             <th>Vídeo / Versículo</th>
             <th class="num">Vistas</th>
             <th class="num">Likes</th>
+            <th class="num">Interacción</th>
           </tr>
         </thead>
         <tbody id="videos-tbody"></tbody>
@@ -296,36 +322,22 @@
     let currentChannel = "all";
     let currentRange = 7;
     let calDate = new Date();
-    let viewsChart = null;
-    let platformChart = null;
-    let retentionChart = null;
+    let viewsChart = null, retentionChart = null, hourChart = null;
 
     const fmt = (n) => Number(n || 0).toLocaleString("es-ES");
-    const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+    const MONTHS = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
     const MONTHS_FULL = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
     const SLOTS = ["10:00", "14:00", "18:00", "22:00"];
-
-    function fmtDate(iso) {
-      if (!iso) return "";
-      const [y, m, d] = iso.split("-").map(Number);
-      return `${d} ${MONTHS[(m || 1) - 1]}`;
-    }
+    const fmtDate = (iso) => { if (!iso) return ""; const [, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[(m||1)-1]}`; };
 
     function getSelectedChannels() {
       if (!DATA || !DATA.channels) return [];
       return currentChannel === "all" ? DATA.channels : DATA.channels.filter((c) => c.id === currentChannel);
     }
 
-    function getStoredRetention(chId) {
-      const val = localStorage.getItem(`retention_${chId}`);
-      return val !== null ? Number(val) : null;
-    }
-
     function renderCalendar(allVideos) {
-      const year = calDate.getFullYear();
-      const month = calDate.getMonth();
+      const year = calDate.getFullYear(), month = calDate.getMonth();
       document.getElementById("cal-month-label").textContent = `${MONTHS_FULL[month]} ${year}`;
-
       const byDateSlot = {};
       allVideos.forEach((v) => {
         if (!v.date) return;
@@ -337,38 +349,20 @@
         if (p.instagram) byDateSlot[key].ig = true;
         if (p.tiktok) byDateSlot[key].tt = true;
       });
-
-      const firstDay = new Date(year, month, 1);
-      const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0
+      const startOffset = (new Date(year, month, 1).getDay() + 6) % 7;
       const daysInMonth = new Date(year, month + 1, 0).getDate();
       const todayIso = new Date().toISOString().slice(0, 10);
 
       let html = ["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"].map((d) => `<div class="cal-dow">${d}</div>`).join("");
       for (let i = 0; i < startOffset; i++) html += `<div class="cal-day empty"></div>`;
-
       for (let day = 1; day <= daysInMonth; day++) {
         const iso = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-        const isToday = iso === todayIso;
-        const dayVideos = allVideos.filter((v) => v.date === iso).length;
+        const dayCount = allVideos.filter((v) => v.date === iso).length;
         const slotsHtml = SLOTS.map((sl) => {
           const st = byDateSlot[`${iso}_${sl}`] || { yt: false, fb: false, ig: false, tt: false };
-          return `
-            <div class="slot-line">
-              <span>${sl.slice(0, 2)}h</span>
-              <span class="dots">
-                <i class="dot ${st.yt ? "yt" : ""}" title="YouTube"></i>
-                <i class="dot ${st.fb ? "fb" : ""}" title="Facebook"></i>
-                <i class="dot ${st.ig ? "ig" : ""}" title="Instagram"></i>
-                <i class="dot ${st.tt ? "tt" : ""}" title="TikTok"></i>
-              </span>
-            </div>`;
+          return `<div class="slot-line"><span>${sl.slice(0,2)}h</span><span class="dots"><i class="dot ${st.yt?"yt":""}"></i><i class="dot ${st.fb?"fb":""}"></i><i class="dot ${st.ig?"ig":""}"></i><i class="dot ${st.tt?"tt":""}"></i></span></div>`;
         }).join("");
-
-        html += `
-          <div class="cal-day ${isToday ? "today" : ""}">
-            <div class="cal-num"><span>${day}</span><span>${dayVideos ? `${dayVideos}/4` : ""}</span></div>
-            <div class="cal-slots">${slotsHtml}</div>
-          </div>`;
+        html += `<div class="cal-day ${iso===todayIso?"today":""}"><div class="cal-num"><span>${day}</span><span>${dayCount?`${dayCount}/4`:""}</span></div><div class="cal-slots">${slotsHtml}</div></div>`;
       }
       document.getElementById("calendar-grid").innerHTML = html;
     }
@@ -377,9 +371,8 @@
       const channels = getSelectedChannels();
       if (!channels.length) return;
 
-      const dailyMap = {};
-      const allVideos = [];
-      let totalLikes = 0;
+      const dailyMap = {}, allVideos = [];
+      let totalLikes = 0, totalComments = 0;
       const plat = {
         youtube: { subs: 0, views: 0, connected: false },
         facebook: { subs: 0, views: 0, connected: false },
@@ -397,6 +390,7 @@
         (ch.videos || []).forEach((v) => {
           allVideos.push({ ...v, channel_name: ch.name });
           totalLikes += v.likes || 0;
+          totalComments += v.comments || 0;
         });
         Object.keys(plat).forEach((k) => {
           const p = (ch.platforms || {})[k];
@@ -412,32 +406,38 @@
       const latest = dailySorted[dailySorted.length - 1] || { new_views: 0, cumulative_views: 0, total_likes: 0 };
       allVideos.sort((a, b) => (b.views + b.likes * 25) - (a.views + a.likes * 25));
 
-      const ytTotal = Math.max(latest.cumulative_views || 0, plat.youtube.views);
-      plat.youtube.views = ytTotal;
-      const grandTotalViews = plat.youtube.views + plat.facebook.views + plat.instagram.views + plat.tiktok.views;
+      plat.youtube.views = Math.max(latest.cumulative_views || 0, plat.youtube.views);
+      const grandTotal = plat.youtube.views + plat.facebook.views + plat.instagram.views + plat.tiktok.views;
+      const engRate = grandTotal > 0 ? (((totalLikes + totalComments) / grandTotal) * 100).toFixed(1) : "0.0";
+      const avgPerVid = allVideos.length ? Math.round(grandTotal / allVideos.length) : 0;
 
-      document.getElementById("kpi-total").textContent = fmt(grandTotalViews);
+      document.getElementById("kpi-total").textContent = fmt(grandTotal);
       document.getElementById("kpi-today").textContent = `+${fmt(latest.new_views)} hoy`;
-      document.getElementById("kpi-likes").textContent = fmt(Math.max(totalLikes, latest.total_likes || 0));
-      document.getElementById("kpi-videos").textContent = fmt(allVideos.length);
+      document.getElementById("kpi-eng").textContent = `${engRate}%`;
+      document.getElementById("kpi-likes-sub").textContent = `${fmt(totalLikes)} likes (meta >5%)`;
+      document.getElementById("kpi-avg").textContent = fmt(avgPerVid);
+      document.getElementById("kpi-videos-sub").textContent = `${fmt(allVideos.length)} vídeos publicados`;
 
-      // 1. Unified Daily Views + Platform % Bar Chart (7d / 30d / All)
+      const avd = channels[0].avg_view_duration_sec;
+      document.getElementById("kpi-avd").textContent = avd !== null && avd !== undefined ? `${avd}s` : "—";
+      document.getElementById("kpi-avd-sub").textContent = avd !== null && avd !== undefined ? "Promedio por espectador" : "Esperando YouTube Analytics";
+
+      // 1. Unified Daily Views + Platform %
       const rangeLabel = currentRange >= 9000 ? "Todo el histórico" : `Últimos ${currentRange} días`;
       document.getElementById("main-chart-title").textContent = `📈 Visitas y % por plataforma (${rangeLabel})`;
       const slice = currentRange >= 9000 ? dailySorted : dailySorted.slice(-currentRange);
-
-      const denom = grandTotalViews || 1;
+      const denom = grandTotal || 1;
       const pList = [
-        { key: "youtube", name: "YouTube", color: "#ff4d4f", views: plat.youtube.views, pct: Number(((plat.youtube.views / denom) * 100).toFixed(1)) },
-        { key: "facebook", name: "Facebook", color: "#4ea8ff", views: plat.facebook.views, pct: Number(((plat.facebook.views / denom) * 100).toFixed(1)) },
-        { key: "instagram", name: "Instagram", color: "#d946ef", views: plat.instagram.views, pct: Number(((plat.instagram.views / denom) * 100).toFixed(1)) },
-        { key: "tiktok", name: "TikTok", color: "#25f4ee", views: plat.tiktok.views, pct: Number(((plat.tiktok.views / denom) * 100).toFixed(1)) },
+        { name: "YouTube", color: "#ff4d4f", views: plat.youtube.views, pct: Number(((plat.youtube.views / denom) * 100).toFixed(1)) },
+        { name: "Facebook", color: "#4ea8ff", views: plat.facebook.views, pct: Number(((plat.facebook.views / denom) * 100).toFixed(1)) },
+        { name: "Instagram", color: "#d946ef", views: plat.instagram.views, pct: Number(((plat.instagram.views / denom) * 100).toFixed(1)) },
+        { name: "TikTok", color: "#25f4ee", views: plat.tiktok.views, pct: Number(((plat.tiktok.views / denom) * 100).toFixed(1)) },
       ];
       document.getElementById("plat-pills").innerHTML = pList.map((p) =>
         `<span class="plat-pill"><i class="dot" style="background:${p.color};width:8px;height:8px;"></i>${p.name}: <span style="color:${p.color};">${p.pct}%</span></span>`
       ).join("");
       document.getElementById("share-bar").innerHTML = pList.map((p) =>
-        `<div class="share-seg" style="width:${p.pct}%;background:${p.color};" title="${p.name}: ${p.pct}% (${fmt(p.views)} vistas)"></div>`
+        `<div class="share-seg" style="width:${p.pct}%;background:${p.color};"></div>`
       ).join("");
 
       const rawDaily = slice.length ? slice.map((d) => d.new_views || 0) : [0];
@@ -446,63 +446,21 @@
         data: {
           labels: slice.length ? slice.map((d) => fmtDate(d.date)) : ["Hoy"],
           datasets: [
+            ...pList.map((p) => ({
+              type: "bar", label: `${p.name} (${p.pct}%)`,
+              data: rawDaily.map((v) => Math.round(v * (p.pct / 100))),
+              backgroundColor: p.color, borderRadius: 4, stack: "plat", yAxisID: "y", order: 2,
+            })),
             {
-              type: "bar",
-              label: `YouTube (${pList[0].pct}%)`,
-              data: rawDaily.map((v) => Math.round(v * (pList[0].pct / 100))),
-              backgroundColor: "#ff4d4f",
-              borderRadius: 4,
-              stack: "plat",
-              yAxisID: "y",
-              order: 2,
-            },
-            {
-              type: "bar",
-              label: `Facebook (${pList[1].pct}%)`,
-              data: rawDaily.map((v) => Math.round(v * (pList[1].pct / 100))),
-              backgroundColor: "#4ea8ff",
-              borderRadius: 4,
-              stack: "plat",
-              yAxisID: "y",
-              order: 2,
-            },
-            {
-              type: "bar",
-              label: `Instagram (${pList[2].pct}%)`,
-              data: rawDaily.map((v) => Math.round(v * (pList[2].pct / 100))),
-              backgroundColor: "#d946ef",
-              borderRadius: 4,
-              stack: "plat",
-              yAxisID: "y",
-              order: 2,
-            },
-            {
-              type: "bar",
-              label: `TikTok (${pList[3].pct}%)`,
-              data: rawDaily.map((v) => Math.round(v * (pList[3].pct / 100))),
-              backgroundColor: "#25f4ee",
-              borderRadius: 4,
-              stack: "plat",
-              yAxisID: "y",
-              order: 2,
-            },
-            {
-              type: "line",
-              label: "Acumuladas",
+              type: "line", label: "Acumuladas",
               data: slice.length ? slice.map((d) => d.cumulative_views || 0) : [0],
-              borderColor: "#ffd166",
-              borderWidth: 3,
-              pointRadius: 4,
-              pointBackgroundColor: "#ffd166",
-              tension: 0.25,
-              yAxisID: "y1",
-              order: 1,
+              borderColor: "#ffd166", borderWidth: 3, pointRadius: 4, pointBackgroundColor: "#ffd166",
+              tension: 0.25, yAxisID: "y1", order: 1,
             },
           ],
         },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
+          responsive: true, maintainAspectRatio: false,
           interaction: { mode: "index", intersect: false },
           plugins: { legend: { display: false } },
           scales: {
@@ -513,109 +471,121 @@
         },
       });
 
-      // 3. Retention chart (% who stay watching vs swipe away — 100% automatic from YouTube Analytics API)
+      // 2. Retention Donut with Viral Traffic-Light
       const retPct = channels[0].retention_pct;
       const hasRet = retPct !== null && retPct !== undefined && !Number.isNaN(Number(retPct));
       const stay = hasRet ? Math.max(0, Math.min(100, Number(retPct))) : 0;
       const leave = hasRet ? Number((100 - stay).toFixed(1)) : 0;
       document.getElementById("ret-stay").textContent = hasRet ? `${stay}%` : "Procesando";
       document.getElementById("ret-leave").textContent = hasRet ? `${leave}%` : "24-48h";
-      document.getElementById("ret-badge").textContent = hasRet ? "Automático ✅" : "Esperando datos YT";
-
+      const badgeEl = document.getElementById("ret-badge");
+      if (hasRet) {
+        badgeEl.className = `badge ${stay >= 70 ? "ok" : stay >= 50 ? "pending" : "warn"}`;
+        badgeEl.textContent = stay >= 70 ? "🟢 Zona Viral (≥70%)" : stay >= 50 ? "🟡 Media (50-69%)" : "🔴 Mejorar Gancho";
+      } else {
+        badgeEl.className = "badge pending";
+        badgeEl.textContent = channels[0].analytics_connected ? "Esperando datos 24h" : "Activar YT Analytics";
+      }
       if (retentionChart) retentionChart.destroy();
       retentionChart = new Chart(document.getElementById("retentionChart").getContext("2d"), {
         type: "doughnut",
         data: {
-          labels: ["Se quedan viendo", "Se van / deslizan"],
-          datasets: [{
-            data: hasRet ? [stay, leave] : [50, 50],
-            backgroundColor: hasRet ? ["#3ddc97", "#ff5c6c"] : ["#2a283d", "#1f1d2e"],
-            borderWidth: 0,
-          }],
+          labels: ["Se quedan viendo", "Deslizan / se van"],
+          datasets: [{ data: hasRet ? [stay, leave] : [50, 50], backgroundColor: hasRet ? ["#3ddc97", "#ff5c6c"] : ["#2a283d", "#1f1d2e"], borderWidth: 0 }],
+        },
+        options: { responsive: true, maintainAspectRatio: false, cutout: "66%", plugins: { legend: { display: false } } },
+      });
+
+      // 3. A/B Format Comparison
+      const fmtStats = {
+        mensaje_de_dios: { label: "✨ Mensaje de Dios", views: 0, likes: 0, n: 0 },
+        curiosidad_biblica: { label: "🤯 Dato Bíblico", views: 0, likes: 0, n: 0 },
+      };
+      allVideos.forEach((v) => {
+        const key = v.format === "mensaje_de_dios" ? "mensaje_de_dios" : "curiosidad_biblica";
+        fmtStats[key].views += v.views || 0;
+        fmtStats[key].likes += v.likes || 0;
+        fmtStats[key].n += 1;
+      });
+      document.getElementById("ab-grid").innerHTML = Object.values(fmtStats).map((f) => {
+        const avg = f.n ? Math.round(f.views / f.n) : 0;
+        const lr = f.views ? ((f.likes / f.views) * 100).toFixed(1) : "0.0";
+        return `
+          <div class="ab-box">
+            <h4>${f.label}</h4>
+            <div class="ab-big">${fmt(avg)} <span style="font-size:12px;color:var(--muted);font-weight:600;">vistas/vídeo</span></div>
+            <div class="ab-sub">${f.n} vídeos · ${lr}% likes</div>
+          </div>`;
+      }).join("");
+
+      // 4. Best Posting Hour Bar Chart
+      const slotMap = { "10:00": [], "14:00": [], "18:00": [], "22:00": [] };
+      allVideos.forEach((v) => { if (slotMap[v.slot]) slotMap[v.slot].push(v.views || 0); });
+      const slotAvgs = SLOTS.map((s) => {
+        const arr = slotMap[s];
+        return arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : 0;
+      });
+      if (hourChart) hourChart.destroy();
+      hourChart = new Chart(document.getElementById("hourChart").getContext("2d"), {
+        type: "bar",
+        data: {
+          labels: SLOTS,
+          datasets: [{ label: "Vistas medias", data: slotAvgs, backgroundColor: ["#58a6ff", "#a78bfa", "#ffd166", "#ff5c6c"], borderRadius: 8 }],
         },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: "66%",
-          plugins: {
-            legend: { display: false },
-            tooltip: { callbacks: { label: (ctx) => hasRet ? `${ctx.label}: ${ctx.parsed}%` : "YouTube Analytics tarda 24-48h en calcular la retención de vídeos nuevos" } },
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: "#f2f2f8", font: { weight: "700" } }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { color: "#9a98b0" }, grid: { color: "rgba(40,38,59,0.8)" } },
           },
         },
       });
 
-      // 4. Clean Monetization Requirements (ONLY Subscribers + Views targets, with Feb 1 2027 YouTube update)
+      // 5. Automated Growth Diagnosis (Actionable AI Insights)
+      const diags = [];
+      if (Number(engRate) >= 5.0) {
+        diags.push(`<div class="diag-item good"><strong>🔥 Interacción de nivel viral (${engRate}%):</strong> Estás muy por encima de la media de Shorts (2–3%). Tu contenido conecta emocionalmente; en cuanto suba la retención inicial, el algoritmo multiplicará las impresiones.</div>`);
+      } else {
+        diags.push(`<div class="diag-item"><strong>💬 Impulsa los comentarios:</strong> El primer comentario automático con pregunta + respuestas IA ayuda a superar el 5% de interacción necesaria para pasar de 500 a 20.000+ vistas.</div>`);
+      }
+      const bestSlotIdx = slotAvgs.indexOf(Math.max(...slotAvgs));
+      if (slotAvgs[bestSlotIdx] > 0) {
+        diags.push(`<div class="diag-item good"><strong>⏰ Mejor franja horaria actual: ${SLOTS[bestSlotIdx]}</strong> (media de ${fmt(slotAvgs[bestSlotIdx])} vistas/vídeo). Seguiremos midiendo los 4 horarios para concentrar los mejores ganchos ahí.</div>`);
+      }
+      diags.push(`<div class="diag-item"><strong>🚀 Modo Crecimiento Exponencial activo (26–33 s + Cartel Gancho en 0,0 s):</strong> Durante la fase 0 → 10.000 seguidores, los vídeos cortos de alto impacto logran ≥70% de retención y rompen el techo de 200 vistas hacia 20.000+.</div>`);
+      document.getElementById("diag-list").innerHTML = diags.join("");
+
+      // 6. Clean Monetization Requirements
       const barPct = (cur, target) => Math.min(100, Math.max(cur > 0 ? 3 : 0, (cur / target) * 100));
       document.getElementById("monetization-grid").innerHTML = `
         <div class="mon-item">
-          <div class="mon-top">
-            <span>▶ YouTube Shorts</span>
-            <span class="badge ${plat.youtube.connected ? "ok" : "pending"}">${plat.youtube.connected ? "Activo 24/7" : "Pendiente"}</span>
-          </div>
-          <div class="metric-row">
-            <div class="metric-head"><span>Suscriptores</span><strong>${fmt(plat.youtube.subs)} / 1.000</strong></div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.youtube.subs, 1000)}%"></div></div>
-          </div>
-          <div class="metric-row">
-            <div class="metric-head"><span>Visualizaciones (90 días)</span><strong>${fmt(plat.youtube.views)} / 20.000.000</strong></div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.youtube.views, 20000000)}%"></div></div>
-          </div>
+          <div class="mon-top"><span>▶ YouTube Shorts</span><span class="badge ${plat.youtube.connected?"ok":"pending"}">${plat.youtube.connected?"Activo 24/7":"Pendiente"}</span></div>
+          <div class="metric-row"><div class="metric-head"><span>Suscriptores</span><strong>${fmt(plat.youtube.subs)} / 1.000</strong></div><div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.youtube.subs,1000)}%"></div></div></div>
+          <div class="metric-row"><div class="metric-head"><span>Visualizaciones (90 días)</span><strong>${fmt(plat.youtube.views)} / 20.000.000</strong></div><div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.youtube.views,20000000)}%"></div></div></div>
           <div class="mon-note">⚠️ Cambio oficial 1 feb 2027: sube de 10M a 20M vistas en 90 días.</div>
         </div>
-
         <div class="mon-item">
-          <div class="mon-top">
-            <span>🎵 TikTok (Creator Rewards)</span>
-            <span class="badge ${plat.tiktok.connected ? "ok" : "pending"}">${plat.tiktok.connected ? "Activo 24/7" : "Pendiente"}</span>
-          </div>
-          <div class="metric-row">
-            <div class="metric-head"><span>Seguidores</span><strong>${fmt(plat.tiktok.subs)} / 10.000</strong></div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.tiktok.subs, 10000)}%"></div></div>
-          </div>
-          <div class="metric-row">
-            <div class="metric-head"><span>Visualizaciones (30 días, >60s)</span><strong>${fmt(plat.tiktok.views)} / 100.000</strong></div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.tiktok.views, 100000)}%"></div></div>
-          </div>
-          <div class="mon-note">✅ Tus vídeos ya duran >62 s para cobrar desde el día 1.</div>
+          <div class="mon-top"><span>🎵 TikTok (Creator Rewards)</span><span class="badge ${plat.tiktok.connected?"ok":"pending"}">${plat.tiktok.connected?"Activo 24/7":"Pendiente"}</span></div>
+          <div class="metric-row"><div class="metric-head"><span>Seguidores</span><strong>${fmt(plat.tiktok.subs)} / 10.000</strong></div><div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.tiktok.subs,10000)}%"></div></div></div>
+          <div class="metric-row"><div class="metric-head"><span>Visualizaciones (30 días)</span><strong>${fmt(plat.tiktok.views)} / 100.000</strong></div><div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.tiktok.views,100000)}%"></div></div></div>
+          <div class="mon-note">Crecer rápido con 26–33s; al llegar a 10k activamos >60s para cobrar.</div>
         </div>
-
         <div class="mon-item">
-          <div class="mon-top">
-            <span>📘 Facebook Reels</span>
-            <span class="badge ${plat.facebook.connected ? "ok" : "pending"}">${plat.facebook.connected ? "Activo 24/7" : "Pendiente"}</span>
-          </div>
-          <div class="metric-row">
-            <div class="metric-head"><span>Seguidores</span><strong>${fmt(plat.facebook.subs)} / 5.000</strong></div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.facebook.subs, 5000)}%"></div></div>
-          </div>
-          <div class="metric-row">
-            <div class="metric-head"><span>Visualizaciones (referencia 60d)</span><strong>${fmt(plat.facebook.views)} / 100.000</strong></div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.facebook.views, 100000)}%"></div></div>
-          </div>
-          <div class="mon-note">Meta Content Monetization (invitación al mantener 60.000 min vistos).</div>
+          <div class="mon-top"><span>📘 Facebook Reels</span><span class="badge ${plat.facebook.connected?"ok":"pending"}">${plat.facebook.connected?"Activo 24/7":"Pendiente"}</span></div>
+          <div class="metric-row"><div class="metric-head"><span>Seguidores</span><strong>${fmt(plat.facebook.subs)} / 5.000</strong></div><div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.facebook.subs,5000)}%"></div></div></div>
+          <div class="metric-row"><div class="metric-head"><span>Visualizaciones (60 días)</span><strong>${fmt(plat.facebook.views)} / 100.000</strong></div><div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.facebook.views,100000)}%"></div></div></div>
+          <div class="mon-note">Meta Content Monetization (invitación por constancia y 60.000 min).</div>
         </div>
-
         <div class="mon-item">
-          <div class="mon-top">
-            <span>📸 Instagram Reels</span>
-            <span class="badge ${plat.instagram.connected ? "ok" : "pending"}">${plat.instagram.connected ? "Activo 24/7" : "Pendiente"}</span>
-          </div>
-          <div class="metric-row">
-            <div class="metric-head"><span>Seguidores (Suscripciones)</span><strong>${fmt(plat.instagram.subs)} / 10.000</strong></div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.instagram.subs, 10000)}%"></div></div>
-          </div>
-          <div class="metric-row">
-            <div class="metric-head"><span>Visualizaciones (sin mínimo fijo)</span><strong>${fmt(plat.instagram.views)}</strong></div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.instagram.views, 100000)}%"></div></div>
-          </div>
+          <div class="mon-top"><span>📸 Instagram Reels</span><span class="badge ${plat.instagram.connected?"ok":"pending"}">${plat.instagram.connected?"Activo 24/7":"Pendiente"}</span></div>
+          <div class="metric-row"><div class="metric-head"><span>Seguidores (Suscripciones)</span><strong>${fmt(plat.instagram.subs)} / 10.000</strong></div><div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.instagram.subs,10000)}%"></div></div></div>
+          <div class="metric-row"><div class="metric-head"><span>Visualizaciones (sin mínimo fijo)</span><strong>${fmt(plat.instagram.views)}</strong></div><div class="bar-bg"><div class="bar-fill" style="width:${barPct(plat.instagram.views,100000)}%"></div></div></div>
           <div class="mon-note">Regalos en Reels se desbloquean desde 500 seguidores.</div>
-        </div>
-      `;
+        </div>`;
 
-      // 5. Calendar
       renderCalendar(allVideos);
 
-      // 6. Top videos
       document.getElementById("videos-tbody").innerHTML = allVideos.slice(0, 20).map((v, i) => {
         const url = v.video_id ? `https://www.youtube.com/shorts/${v.video_id}` : "#";
         const badgeTxt = v.format === "mensaje_de_dios" ? "Mensaje de Dios" : "Dato Bíblico";
@@ -624,28 +594,23 @@
             <td style="color:var(--gold);font-weight:800;">#${i + 1}</td>
             <td>
               <a class="vid-link" href="${url}" target="_blank" rel="noopener">${v.title || v.id}</a>
-              <div class="vid-meta">
-                <span class="tag-pill">${badgeTxt}</span>
-                ${v.verse ? `<span>📖 ${v.verse}</span> · ` : ""}
-                <span>${v.date || ""} (${v.slot || ""})</span>
-              </div>
+              <div class="vid-meta"><span class="tag-pill">${badgeTxt}</span>${v.verse ? `<span>📖 ${v.verse}</span> · ` : ""}<span>${v.date || ""} (${v.slot || ""})</span></div>
             </td>
             <td class="num">${fmt(v.views)}</td>
             <td class="num" style="color:var(--gold);">${fmt(v.likes)}</td>
+            <td class="num" style="color:var(--green);">${v.engagement_rate || 0}%</td>
           </tr>`;
-      }).join("") || `<tr><td colspan="4" style="color:var(--muted);text-align:center;">Aún no hay vídeos publicados</td></tr>`;
+      }).join("") || `<tr><td colspan="5" style="color:var(--muted);text-align:center;">Aún no hay vídeos publicados</td></tr>`;
     }
 
     async function init() {
       const res = await fetch(`./stats.json?t=${Date.now()}`);
       DATA = await res.json();
       document.getElementById("updated-at").textContent = `Actualizado: ${DATA.updated_at || "ahora"}`;
-
       const sel = document.getElementById("channel-select");
       sel.innerHTML = `<option value="all">🌐 Todos los canales (${DATA.channels.length})</option>` +
         DATA.channels.map((c) => `<option value="${c.id}">📖 ${c.name}</option>`).join("");
       sel.addEventListener("change", (e) => { currentChannel = e.target.value; render(); });
-
       document.querySelectorAll(".pill-btn[data-range]").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".pill-btn[data-range]").forEach((b) => b.classList.remove("active"));
@@ -654,16 +619,8 @@
           render();
         });
       });
-
-      document.getElementById("cal-prev").addEventListener("click", () => {
-        calDate = new Date(calDate.getFullYear(), calDate.getMonth() - 1, 1);
-        render();
-      });
-      document.getElementById("cal-next").addEventListener("click", () => {
-        calDate = new Date(calDate.getFullYear(), calDate.getMonth() + 1, 1);
-        render();
-      });
-
+      document.getElementById("cal-prev").addEventListener("click", () => { calDate = new Date(calDate.getFullYear(), calDate.getMonth() - 1, 1); render(); });
+      document.getElementById("cal-next").addEventListener("click", () => { calDate = new Date(calDate.getFullYear(), calDate.getMonth() + 1, 1); render(); });
       render();
     }
     init();
