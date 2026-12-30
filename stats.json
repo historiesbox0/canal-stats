@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-30 16:33",
+  "updated_at": "2026-12-30 17:38 CET",
   "channels": [
     {
       "id": "secretos_biblia_es",
       "name": "Secretos de la Biblia",
       "language": "es",
-      "retention_pct": 72.7,
-      "avg_view_duration_sec": 19.0,
+      "retention_pct": null,
+      "avg_view_duration_sec": null,
       "shares": 0,
       "analytics_connected": true,
       "platforms": {
         "youtube": {
           "connected": true,
-          "subscribers": 60,
-          "views": 714,
-          "retention_pct": 72.7
+          "subscribers": 65,
+          "views": 724,
+          "retention_pct": null
         },
         "facebook": {
           "connected": true,
@@ -45,9 +45,9 @@
         },
         {
           "date": "2026-12-30",
-          "new_views": 566,
-          "cumulative_views": 714,
-          "total_likes": 145,
+          "new_views": 576,
+          "cumulative_views": 724,
+          "total_likes": 151,
           "video_count": 4
         }
       ],
@@ -81,10 +81,10 @@
           "verse": "Hechos 19:11-12",
           "format": "curiosidad_biblica",
           "date": "2026-12-29",
-          "views": 3,
+          "views": 5,
           "likes": 0,
           "comments": 1,
-          "engagement_rate": 33.33,
+          "engagement_rate": 20.0,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -121,10 +121,10 @@
           "verse": "Mateo 11:28",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 519,
-          "likes": 131,
+          "views": 527,
+          "likes": 137,
           "comments": 8,
-          "engagement_rate": 26.78,
+          "engagement_rate": 27.51,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
