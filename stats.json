@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 11:33",
+  "updated_at": "2026-12-30 13:06",
   "channels": [
     {
       "id": "secretos_biblia_es",
@@ -13,7 +13,7 @@
         "youtube": {
           "connected": true,
           "subscribers": 6,
-          "views": 179,
+          "views": 190,
           "retention_pct": 72.7
         },
         "facebook": {
@@ -45,10 +45,10 @@
         },
         {
           "date": "2026-12-30",
-          "new_views": 31,
-          "cumulative_views": 179,
+          "new_views": 42,
+          "cumulative_views": 190,
           "total_likes": 12,
-          "video_count": 3
+          "video_count": 4
         }
       ],
       "videos": [
@@ -101,10 +101,30 @@
           "verse": "Éxodo 14:14",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 1,
+          "views": 12,
           "likes": 0,
           "comments": 1,
-          "engagement_rate": 100.0,
+          "engagement_rate": 8.33,
+          "platforms_published": {
+            "youtube": true,
+            "facebook": true,
+            "instagram": true,
+            "tiktok": false
+          }
+        },
+        {
+          "id": "2026-12-30_1301_descanso_eterno_jesus",
+          "video_id": "dREG9z4-3xQ",
+          "fb_video_id": "1786109053093729",
+          "slot": "14:00",
+          "title": "¡El SECRETO para tu DESCANSO hoy! 😱 #biblia #fe #shorts",
+          "verse": "Mateo 11:28",
+          "format": "mensaje_de_dios",
+          "date": "2026-12-30",
+          "views": 0,
+          "likes": 0,
+          "comments": 1,
+          "engagement_rate": 0.0,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
