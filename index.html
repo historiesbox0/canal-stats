@@ -339,19 +339,19 @@
 
         <div class="card">
           <div class="card-head">
-            <div class="card-title" id="ret-title">👀 Retención (Total 4 redes)</div>
+            <div class="card-title" id="ret-title">👀 % medio visto (YouTube)</div>
             <span class="badge ok" id="ret-badge">Automático</span>
           </div>
           <div class="donut-wrap">
             <canvas id="retentionChart"></canvas>
             <div class="donut-center">
               <strong id="ret-center">—</strong>
-              <span>se quedan</span>
+              <span>visto</span>
             </div>
           </div>
           <div class="ret-legend">
-            <div><strong id="ret-stay" style="color:var(--green);">—</strong><span>Se quedan viendo</span></div>
-            <div><strong id="ret-leave" style="color:var(--muted);">—</strong><span>Deslizan / se van</span></div>
+            <div><strong id="ret-stay" style="color:var(--green);">—</strong><span>% medio visto</span></div>
+            <div><strong id="ret-leave" style="color:var(--muted);">—</strong><span>Resto del vídeo</span></div>
           </div>
         </div>
       </section>
@@ -773,11 +773,11 @@
       let retVal = null;
       if (activeP) {
         retVal = activeP.ret;
-        document.getElementById("ret-title").textContent = `👀 Retención (${activeP.name})`;
+        document.getElementById("ret-title").textContent = `👀 % medio visto (${activeP.name})`;
       } else {
         const vals = pArr.map((p) => p.ret).filter((v) => v !== null && !Number.isNaN(v));
         retVal = vals.length ? Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1)) : null;
-        document.getElementById("ret-title").textContent = "👀 Retención total (4 plataformas)";
+        document.getElementById("ret-title").textContent = "👀 % medio del vídeo visto";
       }
       const hasRet = retVal !== null;
       const stay = hasRet ? Math.max(0, Math.min(100, retVal)) : 0;
@@ -787,14 +787,14 @@
       document.getElementById("ret-stay").textContent = hasRet ? `${stay}%` : "Procesando";
       document.getElementById("ret-leave").textContent = hasRet ? `${leave}%` : "—";
       const badgeEl = document.getElementById("ret-badge");
-      badgeEl.className = `badge ${hasRet && stay >= 70 ? "ok" : "pending"}`;
-      badgeEl.textContent = hasRet ? (stay >= 70 ? "Zona Viral (≥70%)" : "En crecimiento") : "Retraso API 24–48h";
+      badgeEl.className = `badge ${hasRet && stay >= 90 ? "ok" : "pending"}`;
+      badgeEl.textContent = hasRet ? (stay >= 90 ? "Zona Millones (≥90%)" : "Meta: ≥90%") : "Retraso API 24–48h";
 
       if (retentionChart) retentionChart.destroy();
       retentionChart = new Chart(document.getElementById("retentionChart").getContext("2d"), {
         type: "doughnut",
         data: {
-          labels: ["Se quedan viendo", "Deslizan / se van"],
+          labels: ["% medio visto", "Resto del vídeo"],
           datasets: [{ data: hasRet ? [stay, leave] : [0, 100], backgroundColor: ["#22c55e", "#26263a"], borderWidth: 0 }],
         },
         options: { responsive: true, maintainAspectRatio: false, cutout: "74%", plugins: { legend: { display: false } } },
@@ -804,15 +804,15 @@
       const totalSubsAll = plat.youtube.subs + plat.facebook.subs + plat.instagram.subs + plat.tiktok.subs;
       const engNum = grandTotal > 0 ? Number((((totalLikes + totalComments) / grandTotal) * 100).toFixed(1)) : 0;
       const subConvNum = grandTotal > 0 ? Number(((totalSubsAll / grandTotal) * 100).toFixed(2)) : 0;
-      const swipeNum = hasRet ? leave : null;
+      const retNum = hasRet ? stay : null;
 
       const engMax = Math.max(10, engNum, 5);
       const subMax = Math.max(2, subConvNum, 0.5);
-      const swipeColor = swipeNum === null ? "primary" : (swipeNum <= 30 ? "green" : (swipeNum <= 35 ? "gold" : "red"));
-      const swipeBadgeCls = swipeNum === null ? "pending" : (swipeNum <= 30 ? "ok" : "pending");
-      const swipeBadgeTxt = swipeNum === null
+      const retColor = retNum === null ? "primary" : (retNum >= 90 ? "green" : (retNum >= 70 ? "gold" : "red"));
+      const retBadgeCls = retNum === null ? "pending" : (retNum >= 90 ? "ok" : "pending");
+      const retBadgeTxt = retNum === null
         ? "Procesando"
-        : (swipeNum <= 30 ? "Zona Millones" : (swipeNum <= 35 ? "En el límite" : "Alerta >35%"));
+        : (retNum >= 90 ? "Zona Millones" : (retNum >= 70 ? "Buen camino" : "Subir bucle"));
 
       document.getElementById("viral-benchmarks").innerHTML = `
         <div class="bench-box">
@@ -856,20 +856,20 @@
         <div class="bench-box">
           <div class="bench-top">
             <div>
-              <div class="bench-title">Deslizan al inicio</div>
-              <div class="bench-big" style="color:${swipeColor === "green" ? "var(--green)" : (swipeColor === "red" ? "#ef4444" : "var(--gold)")};">${swipeNum !== null ? swipeNum + "%" : "—"}</div>
+              <div class="bench-title">% medio visto</div>
+              <div class="bench-big" style="color:${retColor === "green" ? "var(--green)" : (retColor === "red" ? "#ef4444" : "var(--gold)")};">${retNum !== null ? retNum + "%" : "—"}</div>
             </div>
-            <span class="badge ${swipeBadgeCls}">${swipeBadgeTxt}</span>
+            <span class="badge ${retBadgeCls}">${retBadgeTxt}</span>
           </div>
           <div class="cmp-row">
-            <div class="cmp-lbl"><span>Tu canal hoy</span><strong>${swipeNum !== null ? swipeNum + "%" : "—"}</strong></div>
-            <div class="bar-bg"><div class="bar-fill ${swipeColor}" style="width:${swipeNum !== null ? Math.min(100, swipeNum) : 0}%"></div></div>
+            <div class="cmp-lbl"><span>Tu canal hoy</span><strong>${retNum !== null ? retNum + "%" : "—"}</strong></div>
+            <div class="bar-bg"><div class="bar-fill ${retColor}" style="width:${retNum !== null ? Math.min(100, retNum) : 0}%"></div></div>
           </div>
           <div class="cmp-row">
-            <div class="cmp-lbl"><span>Máximo permitido</span><strong>35,0%</strong></div>
-            <div class="bar-bg"><div class="bar-fill gold" style="width:35%"></div></div>
+            <div class="cmp-lbl"><span>Nivel viral (Millones)</span><strong>90,0%</strong></div>
+            <div class="bar-bg"><div class="bar-fill gold" style="width:90%"></div></div>
           </div>
-          <div class="bench-foot">Cuanto más bajo mejor. Si supera 35%, hay que reforzar el segundo 0.</div>
+          <div class="bench-foot">Porcentaje del vídeo que ve quien se queda (en Studio mira además «Se quedaron» ≥70%).</div>
         </div>
       `;
 
