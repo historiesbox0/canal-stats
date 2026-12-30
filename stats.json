@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 09:33",
+  "updated_at": "2026-12-30 09:05",
   "channels": [
     {
       "id": "secretos_biblia_es",
@@ -13,7 +13,7 @@
         "youtube": {
           "connected": true,
           "subscribers": 6,
-          "views": 177,
+          "views": 325,
           "retention_pct": 72.7
         },
         "facebook": {
@@ -45,10 +45,10 @@
         },
         {
           "date": "2026-12-30",
-          "new_views": 29,
-          "cumulative_views": 177,
+          "new_views": 177,
+          "cumulative_views": 325,
           "total_likes": 13,
-          "video_count": 2
+          "video_count": 3
         }
       ],
       "videos": [
@@ -82,6 +82,26 @@
           "format": "curiosidad_biblica",
           "date": "2026-12-29",
           "views": 5,
+          "likes": 0,
+          "comments": 0,
+          "engagement_rate": 0.0,
+          "platforms_published": {
+            "youtube": true,
+            "facebook": true,
+            "instagram": true,
+            "tiktok": false
+          }
+        },
+        {
+          "id": "2026-12-30_0900_dios_peleara_por_ti",
+          "video_id": "8U3fFaIFvI4",
+          "fb_video_id": "2611332082681423",
+          "slot": "10:00",
+          "title": "¡La promesa que CAMBIARÁ tu vida hoy! 😱 #biblia #fe #shorts",
+          "verse": "Éxodo 14:14",
+          "format": "mensaje_de_dios",
+          "date": "2026-12-30",
+          "views": 148,
           "likes": 0,
           "comments": 0,
           "engagement_rate": 0.0,
