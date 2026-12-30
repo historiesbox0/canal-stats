@@ -143,8 +143,8 @@
     .bar-fill.green { background: var(--green); }
     .bar-fill.gold { background: var(--gold); }
     .bar-fill.red { background: #ef4444; }
-    .bench-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    @media (max-width: 720px) { .bench-grid { grid-template-columns: 1fr; } }
+    .bench-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 680px) { .bench-grid { grid-template-columns: 1fr; } }
     .bench-box {
       background: var(--card-2); border: 1px solid var(--border);
       border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
@@ -800,14 +800,19 @@
         options: { responsive: true, maintainAspectRatio: false, cutout: "74%", plugins: { legend: { display: false } } },
       });
 
-      // VIRAL BENCHMARK THERMOMETER (Clean 2-bar visual comparison: You vs Million-view benchmark)
+      // VIRAL BENCHMARK THERMOMETER (4 exact viral-tier cards: Gate 1 Stayed, Gate 2 APV, Interaction %, Sub Conv %)
       const totalSubsAll = plat.youtube.subs + plat.facebook.subs + plat.instagram.subs + plat.tiktok.subs;
       const engNum = grandTotal > 0 ? Number((((totalLikes + totalComments) / grandTotal) * 100).toFixed(1)) : 0;
       const subConvNum = grandTotal > 0 ? Number(((totalSubsAll / grandTotal) * 100).toFixed(2)) : 0;
       const retNum = hasRet ? stay : null;
+      const stayedRaw = localStorage.getItem("yt_stayed_to_watch_pct");
+      const stayedNum = stayedRaw !== null ? Number(stayedRaw) : 26.8;
 
       const engMax = Math.max(10, engNum, 5);
       const subMax = Math.max(2, subConvNum, 0.5);
+      const stayedColor = stayedNum >= 70 ? "green" : (stayedNum >= 50 ? "gold" : "red");
+      const stayedBadgeCls = stayedNum >= 70 ? "ok" : "pending";
+      const stayedBadgeTxt = stayedNum >= 70 ? "Zona Millones" : (stayedNum >= 50 ? "Cerca Tier 2" : "Freno principal");
       const retColor = retNum === null ? "primary" : (retNum >= 90 ? "green" : (retNum >= 70 ? "gold" : "red"));
       const retBadgeCls = retNum === null ? "pending" : (retNum >= 90 ? "ok" : "pending");
       const retBadgeTxt = retNum === null
@@ -815,6 +820,47 @@
         : (retNum >= 90 ? "Zona Millones" : (retNum >= 70 ? "Buen camino" : "Subir bucle"));
 
       document.getElementById("viral-benchmarks").innerHTML = `
+        <div class="bench-box">
+          <div class="bench-top">
+            <div>
+              <div class="bench-title">Puerta 1 · Se quedaron (0,5 s)</div>
+              <div class="bench-big" style="color:${stayedColor === "green" ? "var(--green)" : (stayedColor === "red" ? "#ef4444" : "var(--gold)")};">${stayedNum}%</div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <span class="badge ${stayedBadgeCls}">${stayedBadgeTxt}</span>
+              <button class="btn" style="padding:3px 7px;font-size:11px;" onclick="editStayedPct()" title="Actualizar desde YouTube Studio">✏️</button>
+            </div>
+          </div>
+          <div class="cmp-row">
+            <div class="cmp-lbl"><span>Tu canal (YouTube Studio)</span><strong>${stayedNum}%</strong></div>
+            <div class="bar-bg"><div class="bar-fill ${stayedColor}" style="width:${Math.min(100, stayedNum)}%"></div></div>
+          </div>
+          <div class="cmp-row">
+            <div class="cmp-lbl"><span>Meta para abrir Tier 2+</span><strong>70,0%</strong></div>
+            <div class="bar-bg"><div class="bar-fill gold" style="width:70%"></div></div>
+          </div>
+          <div class="bench-foot">Stayed to watch en Studio (YouTube no lo da por API; pulsa ✏️ para actualizarlo).</div>
+        </div>
+
+        <div class="bench-box">
+          <div class="bench-top">
+            <div>
+              <div class="bench-title">Puerta 2 · % medio visto</div>
+              <div class="bench-big" style="color:${retColor === "green" ? "var(--green)" : (retColor === "red" ? "#ef4444" : "var(--gold)")};">${retNum !== null ? retNum + "%" : "—"}</div>
+            </div>
+            <span class="badge ${retBadgeCls}">${retBadgeTxt}</span>
+          </div>
+          <div class="cmp-row">
+            <div class="cmp-lbl"><span>Tu canal hoy (Automático)</span><strong>${retNum !== null ? retNum + "%" : "—"}</strong></div>
+            <div class="bar-bg"><div class="bar-fill ${retColor}" style="width:${retNum !== null ? Math.min(100, retNum) : 0}%"></div></div>
+          </div>
+          <div class="cmp-row">
+            <div class="cmp-lbl"><span>Nivel viral (Millones)</span><strong>90,0%</strong></div>
+            <div class="bar-bg"><div class="bar-fill gold" style="width:90%"></div></div>
+          </div>
+          <div class="bench-foot">Porcentaje del vídeo que ven quienes no deslizan (sube con bucle invisible).</div>
+        </div>
+
         <div class="bench-box">
           <div class="bench-top">
             <div>
@@ -851,25 +897,6 @@
             <div class="bar-bg"><div class="bar-fill gold" style="width:${(0.5 / subMax) * 100}%"></div></div>
           </div>
           <div class="bench-foot">Porcentaje de espectadores que se suscriben.</div>
-        </div>
-
-        <div class="bench-box">
-          <div class="bench-top">
-            <div>
-              <div class="bench-title">% medio visto</div>
-              <div class="bench-big" style="color:${retColor === "green" ? "var(--green)" : (retColor === "red" ? "#ef4444" : "var(--gold)")};">${retNum !== null ? retNum + "%" : "—"}</div>
-            </div>
-            <span class="badge ${retBadgeCls}">${retBadgeTxt}</span>
-          </div>
-          <div class="cmp-row">
-            <div class="cmp-lbl"><span>Tu canal hoy</span><strong>${retNum !== null ? retNum + "%" : "—"}</strong></div>
-            <div class="bar-bg"><div class="bar-fill ${retColor}" style="width:${retNum !== null ? Math.min(100, retNum) : 0}%"></div></div>
-          </div>
-          <div class="cmp-row">
-            <div class="cmp-lbl"><span>Nivel viral (Millones)</span><strong>90,0%</strong></div>
-            <div class="bar-bg"><div class="bar-fill gold" style="width:90%"></div></div>
-          </div>
-          <div class="bench-foot">Porcentaje del vídeo que ve quien se queda (en Studio mira además «Se quedaron» ≥70%).</div>
         </div>
       `;
 
@@ -979,6 +1006,17 @@
     }
 
     const REFRESH_ENDPOINT = "https://cozy-shorts-scheduler.historiesbox0.workers.dev/refresh";
+
+    function editStayedPct() {
+      const cur = localStorage.getItem("yt_stayed_to_watch_pct") || "26.8";
+      const val = prompt("Introduce el % de «Stayed to watch» (Se quedaron viendo) de YouTube Studio:", cur);
+      if (val === null) return;
+      const num = parseFloat(val.replace(",", "."));
+      if (!Number.isNaN(num) && num >= 0 && num <= 100) {
+        localStorage.setItem("yt_stayed_to_watch_pct", String(Number(num.toFixed(1))));
+        render();
+      }
+    }
     const COMMENT_ACTION_ENDPOINT = "https://cozy-shorts-scheduler.historiesbox0.workers.dev/comment-action";
 
     function renderCommentsQueue() {
