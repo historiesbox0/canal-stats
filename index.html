@@ -807,6 +807,8 @@
       const retNum = hasRet ? stay : null;
       const stayedRaw = localStorage.getItem("yt_stayed_to_watch_pct");
       const stayedNum = stayedRaw !== null ? Number(stayedRaw) : 26.8;
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const stayedUpdatedToday = localStorage.getItem("yt_stayed_updated_date") === todayKey;
 
       const engMax = Math.max(10, engNum, 5);
       const subMax = Math.max(2, subConvNum, 0.5);
@@ -839,7 +841,9 @@
             <div class="cmp-lbl"><span>Meta para abrir Tier 2+</span><strong>70,0%</strong></div>
             <div class="bar-bg"><div class="bar-fill gold" style="width:70%"></div></div>
           </div>
-          <div class="bench-foot">Stayed to watch en Studio (YouTube no lo da por API; pulsa ✏️ para actualizarlo).</div>
+          <div class="bench-foot">${stayedUpdatedToday
+            ? "✓ Actualizado hoy desde YouTube Studio."
+            : "<strong style='color:var(--gold);'>🔔 Recordatorio diario:</strong> mira «Stayed to watch» en YouTube Studio y pulsa ✏️ para actualizar hoy."}</div>
         </div>
 
         <div class="bench-box">
@@ -1014,6 +1018,7 @@
       const num = parseFloat(val.replace(",", "."));
       if (!Number.isNaN(num) && num >= 0 && num <= 100) {
         localStorage.setItem("yt_stayed_to_watch_pct", String(Number(num.toFixed(1))));
+        localStorage.setItem("yt_stayed_updated_date", new Date().toISOString().slice(0, 10));
         render();
       }
     }
