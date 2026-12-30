@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 21:27 CET",
+  "updated_at": "2026-12-30 21:30 CET",
   "pending_comments": [],
   "channels": [
     {
@@ -95,8 +95,8 @@
       "platforms": {
         "youtube": {
           "connected": true,
-          "subscribers": 150,
-          "views": 1071,
+          "subscribers": 152,
+          "views": 1073,
           "retention_pct": 72.7
         },
         "facebook": {
@@ -128,8 +128,8 @@
         },
         {
           "date": "2026-12-30",
-          "new_views": 923,
-          "cumulative_views": 1071,
+          "new_views": 925,
+          "cumulative_views": 1073,
           "total_likes": 197,
           "video_count": 4
         }
@@ -204,10 +204,10 @@
           "verse": "Mateo 11:28",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 873,
+          "views": 875,
           "likes": 183,
           "comments": 21,
-          "engagement_rate": 23.37,
+          "engagement_rate": 23.31,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
