@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 21:19 CET",
+  "updated_at": "2026-12-30 21:20 CET",
   "channels": [
     {
       "id": "secretos_biblia_es",
@@ -95,7 +95,7 @@
         "youtube": {
           "connected": true,
           "subscribers": 143,
-          "views": 1068,
+          "views": 1070,
           "retention_pct": 72.7
         },
         "facebook": {
@@ -127,8 +127,8 @@
         },
         {
           "date": "2026-12-30",
-          "new_views": 920,
-          "cumulative_views": 1068,
+          "new_views": 922,
+          "cumulative_views": 1070,
           "total_likes": 194,
           "video_count": 4
         }
@@ -203,10 +203,10 @@
           "verse": "Mateo 11:28",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 870,
+          "views": 872,
           "likes": 180,
-          "comments": 20,
-          "engagement_rate": 22.99,
+          "comments": 21,
+          "engagement_rate": 23.05,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
