@@ -233,7 +233,6 @@
         </div>
         <div class="plat-strip">
           <div class="plat-pills" id="plat-pills"></div>
-          <div class="share-bar" id="share-bar"></div>
         </div>
         <div class="chart-box"><canvas id="viewsChart"></canvas></div>
       </div>
@@ -448,11 +447,6 @@
           render();
         });
       });
-
-      document.getElementById("share-bar").innerHTML = pList.map((p) => {
-        const dim = currentPlatform !== "all" && currentPlatform !== p.key ? "opacity:0.22;" : "";
-        return `<div class="share-seg" style="width:${p.pct}%;background:${p.color};${dim}"></div>`;
-      }).join("");
 
       const rawDaily = slice.length ? slice.map((d) => d.new_views || 0) : [0];
       const visiblePlats = activePlatObj ? [activePlatObj] : pList;
