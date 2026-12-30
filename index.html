@@ -203,6 +203,7 @@
         <button class="btn active" data-range="7">7 días</button>
         <button class="btn" data-range="30">30 días</button>
         <button class="btn" data-range="9999">Todo</button>
+        <button class="btn" id="refresh-now-btn" title="Actualizar ahora">🔄</button>
       </div>
     </header>
 
@@ -616,14 +617,39 @@
       }).join("") || `<tr><td colspan="5" style="color:var(--muted);text-align:center;">Aún no hay vídeos publicados</td></tr>`;
     }
 
-    async function init() {
-      const res = await fetch(`./stats.json?t=${Date.now()}`);
+    const REFRESH_ENDPOINT = "https://cozy-shorts-scheduler.historiesbox0.workers.dev/refresh";
+
+    async function loadStats() {
+      const res = await fetch(`./stats.json?t=${Date.now()}`, { cache: "no-store" });
       DATA = await res.json();
       document.getElementById("updated-at").textContent = `Actualizado: ${DATA.updated_at || "ahora"}`;
       const sel = document.getElementById("channel-select");
+      const prevSel = sel.value || "all";
       sel.innerHTML = `<option value="all">Todos los canales (${DATA.channels.length})</option>` +
         DATA.channels.map((c) => `<option value="${c.id}">${c.name}</option>`).join("");
-      sel.addEventListener("change", (e) => { currentChannel = e.target.value; render(); });
+      sel.value = prevSel;
+      render();
+    }
+
+    async function triggerLiveRefresh(force = false) {
+      const last = Number(localStorage.getItem("last_live_refresh") || 0);
+      if (!force && Date.now() - last < 90000) return;
+      localStorage.setItem("last_live_refresh", String(Date.now()));
+      const statusEl = document.getElementById("updated-at");
+      const prevText = statusEl.textContent;
+      statusEl.textContent = "🔄 Sincronizando datos en directo (~30 s)...";
+      try {
+        await fetch(REFRESH_ENDPOINT, { method: "POST" });
+        setTimeout(() => loadStats().catch(() => {}), 28000);
+        setTimeout(() => loadStats().catch(() => {}), 50000);
+      } catch {
+        statusEl.textContent = prevText;
+      }
+    }
+
+    async function init() {
+      await loadStats();
+      document.getElementById("channel-select").addEventListener("change", (e) => { currentChannel = e.target.value; render(); });
       document.querySelectorAll(".btn[data-range]").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".btn[data-range]").forEach((b) => b.classList.remove("active"));
@@ -634,7 +660,10 @@
       });
       document.getElementById("cal-prev").addEventListener("click", () => { calDate = new Date(calDate.getFullYear(), calDate.getMonth() - 1, 1); render(); });
       document.getElementById("cal-next").addEventListener("click", () => { calDate = new Date(calDate.getFullYear(), calDate.getMonth() + 1, 1); render(); });
-      render();
+      document.getElementById("refresh-now-btn").addEventListener("click", () => triggerLiveRefresh(true));
+
+      // Auto-sync live stats automatically whenever the user opens or reloads the page
+      triggerLiveRefresh(false);
     }
     init();
   </script>
