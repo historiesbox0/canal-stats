@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 22:12 CET",
+  "updated_at": "2026-12-30 22:14 CET",
   "recent_replies": [],
   "channels": [
     {
@@ -96,7 +96,7 @@
         "youtube": {
           "connected": true,
           "subscribers": 156,
-          "views": 1084,
+          "views": 1085,
           "retention_pct": 72.7
         },
         "facebook": {
@@ -128,10 +128,10 @@
         },
         {
           "date": "2026-12-30",
-          "new_views": 936,
-          "cumulative_views": 1084,
+          "new_views": 937,
+          "cumulative_views": 1085,
           "total_likes": 200,
-          "video_count": 4
+          "video_count": 5
         }
       ],
       "videos": [
@@ -164,10 +164,10 @@
           "verse": "Hechos 19:11-12",
           "format": "curiosidad_biblica",
           "date": "2026-12-29",
-          "views": 3,
+          "views": 4,
           "likes": 0,
           "comments": 1,
-          "engagement_rate": 33.33,
+          "engagement_rate": 25.0,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -208,6 +208,26 @@
           "likes": 186,
           "comments": 21,
           "engagement_rate": 23.36,
+          "platforms_published": {
+            "youtube": true,
+            "facebook": true,
+            "instagram": true,
+            "tiktok": false
+          }
+        },
+        {
+          "id": "2026-12-30_2111_mensaje_promesa_ano_nuevo_2027",
+          "video_id": "ve-NjXvcVQY",
+          "fb_video_id": "1217359697288857",
+          "slot": "22:00",
+          "title": "¡La PROMESA de DIOS para tu 2027! 🙏✨ #biblia #fe #shorts",
+          "verse": "Isaías 43:19, Jeremías 29:11",
+          "format": "mensaje_de_dios",
+          "date": "2026-12-30",
+          "views": 0,
+          "likes": 0,
+          "comments": 1,
+          "engagement_rate": 0.0,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
