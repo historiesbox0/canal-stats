@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 21:00 CET",
+  "updated_at": "2026-12-30 21:03 CET",
   "channels": [
     {
       "id": "secretos_biblia_es",
@@ -12,7 +12,7 @@
       "platforms": {
         "youtube": {
           "connected": true,
-          "subscribers": 123,
+          "subscribers": 127,
           "views": 1062,
           "retention_pct": 72.7
         },
@@ -123,8 +123,8 @@
           "date": "2026-12-30",
           "views": 864,
           "likes": 180,
-          "comments": 18,
-          "engagement_rate": 22.92,
+          "comments": 19,
+          "engagement_rate": 23.03,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
