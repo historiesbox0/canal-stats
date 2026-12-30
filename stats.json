@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 19:04 CET",
+  "updated_at": "2026-12-30 19:25 CET",
   "channels": [
     {
       "id": "secretos_biblia_es",
@@ -12,8 +12,8 @@
       "platforms": {
         "youtube": {
           "connected": true,
-          "subscribers": 77,
-          "views": 848,
+          "subscribers": 79,
+          "views": 905,
           "retention_pct": 72.7
         },
         "facebook": {
@@ -45,10 +45,10 @@
         },
         {
           "date": "2026-12-30",
-          "new_views": 700,
-          "cumulative_views": 848,
-          "total_likes": 186,
-          "video_count": 5
+          "new_views": 757,
+          "cumulative_views": 905,
+          "total_likes": 187,
+          "video_count": 4
         }
       ],
       "videos": [
@@ -81,10 +81,10 @@
           "verse": "Hechos 19:11-12",
           "format": "curiosidad_biblica",
           "date": "2026-12-29",
-          "views": 5,
+          "views": 3,
           "likes": 0,
           "comments": 1,
-          "engagement_rate": 20.0,
+          "engagement_rate": 33.33,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -121,34 +121,14 @@
           "verse": "Mateo 11:28",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 651,
-          "likes": 172,
+          "views": 710,
+          "likes": 173,
           "comments": 17,
-          "engagement_rate": 29.03,
+          "engagement_rate": 26.76,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
             "instagram": true,
-            "tiktok": false
-          }
-        },
-        {
-          "id": "2026-12-30_1801_mensaje_dios_no_temas",
-          "video_id": "k6tnFy3lHf4",
-          "fb_video_id": "",
-          "slot": "19:00",
-          "title": "¡El MENSAJE de Jesús para ti HOY! 😱 #biblia #fe #shorts",
-          "verse": "Isaías 41:10",
-          "format": "mensaje_de_dios",
-          "date": "2026-12-30",
-          "views": 0,
-          "likes": 0,
-          "comments": 1,
-          "engagement_rate": 0.0,
-          "platforms_published": {
-            "youtube": true,
-            "facebook": false,
-            "instagram": false,
             "tiktok": false
           }
         }
