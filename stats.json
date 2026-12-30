@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 21:03 CET",
+  "updated_at": "2026-12-30 21:19 CET",
   "channels": [
     {
       "id": "secretos_biblia_es",
@@ -9,11 +9,93 @@
       "avg_view_duration_sec": 19.0,
       "shares": 0,
       "analytics_connected": true,
+      "audience": {
+        "countries": [
+          {
+            "code": "PH",
+            "views": 172,
+            "pct": 40.0
+          },
+          {
+            "code": "ZA",
+            "views": 65,
+            "pct": 15.1
+          },
+          {
+            "code": "ES",
+            "views": 62,
+            "pct": 14.4
+          },
+          {
+            "code": "MY",
+            "views": 53,
+            "pct": 12.3
+          },
+          {
+            "code": "ID",
+            "views": 40,
+            "pct": 9.3
+          },
+          {
+            "code": "GB",
+            "views": 38,
+            "pct": 8.8
+          },
+          {
+            "code": "IQ",
+            "views": 0,
+            "pct": 0.0
+          }
+        ],
+        "age_groups": [
+          {
+            "label": "25-34",
+            "pct": 60.0
+          },
+          {
+            "label": "35-44",
+            "pct": 39.9
+          }
+        ],
+        "gender": [
+          {
+            "label": "Mujeres",
+            "pct": 63.4
+          },
+          {
+            "label": "Hombres",
+            "pct": 36.5
+          }
+        ],
+        "subscribed_status": [
+          {
+            "label": "No suscritos (nuevos)",
+            "views": 1324,
+            "pct": 99.8
+          },
+          {
+            "label": "Suscritos",
+            "views": 3,
+            "pct": 0.2
+          }
+        ]
+      },
+      "trends": {
+        "updated_at": "2026-12-30 17:45 CET",
+        "summary": "Dominio absoluto de mensajes directos y personalizados de Jesús ('Jesús tiene un mensaje para ti') combinados con comparaciones visuales de escala de objetos bíblicos en la vida real.",
+        "trending_topics": [
+          "Mensajes proféticos y de aliento para el inicio del año 2027",
+          "Comparaciones visuales de criaturas bíblicas gigantes (estilo Leovincible)",
+          "Oraciones de protección de San Miguel Arcángel y San Benito",
+          "Objetos sagrados con poderes milagrosos explicados en 30 segundos"
+        ],
+        "format_bias": "mensaje_de_dios"
+      },
       "platforms": {
         "youtube": {
           "connected": true,
-          "subscribers": 127,
-          "views": 1062,
+          "subscribers": 143,
+          "views": 1068,
           "retention_pct": 72.7
         },
         "facebook": {
@@ -45,8 +127,8 @@
         },
         {
           "date": "2026-12-30",
-          "new_views": 914,
-          "cumulative_views": 1062,
+          "new_views": 920,
+          "cumulative_views": 1068,
           "total_likes": 194,
           "video_count": 4
         }
@@ -121,10 +203,10 @@
           "verse": "Mateo 11:28",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 864,
+          "views": 870,
           "likes": 180,
-          "comments": 19,
-          "engagement_rate": 23.03,
+          "comments": 20,
+          "engagement_rate": 22.99,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
