@@ -452,11 +452,11 @@
       </section>
     </main>
 
-    <!-- ==================== SCREEN 6: COMENTARIOS (APROBACIÓN) ==================== -->
+    <!-- ==================== SCREEN 6: COMENTARIOS (AUTOMÁTICOS) ==================== -->
     <main id="screen-comentarios" class="screen">
       <div class="screen-header">
-        <div class="screen-title">💬 Comentarios pendientes de aprobar</div>
-        <span class="card-sub" id="cm-count-label">0 pendientes</span>
+        <div class="screen-title">💬 Respuestas automáticas</div>
+        <span class="badge ok">Automático cada 2 h</span>
       </div>
       <div class="cm-list" id="comments-queue"></div>
     </main>
@@ -886,56 +886,29 @@
     const COMMENT_ACTION_ENDPOINT = "https://cozy-shorts-scheduler.historiesbox0.workers.dev/comment-action";
 
     function renderCommentsQueue() {
-      const items = (DATA && DATA.pending_comments) || [];
+      const items = (DATA && DATA.recent_replies) || [];
       const badge = document.getElementById("nav-cm-badge");
-      badge.textContent = items.length;
-      badge.classList.toggle("show", items.length > 0);
-      document.getElementById("cm-count-label").textContent = `${items.length} ${items.length === 1 ? "pendiente" : "pendientes"}`;
+      if (badge) badge.classList.remove("show");
 
       const container = document.getElementById("comments-queue");
       if (!items.length) {
-        container.innerHTML = `<div class="empty-state">No tienes comentarios pendientes de aprobar ahora mismo.<br/>Cuando alguien comente en tus vídeos, aquí aparecerá el borrador listo para editar o aceptar en 1 clic.</div>`;
+        container.innerHTML = `<div class="empty-state">Las respuestas automáticas a tus espectadores aparecerán aquí.<br/>El bot revisa YouTube y Facebook cada 2 horas y contesta con mensajes naturales completos.</div>`;
         return;
       }
-      container.innerHTML = items.map((c, idx) => `
-        <div class="cm-card" id="cm-card-${idx}">
+      container.innerHTML = items.map((c) => `
+        <div class="cm-card">
           <div class="cm-top">
             <div>
               <div class="cm-author">${c.author || "Espectador"}</div>
               <div class="cm-meta">${c.platform === "facebook" ? "Facebook" : "YouTube"} · ${c.video_title || ""}</div>
             </div>
-            <span class="cm-meta">${c.published_at || ""}</span>
+            <span class="cm-meta">${c.replied_at || ""}</span>
           </div>
           <div class="cm-quote">${(c.comment_text || "").replace(/</g, "&lt;")}</div>
-          <div class="cm-label">Respuesta sugerida (puedes editarla antes de aceptar)</div>
-          <textarea class="cm-textarea" id="cm-text-${idx}">${(c.suggested_reply || "").replace(/</g, "&lt;")}</textarea>
-          <div class="cm-actions">
-            <button class="btn-approve" onclick="handleCommentAction('approve', '${c.id}', ${idx})">✓ Aprobar y publicar</button>
-            <button class="btn-reject" onclick="handleCommentAction('reject', '${c.id}', ${idx})">Descartar</button>
-          </div>
+          <div class="cm-label" style="color:var(--green);">✓ Respondido automáticamente</div>
+          <div style="font-size:13px;line-height:1.45;color:var(--text);">${(c.reply_text || "").replace(/</g, "&lt;")}</div>
         </div>
       `).join("");
-    }
-
-    async function handleCommentAction(action, commentId, idx) {
-      const card = document.getElementById(`cm-card-${idx}`);
-      const textarea = document.getElementById(`cm-text-${idx}`);
-      const replyText = textarea ? textarea.value.trim() : "";
-      if (card) {
-        card.innerHTML = `<div class="empty-state">${action === "approve" ? "Publicando respuesta en directo (~20 s)..." : "Descartando comentario..."}</div>`;
-      }
-      try {
-        await fetch(COMMENT_ACTION_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action, comment_id: commentId, reply_text: replyText }),
-        });
-        DATA.pending_comments = (DATA.pending_comments || []).filter((c) => c.id !== commentId);
-        renderCommentsQueue();
-        setTimeout(() => loadStats().catch(() => {}), 25000);
-      } catch {
-        if (card) card.innerHTML = `<div class="empty-state">Error de conexión. Recarga la página e inténtalo de nuevo.</div>`;
-      }
     }
 
     async function loadStats() {
