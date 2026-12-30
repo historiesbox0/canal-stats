@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-30 09:05",
+  "updated_at": "2026-12-30 10:27",
   "channels": [
     {
       "id": "secretos_biblia_es",
       "name": "Secretos de la Biblia",
       "language": "es",
-      "retention_pct": 72.7,
-      "avg_view_duration_sec": 19.0,
+      "retention_pct": null,
+      "avg_view_duration_sec": null,
       "shares": 0,
-      "analytics_connected": true,
+      "analytics_connected": false,
       "platforms": {
         "youtube": {
           "connected": true,
           "subscribers": 6,
           "views": 325,
-          "retention_pct": 72.7
+          "retention_pct": null
         },
         "facebook": {
           "connected": true,
