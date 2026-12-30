@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 17:51 CET",
+  "updated_at": "2026-12-30 17:53 CET",
   "channels": [
     {
       "id": "secretos_biblia_es",
@@ -13,7 +13,7 @@
         "youtube": {
           "connected": true,
           "subscribers": 70,
-          "views": 748,
+          "views": 746,
           "retention_pct": 72.7
         },
         "facebook": {
@@ -45,9 +45,9 @@
         },
         {
           "date": "2026-12-30",
-          "new_views": 600,
-          "cumulative_views": 748,
-          "total_likes": 162,
+          "new_views": 598,
+          "cumulative_views": 746,
+          "total_likes": 161,
           "video_count": 4
         }
       ],
@@ -101,10 +101,10 @@
           "verse": "Éxodo 14:14",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 19,
-          "likes": 2,
+          "views": 13,
+          "likes": 1,
           "comments": 1,
-          "engagement_rate": 15.79,
+          "engagement_rate": 15.38,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -121,10 +121,10 @@
           "verse": "Mateo 11:28",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 551,
+          "views": 555,
           "likes": 148,
           "comments": 15,
-          "engagement_rate": 29.58,
+          "engagement_rate": 29.37,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
