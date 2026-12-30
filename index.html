@@ -56,9 +56,9 @@
     .pill-btn.active { background: var(--gold); color: #111018; border-color: var(--gold); }
 
     .kpi-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px;
     }
-    @media (max-width: 680px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .kpi-grid { grid-template-columns: 1fr; } }
     .kpi {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 14px; padding: 14px 16px;
@@ -216,11 +216,6 @@
         <div class="kpi-value" id="kpi-avg" style="color: var(--gold);">0</div>
         <div class="kpi-sub" id="kpi-videos-sub">0 vídeos publicados</div>
       </div>
-      <div class="kpi">
-        <div class="kpi-label">Duración media vista</div>
-        <div class="kpi-value" id="kpi-avd" style="color: var(--blue);">—</div>
-        <div class="kpi-sub" id="kpi-avd-sub">YouTube Analytics</div>
-      </div>
     </section>
 
     <section class="two-col">
@@ -263,13 +258,6 @@
         </div>
         <div class="chart-box-sm"><canvas id="hourChart"></canvas></div>
       </div>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <div class="card-title">🧠 Diagnóstico automático para escalar a 20.000+ visitas</div>
-      </div>
-      <div class="diag-list" id="diag-list"></div>
     </section>
 
     <section class="card">
@@ -422,10 +410,6 @@
       document.getElementById("kpi-avg").textContent = fmt(avgPerVid);
       document.getElementById("kpi-videos-sub").textContent = `${fmt(allVideos.length)} vídeos publicados`;
 
-      const avd = channels[0].avg_view_duration_sec;
-      document.getElementById("kpi-avd").textContent = avd !== null && avd !== undefined ? `${avd}s` : "—";
-      document.getElementById("kpi-avd-sub").textContent = avd !== null && avd !== undefined ? "Promedio por espectador" : "Esperando YouTube Analytics";
-
       // 1. Unified Daily Views + Platform %
       const rangeLabel = currentRange >= 9000 ? "Todo el histórico" : `Últimos ${currentRange} días`;
       document.getElementById("main-chart-title").textContent = `📈 Visitas y % por plataforma (${rangeLabel})`;
@@ -566,21 +550,7 @@
         },
       });
 
-      // 5. Automated Growth Diagnosis (Actionable AI Insights)
-      const diags = [];
-      if (Number(engRate) >= 5.0) {
-        diags.push(`<div class="diag-item good"><strong>🔥 Interacción de nivel viral (${engRate}%):</strong> Estás muy por encima de la media de Shorts (2–3%). Tu contenido conecta emocionalmente; en cuanto suba la retención inicial, el algoritmo multiplicará las impresiones.</div>`);
-      } else {
-        diags.push(`<div class="diag-item"><strong>💬 Impulsa los comentarios:</strong> El primer comentario automático con pregunta + respuestas IA ayuda a superar el 5% de interacción necesaria para pasar de 500 a 20.000+ vistas.</div>`);
-      }
-      const bestSlotIdx = slotAvgs.indexOf(Math.max(...slotAvgs));
-      if (slotAvgs[bestSlotIdx] > 0) {
-        diags.push(`<div class="diag-item good"><strong>⏰ Mejor franja horaria actual: ${SLOTS[bestSlotIdx]}</strong> (media de ${fmt(slotAvgs[bestSlotIdx])} vistas/vídeo). Seguiremos midiendo los 4 horarios para concentrar los mejores ganchos ahí.</div>`);
-      }
-      diags.push(`<div class="diag-item"><strong>🚀 Modo Crecimiento Exponencial activo (26–33 s + Cartel Gancho en 0,0 s):</strong> Durante la fase 0 → 10.000 seguidores, los vídeos cortos de alto impacto logran ≥70% de retención y rompen el techo de 200 vistas hacia 20.000+.</div>`);
-      document.getElementById("diag-list").innerHTML = diags.join("");
-
-      // 6. Clean Monetization Requirements
+      // 5. Clean Monetization Requirements
       const barPct = (cur, target) => Math.min(100, Math.max(cur > 0 ? 3 : 0, (cur / target) * 100));
       document.getElementById("monetization-grid").innerHTML = `
         <div class="mon-item">
