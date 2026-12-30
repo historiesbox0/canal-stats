@@ -164,9 +164,12 @@
     .cal-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); margin-top: 10px; }
     .cal-legend span { display: inline-flex; align-items: center; gap: 5px; }
 
-    .ret-stats { display: flex; justify-content: space-around; margin-top: 10px; text-align: center; }
-    .ret-box strong { font-size: 19px; display: block; }
+    .ret-stats { display: flex; justify-content: space-around; margin-top: 8px; text-align: center; }
+    .ret-box strong { font-size: 18px; display: block; }
     .ret-box span { font-size: 11px; color: var(--muted); }
+    .ret-plat-list { display: flex; flex-direction: column; gap: 7px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .ret-plat-row { display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; }
+    .ret-plat-head { display: flex; justify-content: space-between; align-items: center; }
 
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th { text-align: left; color: var(--muted); font-size: 11px; text-transform: uppercase; padding: 8px 6px; border-bottom: 1px solid var(--border); }
@@ -235,14 +238,15 @@
 
       <div class="card">
         <div class="card-head">
-          <div class="card-title">👀 Retención automática</div>
-          <span class="badge ok" id="ret-badge">YouTube Analytics</span>
+          <div class="card-title">👀 Retención (4 plataformas)</div>
+          <span class="badge ok" id="ret-badge">Automático</span>
         </div>
-        <div class="chart-box-sm"><canvas id="retentionChart"></canvas></div>
+        <div class="chart-box-sm" style="height:155px;"><canvas id="retentionChart"></canvas></div>
         <div class="ret-stats">
-          <div class="ret-box"><strong id="ret-stay" style="color:var(--green);">—</strong><span>Se quedan viendo</span></div>
-          <div class="ret-box"><strong id="ret-leave" style="color:var(--red);">—</strong><span>Deslizan / se van</span></div>
+          <div class="ret-box"><strong id="ret-stay" style="color:var(--green);">—</strong><span>Media se quedan</span></div>
+          <div class="ret-box"><strong id="ret-leave" style="color:var(--red);">—</strong><span>Media se van</span></div>
         </div>
+        <div class="ret-plat-list" id="ret-plat-list"></div>
       </div>
     </section>
 
@@ -471,10 +475,17 @@
         },
       });
 
-      // 2. Retention Donut with Viral Traffic-Light
-      const retPct = channels[0].retention_pct;
-      const hasRet = retPct !== null && retPct !== undefined && !Number.isNaN(Number(retPct));
-      const stay = hasRet ? Math.max(0, Math.min(100, Number(retPct))) : 0;
+      // 2. 4-Platform Retention Donut + Per-Platform Bars
+      const ch0 = channels[0];
+      const pRets = [
+        { name: "YouTube", color: "#ff4d4f", val: ch0.platforms?.youtube?.retention_pct ?? ch0.retention_pct },
+        { name: "Facebook", color: "#4ea8ff", val: ch0.platforms?.facebook?.retention_pct ?? null },
+        { name: "Instagram", color: "#d946ef", val: ch0.platforms?.instagram?.retention_pct ?? null },
+        { name: "TikTok", color: "#25f4ee", val: ch0.platforms?.tiktok?.retention_pct ?? null },
+      ];
+      const validRets = pRets.filter((x) => x.val !== null && x.val !== undefined && !Number.isNaN(Number(x.val))).map((x) => Number(x.val));
+      const hasRet = validRets.length > 0;
+      const stay = hasRet ? Number((validRets.reduce((a, b) => a + b, 0) / validRets.length).toFixed(1)) : 0;
       const leave = hasRet ? Number((100 - stay).toFixed(1)) : 0;
       document.getElementById("ret-stay").textContent = hasRet ? `${stay}%` : "Procesando";
       document.getElementById("ret-leave").textContent = hasRet ? `${leave}%` : "24-48h";
@@ -484,7 +495,7 @@
         badgeEl.textContent = stay >= 70 ? "🟢 Zona Viral (≥70%)" : stay >= 50 ? "🟡 Media (50-69%)" : "🔴 Mejorar Gancho";
       } else {
         badgeEl.className = "badge pending";
-        badgeEl.textContent = channels[0].analytics_connected ? "Esperando datos 24h" : "Activar YT Analytics";
+        badgeEl.textContent = "Esperando datos";
       }
       if (retentionChart) retentionChart.destroy();
       retentionChart = new Chart(document.getElementById("retentionChart").getContext("2d"), {
@@ -495,6 +506,19 @@
         },
         options: { responsive: true, maintainAspectRatio: false, cutout: "66%", plugins: { legend: { display: false } } },
       });
+      document.getElementById("ret-plat-list").innerHTML = pRets.map((p) => {
+        const ok = p.val !== null && p.val !== undefined && !Number.isNaN(Number(p.val));
+        const pct = ok ? Math.max(0, Math.min(100, Number(p.val))) : 0;
+        const label = ok ? `${pct}% se quedan · ${(100 - pct).toFixed(0)}% se van` : "Esperando datos";
+        return `
+          <div class="ret-plat-row">
+            <div class="ret-plat-head">
+              <span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;"><i class="dot" style="background:${p.color};width:7px;height:7px;"></i>${p.name}</span>
+              <span style="color:${ok ? "var(--text)" : "var(--muted)"};font-weight:600;">${label}</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:${p.color};"></div></div>
+          </div>`;
+      }).join("");
 
       // 3. A/B Format Comparison
       const fmtStats = {
