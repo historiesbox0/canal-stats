@@ -1,6 +1,91 @@
 {
-  "updated_at": "2026-12-30 21:32 CET",
-  "pending_comments": [],
+  "updated_at": "2026-12-30 21:34 CET",
+  "pending_comments": [
+    {
+      "id": "UgwF3RKYX_JAbYI18oZ4AaABAg",
+      "platform": "youtube",
+      "video_id": "k6tnFy3lHf4",
+      "video_title": "¡El MENSAJE de Jesús para ti HOY! 😱 #biblia #fe #shorts",
+      "verse": "",
+      "parent_id": "UgwF3RKYX_JAbYI18oZ4AaABAg",
+      "author": "@LeonardoLorente",
+      "comment_text": "❤❤amne❤❤❤❤",
+      "suggested_reply": "¡Amén, Leonardo! Qué bueno verte por aquí. ¿Desde qué país nos acompañas hoy? ❤️",
+      "published_at": "2026-12-30 20:34"
+    },
+    {
+      "id": "UgyRsV69tlJJgisZ1Q94AaABAg",
+      "platform": "youtube",
+      "video_id": "k6tnFy3lHf4",
+      "video_title": "¡El MENSAJE de Jesús para ti HOY! 😱 #biblia #fe #shorts",
+      "verse": "",
+      "parent_id": "UgyRsV69tlJJgisZ1Q94AaABAg",
+      "author": "@lucialuna2730",
+      "comment_text": "Amén 🙏",
+      "suggested_reply": "Que estas palabras fortalezcan tu caminar hoy. Me da mucha curiosidad saber, ¿desde",
+      "published_at": "2026-12-30 20:30"
+    },
+    {
+      "id": "UgzLarWUW8stBruG6Jt4AaABAg",
+      "platform": "youtube",
+      "video_id": "k6tnFy3lHf4",
+      "video_title": "¡El MENSAJE de Jesús para ti HOY! 😱 #biblia #fe #shorts",
+      "verse": "",
+      "parent_id": "UgzLarWUW8stBruG6Jt4AaABAg",
+      "author": "@MAXLINESINE",
+      "comment_text": "Amén amén",
+      "suggested_reply": "Que estas palabras fortalezcan tu camino hoy. Me encantaría saber, ¿desde qué parte del mundo nos acompa",
+      "published_at": "2026-12-30 20:28"
+    },
+    {
+      "id": "UgxyTewfXqaOFv7VIIh4AaABAg",
+      "platform": "youtube",
+      "video_id": "k6tnFy3lHf4",
+      "video_title": "¡El MENSAJE de Jesús para ti HOY! 😱 #biblia #fe #shorts",
+      "verse": "",
+      "parent_id": "UgxyTewfXqaOFv7VIIh4AaABAg",
+      "author": "@BelenTugnoli",
+      "comment_text": "AME😇😇😇😇😇😇😇😇😇😇😇😇🙏🙏🙏🙏🙏🙏🙏🙏🙏🙏",
+      "suggested_reply": "Amén, Belén. Me da mucha paz que te gustara el video. ¿Cuál es ese vers",
+      "published_at": "2026-12-30 20:12"
+    },
+    {
+      "id": "Ugxb8CeensvcVjPL0hh4AaABAg",
+      "platform": "youtube",
+      "video_id": "k6tnFy3lHf4",
+      "video_title": "¡El MENSAJE de Jesús para ti HOY! 😱 #biblia #fe #shorts",
+      "verse": "",
+      "parent_id": "Ugxb8CeensvcVjPL0hh4AaABAg",
+      "author": "@EliemFigueroa",
+      "comment_text": "Amén 😇😇🙏🙏😇🙏🙏",
+      "suggested_reply": "¡Amén, Eliem! Que la paz del Señor llene tu hogar siempre. Me encantaría",
+      "published_at": "2026-12-30 19:22"
+    },
+    {
+      "id": "UgzLnkICOGjfmdeqBnB4AaABAg",
+      "platform": "youtube",
+      "video_id": "k6tnFy3lHf4",
+      "video_title": "¡El MENSAJE de Jesús para ti HOY! 😱 #biblia #fe #shorts",
+      "verse": "",
+      "parent_id": "UgzLnkICOGjfmdeqBnB4AaABAg",
+      "author": "@JerovanCastro",
+      "comment_text": "Amén",
+      "suggested_reply": "Amén, que la paz del Señor te acompañe siempre. ¿Hay alguna historia bíblica especial que te gustaría que",
+      "published_at": "2026-12-30 19:09"
+    },
+    {
+      "id": "UgxeJUuJdgI9OCayFF14AaABAg",
+      "platform": "youtube",
+      "video_id": "k6tnFy3lHf4",
+      "video_title": "¡El MENSAJE de Jesús para ti HOY! 😱 #biblia #fe #shorts",
+      "verse": "",
+      "parent_id": "UgxeJUuJdgI9OCayFF14AaABAg",
+      "author": "@TheFedeEditz13",
+      "comment_text": "Amén gracias por tu mensaje bendiciones a ti y a toda tu hermosa familia",
+      "suggested_reply": "¡Amén, TheFedeEditz13! Qué lindo deseo, muchas gracias. ¿Desde qué país nos acompañas hoy? 🙏",
+      "published_at": "2026-12-30 18:31"
+    }
+  ],
   "channels": [
     {
       "id": "secretos_biblia_es",
@@ -95,7 +180,7 @@
       "platforms": {
         "youtube": {
           "connected": true,
-          "subscribers": 153,
+          "subscribers": 155,
           "views": 1073,
           "retention_pct": 72.7
         },
