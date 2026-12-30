@@ -292,7 +292,7 @@
         </div>
       </div>
       <div class="cal-grid" id="calendar-grid"></div>
-      <div class="cal-legend">Cada fila (10h, 14h, 18h, 22h) tiene 4 puntos en orden: <strong>YouTube · Facebook · Instagram · TikTok</strong> (<span style="color:var(--green);">●</span> publicado · ● pendiente).</div>
+      <div class="cal-legend">Cada fila (14h, 19h, 22h, 01h) tiene 4 puntos en orden: <strong>YouTube · Facebook · Instagram · TikTok</strong> (<span style="color:var(--green);">●</span> publicado · ● pendiente).</div>
     </section>
 
     <section class="card">
@@ -314,7 +314,7 @@
     </section>
 
     <footer>
-      Sincronizado automáticamente desde la nube (09:00, 10:00, 14:00, 18:00 y 22:00 CET) · 0 €<br />
+      Sincronizado automáticamente desde la nube (09:00, 14:00, 19:00, 22:00 y 01:00 CET) · 0 €<br />
       <a href="./privacy.html" style="color:var(--muted);text-decoration:underline;margin:0 8px;">Privacy Policy</a> ·
       <a href="./terms.html" style="color:var(--muted);text-decoration:underline;margin:0 8px;">Terms of Service</a>
     </footer>
@@ -331,7 +331,7 @@
     const fmt = (n) => Number(n || 0).toLocaleString("es-ES");
     const MONTHS = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
     const MONTHS_FULL = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
-    const SLOTS = ["10:00", "14:00", "18:00", "22:00"];
+    const SLOTS = ["14:00", "19:00", "22:00", "01:00"];
     const fmtDate = (iso) => { if (!iso) return ""; const [, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[(m||1)-1]}`; };
 
     function getSelectedChannels() {
@@ -546,7 +546,7 @@
       }).join("");
 
       // 4. Best Posting Hour (ALL bars same clean indigo #6366f1!)
-      const slotMap = { "10:00": [], "14:00": [], "18:00": [], "22:00": [] };
+      const slotMap = { "14:00": [], "19:00": [], "22:00": [], "01:00": [] };
       allVideos.forEach((v) => { if (slotMap[v.slot]) slotMap[v.slot].push(v.views || 0); });
       const slotAvgs = SLOTS.map((s) => {
         const arr = slotMap[s];
