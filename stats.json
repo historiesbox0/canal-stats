@@ -1,34 +1,6 @@
 {
-  "updated_at": "2026-12-31 01:01 CET",
-  "recent_replies": [
-    {
-      "platform": "youtube",
-      "video_id": "ve-NjXvcVQY",
-      "video_title": "¡La PROMESA de DIOS para tu 2027! 🙏✨ #biblia #fe #shorts",
-      "author": "@YanesJavier",
-      "comment_text": "Señor guíame en este nuevo comienzo",
-      "reply_text": "Javier, confía en que Él iluminará cada uno de tus pasos. ¿Hay algún proyecto o sueño especial que estés poniendo en sus manos? 🙏",
-      "replied_at": "2026-12-31 01:01"
-    },
-    {
-      "platform": "youtube",
-      "video_id": "ve-NjXvcVQY",
-      "video_title": "¡La PROMESA de DIOS para tu 2027! 🙏✨ #biblia #fe #shorts",
-      "author": "@GiovannaGuerreros",
-      "comment_text": "Amén ❤❤❤❤te amo dios❤❤❤❤",
-      "reply_text": "¡Amén! Su amor es lo más grande que tenemos, Giovanna. ¿Cuál es ese versículo de la Biblia que más te da paz? ❤️",
-      "replied_at": "2026-12-31 01:00"
-    },
-    {
-      "platform": "youtube",
-      "video_id": "ve-NjXvcVQY",
-      "video_title": "¡La PROMESA de DIOS para tu 2027! 🙏✨ #biblia #fe #shorts",
-      "author": "@d.reneemp4156",
-      "comment_text": "amen mi dios",
-      "reply_text": "Amén, confía siempre en Sus planes perfectos. Que tengas un día muy bendecido. ¿Desde qué país nos estás viendo hoy? 🙏",
-      "replied_at": "2026-12-31 01:00"
-    }
-  ],
+  "updated_at": "2026-12-31 01:11 CET",
+  "recent_replies": [],
   "channels": [
     {
       "id": "secretos_biblia_es",
@@ -123,8 +95,8 @@
       "platforms": {
         "youtube": {
           "connected": true,
-          "subscribers": 177,
-          "views": 2474,
+          "subscribers": 180,
+          "views": 2535,
           "retention_pct": 72.7
         },
         "facebook": {
@@ -163,10 +135,10 @@
         },
         {
           "date": "2026-12-31",
-          "new_views": 516,
-          "cumulative_views": 2474,
-          "total_likes": 510,
-          "video_count": 6
+          "new_views": 577,
+          "cumulative_views": 2535,
+          "total_likes": 526,
+          "video_count": 7
         }
       ],
       "videos": [
@@ -239,10 +211,10 @@
           "verse": "Mateo 11:28",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 949,
+          "views": 953,
           "likes": 192,
           "comments": 21,
-          "engagement_rate": 22.44,
+          "engagement_rate": 22.35,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -259,10 +231,10 @@
           "verse": "Isaías 41:10",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 1098,
-          "likes": 239,
+          "views": 1101,
+          "likes": 241,
           "comments": 24,
-          "engagement_rate": 23.95,
+          "engagement_rate": 24.07,
           "platforms_published": {
             "youtube": true,
             "facebook": false,
@@ -279,10 +251,30 @@
           "verse": "Jeremías 29:11",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 212,
-          "likes": 60,
+          "views": 266,
+          "likes": 74,
           "comments": 7,
-          "engagement_rate": 31.6,
+          "engagement_rate": 30.45,
+          "platforms_published": {
+            "youtube": true,
+            "facebook": true,
+            "instagram": true,
+            "tiktok": false
+          }
+        },
+        {
+          "id": "2026-12-31_0002_promesa_cierre_2026_inicio_2027",
+          "video_id": "J6Wq3GyHSb4",
+          "fb_video_id": "1045120631983965",
+          "slot": "01:00",
+          "title": "¡La PROMESA de DIOS para este FIN DE AÑO! 🙏✨ #biblia #fe #shorts",
+          "verse": "Salmo 65:11",
+          "format": "mensaje_de_dios",
+          "date": "2026-12-31",
+          "views": 0,
+          "likes": 0,
+          "comments": 1,
+          "engagement_rate": 0.0,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
