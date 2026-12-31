@@ -644,6 +644,7 @@
 
       const ageWrap = document.getElementById("aud-age-wrap");
       if (ages.length) {
+        if (currentScreen !== "audiencia") return;
         ageWrap.innerHTML = `<div class="chart-box-sm"><canvas id="ageChart"></canvas></div>`;
         if (ageChart) ageChart.destroy();
         ageChart = new Chart(document.getElementById("ageChart").getContext("2d"), {
@@ -736,39 +737,41 @@
       document.getElementById("kpi-eng").textContent = `${engRate}%`;
       document.getElementById("kpi-likes-sub").textContent = `${fmt(totalLikes)} likes totales · ${fmt(allVideos.length)} vídeos`;
 
-      // SCREEN 1 CHARTS
+      // SCREEN 1 CHARTS (only render Canvas charts when Resumen screen is visible to avoid 0x0 Chart.js bug)
       const rangeLabel = currentRange >= 9000 ? "Todo el histórico" : `Últimos ${currentRange} días`;
       document.getElementById("main-chart-title").textContent = `📈 Evolución de visitas (${rangeLabel}${activeP ? " · " + activeP.name : ""})`;
       const slice = currentRange >= 9000 ? dailySorted : dailySorted.slice(-currentRange);
-      if (viewsChart) viewsChart.destroy();
-      viewsChart = new Chart(document.getElementById("viewsChart").getContext("2d"), {
-        data: {
-          labels: slice.length ? slice.map((d) => fmtDate(d.date)) : ["Hoy"],
-          datasets: [
-            {
-              type: "bar", label: "Nuevas ese día",
-              data: slice.length ? slice.map((d) => Math.round((d.new_views || 0) * ratio)) : [0],
-              backgroundColor: "#6366f1", borderRadius: 6, yAxisID: "y", order: 2,
-            },
-            {
-              type: "line", label: "Acumuladas",
-              data: slice.length ? slice.map((d) => Math.round((d.cumulative_views || 0) * ratio)) : [0],
-              borderColor: "#f59e0b", borderWidth: 3, pointRadius: 4, pointBackgroundColor: "#f59e0b",
-              tension: 0.25, yAxisID: "y1", order: 1,
-            },
-          ],
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          interaction: { mode: "index", intersect: false },
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { ticks: { color: "#8e8ea8" }, grid: { display: false } },
-            y: { position: "left", beginAtZero: true, ticks: { color: "#8e8ea8" }, grid: { color: "rgba(38,38,58,0.8)" } },
-            y1: { position: "right", beginAtZero: true, ticks: { color: "#f59e0b" }, grid: { display: false } },
+      if (currentScreen === "resumen") {
+        if (viewsChart) viewsChart.destroy();
+        viewsChart = new Chart(document.getElementById("viewsChart").getContext("2d"), {
+          data: {
+            labels: slice.length ? slice.map((d) => fmtDate(d.date)) : ["Hoy"],
+            datasets: [
+              {
+                type: "bar", label: "Nuevas ese día",
+                data: slice.length ? slice.map((d) => Math.round((d.new_views || 0) * ratio)) : [0],
+                backgroundColor: "#6366f1", borderRadius: 6, yAxisID: "y", order: 2,
+              },
+              {
+                type: "line", label: "Acumuladas",
+                data: slice.length ? slice.map((d) => Math.round((d.cumulative_views || 0) * ratio)) : [0],
+                borderColor: "#f59e0b", borderWidth: 3, pointRadius: 4, pointBackgroundColor: "#f59e0b",
+                tension: 0.25, yAxisID: "y1", order: 1,
+              },
+            ],
           },
-        },
-      });
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { ticks: { color: "#8e8ea8" }, grid: { display: false } },
+              y: { position: "left", beginAtZero: true, ticks: { color: "#8e8ea8" }, grid: { color: "rgba(38,38,58,0.8)" } },
+              y1: { position: "right", beginAtZero: true, ticks: { color: "#f59e0b" }, grid: { display: false } },
+            },
+          },
+        });
+      }
 
       let retVal = null;
       if (activeP) {
@@ -790,15 +793,17 @@
       badgeEl.className = `badge ${hasRet && stay >= 90 ? "ok" : "pending"}`;
       badgeEl.textContent = hasRet ? (stay >= 90 ? "Zona Millones (≥90%)" : "Meta: ≥90%") : "Retraso API 24–48h";
 
-      if (retentionChart) retentionChart.destroy();
-      retentionChart = new Chart(document.getElementById("retentionChart").getContext("2d"), {
-        type: "doughnut",
-        data: {
-          labels: ["% medio visto", "Resto del vídeo"],
-          datasets: [{ data: hasRet ? [stay, leave] : [0, 100], backgroundColor: ["#22c55e", "#26263a"], borderWidth: 0 }],
-        },
-        options: { responsive: true, maintainAspectRatio: false, cutout: "74%", plugins: { legend: { display: false } } },
-      });
+      if (currentScreen === "resumen") {
+        if (retentionChart) retentionChart.destroy();
+        retentionChart = new Chart(document.getElementById("retentionChart").getContext("2d"), {
+          type: "doughnut",
+          data: {
+            labels: ["% medio visto", "Resto del vídeo"],
+            datasets: [{ data: hasRet ? [stay, leave] : [0, 100], backgroundColor: ["#22c55e", "#26263a"], borderWidth: 0 }],
+          },
+          options: { responsive: true, maintainAspectRatio: false, cutout: "74%", plugins: { legend: { display: false } } },
+        });
+      }
 
       // VIRAL BENCHMARK THERMOMETER (4 exact viral-tier cards: Gate 1 Stayed, Gate 2 APV, Interaction %, Sub Conv %)
       const totalSubsAll = plat.youtube.subs + plat.facebook.subs + plat.instagram.subs + plat.tiktok.subs;
@@ -938,22 +943,24 @@
         const arr = slotMap[s];
         return arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : 0;
       });
-      if (hourChart) hourChart.destroy();
-      hourChart = new Chart(document.getElementById("hourChart").getContext("2d"), {
-        type: "bar",
-        data: {
-          labels: SLOTS,
-          datasets: [{ label: "Vistas medias", data: slotAvgs, backgroundColor: "#6366f1", borderRadius: 8 }],
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { ticks: { color: "#f4f4fa", font: { weight: "700" } }, grid: { display: false } },
-            y: { beginAtZero: true, ticks: { color: "#8e8ea8" }, grid: { color: "rgba(38,38,58,0.8)" } },
+      if (currentScreen === "videos") {
+        if (hourChart) hourChart.destroy();
+        hourChart = new Chart(document.getElementById("hourChart").getContext("2d"), {
+          type: "bar",
+          data: {
+            labels: SLOTS,
+            datasets: [{ label: "Vistas medias", data: slotAvgs, backgroundColor: "#6366f1", borderRadius: 8 }],
           },
-        },
-      });
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { ticks: { color: "#f4f4fa", font: { weight: "700" } }, grid: { display: false } },
+              y: { beginAtZero: true, ticks: { color: "#8e8ea8" }, grid: { color: "rgba(38,38,58,0.8)" } },
+            },
+          },
+        });
+      }
 
       document.getElementById("videos-tbody").innerHTML = allVideos.slice(0, 25).map((v, i) => {
         const url = v.video_id ? `https://www.youtube.com/shorts/${v.video_id}` : "#";
@@ -1051,8 +1058,16 @@
     }
 
     async function loadStats() {
-      const res = await fetch(`./stats.json?t=${Date.now()}`, { cache: "no-store" });
-      DATA = await res.json();
+      let json = null;
+      try {
+        const rRaw = await fetch(`https://raw.githubusercontent.com/historiesbox0/canal-stats/main/stats.json?t=${Date.now()}`, { cache: "no-store" });
+        if (rRaw.ok) json = await rRaw.json();
+      } catch {}
+      if (!json) {
+        const res = await fetch(`./stats.json?t=${Date.now()}`, { cache: "no-store" });
+        json = await res.json();
+      }
+      DATA = json;
       document.getElementById("updated-at").textContent = `Actualizado: ${DATA.updated_at || "ahora"}`;
       const sel = document.getElementById("channel-select");
       const prevSel = sel.value || "all";
@@ -1067,12 +1082,21 @@
       if (!force && Date.now() - last < 90000) return;
       localStorage.setItem("last_live_refresh", String(Date.now()));
       const statusEl = document.getElementById("updated-at");
+      const prevUpdated = DATA ? DATA.updated_at : "";
       const prevText = statusEl.textContent;
-      statusEl.textContent = "🔄 Sincronizando datos en directo (~30 s)...";
+      statusEl.textContent = "🔄 Sincronizando datos en directo (~25 s)...";
       try {
         await fetch(REFRESH_ENDPOINT, { method: "POST" });
-        setTimeout(() => loadStats().catch(() => {}), 28000);
-        setTimeout(() => loadStats().catch(() => {}), 50000);
+        [20000, 35000, 55000, 75000].forEach((ms) => {
+          setTimeout(async () => {
+            try {
+              await loadStats();
+              if (DATA && DATA.updated_at && DATA.updated_at !== prevUpdated) {
+                document.getElementById("updated-at").textContent = `Actualizado: ${DATA.updated_at}`;
+              }
+            } catch {}
+          }, ms);
+        });
       } catch {
         statusEl.textContent = prevText;
       }
