@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 12:28 CET",
+  "updated_at": "2026-12-31 12:31 CET",
   "recent_replies": [
     {
       "platform": "youtube",
@@ -451,13 +451,14 @@
           "Oraciones de protección de San Miguel Arcángel y San Benito",
           "Objetos sagrados con poderes milagrosos explicados en 30 segundos"
         ],
-        "format_bias": "mensaje_de_dios"
+        "format_bias": "mensaje_de_dios",
+        "weekly_slot_audit": {}
       },
       "platforms": {
         "youtube": {
           "connected": true,
           "subscribers": 289,
-          "views": 4704,
+          "views": 4706,
           "retention_pct": 72.7
         },
         "facebook": {
@@ -496,8 +497,8 @@
         },
         {
           "date": "2026-12-31",
-          "new_views": 2746,
-          "cumulative_views": 4704,
+          "new_views": 2748,
+          "cumulative_views": 4706,
           "total_likes": 933,
           "video_count": 7
         }
@@ -572,10 +573,10 @@
           "verse": "Mateo 11:28",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 1043,
+          "views": 1045,
           "likes": 217,
           "comments": 27,
-          "engagement_rate": 23.39,
+          "engagement_rate": 23.35,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
