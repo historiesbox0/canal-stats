@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 14:37 CET",
+  "updated_at": "2026-12-31 15:00 CET",
   "recent_replies": [
     {
       "platform": "youtube",
@@ -443,22 +443,40 @@
         ]
       },
       "trends": {
-        "updated_at": "2026-12-30 17:45 CET",
-        "summary": "Dominio absoluto de mensajes directos y personalizados de Jesús ('Jesús tiene un mensaje para ti') combinados con comparaciones visuales de escala de objetos bíblicos en la vida real.",
+        "updated_at": "2026-12-31 14:37 CET",
+        "summary": "Dominan los mensajes directos de Jesús y promesas proféticas para el 2027 con alta carga emocional, impulsados por la transición de año y el formato de 'mensaje personal'.",
         "trending_topics": [
-          "Mensajes proféticos y de aliento para el inicio del año 2027",
-          "Comparaciones visuales de criaturas bíblicas gigantes (estilo Leovincible)",
-          "Oraciones de protección de San Miguel Arcángel y San Benito",
-          "Objetos sagrados con poderes milagrosos explicados en 30 segundos"
+          "Promesas de nuevos comienzos para el 2027 (Isaías 43:19)",
+          "La protección divina para el hogar en el nuevo año (Salmo 91)",
+          "Mensajes de Jesús sobre el descanso y la ansiedad (Mateo 11:28)",
+          "La fidelidad de Dios en tiempos de incertidumbre (Lamentaciones 3:22-23)"
         ],
         "format_bias": "mensaje_de_dios",
-        "weekly_slot_audit": {}
+        "weekly_slot_audit": {
+          "updated_at": "2026-12-31",
+          "slot_avgs": {
+            "14:00": 385,
+            "19:00": 812,
+            "22:00": 830,
+            "01:00": 395
+          },
+          "slot_counts": {
+            "14:00": 3,
+            "19:00": 2,
+            "22:00": 2,
+            "01:00": 1
+          },
+          "best_slot": "22:00",
+          "worst_slot": "14:00",
+          "ready_to_adjust": false,
+          "recommendation": "Recopilando muestra semanal (mejor hasta ahora: 22:00 con 830 vistas/vídeo; hace falta ≥3 vídeos por franja para proponer cambio)."
+        }
       },
       "platforms": {
         "youtube": {
           "connected": true,
-          "subscribers": 300,
-          "views": 4832,
+          "subscribers": 302,
+          "views": 4865,
           "retention_pct": 72.7
         },
         "facebook": {
@@ -497,9 +515,9 @@
         },
         {
           "date": "2026-12-31",
-          "new_views": 2874,
-          "cumulative_views": 4832,
-          "total_likes": 962,
+          "new_views": 2907,
+          "cumulative_views": 4865,
+          "total_likes": 975,
           "video_count": 8
         }
       ],
@@ -513,10 +531,10 @@
           "verse": "Hechos 5:15",
           "format": "curiosidad_biblica",
           "date": "2026-12-29",
-          "views": 192,
+          "views": 191,
           "likes": 12,
           "comments": 1,
-          "engagement_rate": 6.77,
+          "engagement_rate": 6.81,
           "platforms_published": {
             "youtube": true,
             "facebook": false,
@@ -533,10 +551,10 @@
           "verse": "Hechos 19:11-12",
           "format": "curiosidad_biblica",
           "date": "2026-12-29",
-          "views": 10,
+          "views": 9,
           "likes": 0,
           "comments": 1,
-          "engagement_rate": 10.0,
+          "engagement_rate": 11.11,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -573,10 +591,10 @@
           "verse": "Mateo 11:28",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 1059,
-          "likes": 224,
+          "views": 1062,
+          "likes": 229,
           "comments": 29,
-          "engagement_rate": 23.89,
+          "engagement_rate": 24.29,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -593,10 +611,10 @@
           "verse": "Isaías 41:10",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 1432,
-          "likes": 339,
+          "views": 1439,
+          "likes": 344,
           "comments": 38,
-          "engagement_rate": 26.33,
+          "engagement_rate": 26.55,
           "platforms_published": {
             "youtube": true,
             "facebook": false,
@@ -613,10 +631,10 @@
           "verse": "Jeremías 29:11",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 1649,
-          "likes": 312,
+          "views": 1628,
+          "likes": 311,
           "comments": 77,
-          "engagement_rate": 23.59,
+          "engagement_rate": 23.83,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -633,10 +651,10 @@
           "verse": "Salmo 65:11",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 395,
-          "likes": 62,
+          "views": 410,
+          "likes": 66,
           "comments": 19,
-          "engagement_rate": 20.51,
+          "engagement_rate": 20.73,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -653,10 +671,10 @@
           "verse": "Isaías 43:19",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 30,
+          "views": 61,
           "likes": 3,
           "comments": 1,
-          "engagement_rate": 13.33,
+          "engagement_rate": 6.56,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
