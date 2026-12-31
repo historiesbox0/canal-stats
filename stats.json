@@ -1,6 +1,33 @@
 {
-  "updated_at": "2026-12-31 20:04 CET",
+  "updated_at": "2026-12-31 21:01 CET",
   "recent_replies": [
+    {
+      "platform": "youtube",
+      "video_id": "blxulgt2km4",
+      "video_title": "¡La PROMESA de DIOS para tu 2027! 🙏✨ #biblia #fe #shorts",
+      "author": "@RicardoernestoIparraguirre",
+      "comment_text": "Amén",
+      "reply_text": "Amén, Ricardo. Que su amor te guíe siempre. ¿Desde qué país nos sigues para enviarte un saludo especial? ❤️",
+      "replied_at": "2026-12-31 21:00"
+    },
+    {
+      "platform": "youtube",
+      "video_id": "J6Wq3GyHSb4",
+      "video_title": "¡La PROMESA de DIOS para este FIN DE AÑO! 🙏✨ #biblia #fe #shorts",
+      "author": "@gladysanabelldelgadoescoba1145",
+      "comment_text": "Ament ❤😂😅😮😢😢",
+      "reply_text": "Amén, Gladys. Deseo que este video te traiga mucha paz en este momento. ¿Qué personaje bíblico te gustaría conocer mejor? 🙏",
+      "replied_at": "2026-12-31 21:00"
+    },
+    {
+      "platform": "youtube",
+      "video_id": "dREG9z4-3xQ",
+      "video_title": "¡El SECRETO para tu DESCANSO hoy! 😱 #biblia #fe #shorts",
+      "author": "@JuanLopez-c7l2x",
+      "comment_text": "Amen",
+      "reply_text": "¡Amén, Juan! Que Dios te dé un descanso reparador hoy. ¿Cuál es tu personaje favorito de la Biblia para un próximo video? ❤️",
+      "replied_at": "2026-12-31 21:00"
+    },
     {
       "platform": "youtube",
       "video_id": "J6Wq3GyHSb4",
@@ -333,33 +360,6 @@
       "comment_text": "Te amo adiós con toda mi alma❤❤",
       "reply_text": "¡Qué lindo mensaje, Silvia! Muchísimas gracias de corazón. ¿Desde qué país nos acompañas hoy? ❤️",
       "replied_at": "2026-12-31 08:58"
-    },
-    {
-      "platform": "youtube",
-      "video_id": "J6Wq3GyHSb4",
-      "video_title": "¡La PROMESA de DIOS para este FIN DE AÑO! 🙏✨ #biblia #fe #shorts",
-      "author": "@ernestopena7567",
-      "comment_text": "Amen",
-      "reply_text": "¡Amén, Ernesto! Que Dios guíe cada paso tuyo en este nuevo año. ¿Desde qué país nos acompañas? 🙏",
-      "replied_at": "2026-12-31 07:00"
-    },
-    {
-      "platform": "youtube",
-      "video_id": "J6Wq3GyHSb4",
-      "video_title": "¡La PROMESA de DIOS para este FIN DE AÑO! 🙏✨ #biblia #fe #shorts",
-      "author": "@Maria-c8h2p",
-      "comment_text": "Amén señor Jesús Amén ❤gracias",
-      "reply_text": "¡Amén, María! Qué lindo empezar así el año. ¿Desde qué país nos acompañas en el canal? ❤️",
-      "replied_at": "2026-12-31 07:00"
-    },
-    {
-      "platform": "youtube",
-      "video_id": "ve-NjXvcVQY",
-      "video_title": "¡La PROMESA de DIOS para tu 2027! 🙏✨ #biblia #fe #shorts",
-      "author": "@mariomendivil5678",
-      "comment_text": "Amén ❤❤❤",
-      "reply_text": "Amén para ti también, Mario. ¿Desde qué país nos acompañas hoy? ❤️",
-      "replied_at": "2026-12-31 07:00"
     }
   ],
   "channels": [
@@ -367,44 +367,19 @@
       "id": "secretos_biblia_es",
       "name": "Secretos de la Biblia",
       "language": "es",
-      "retention_pct": 72.7,
-      "avg_view_duration_sec": 19.0,
-      "shares": 0,
+      "retention_pct": 42.6,
+      "avg_view_duration_sec": 16.8,
+      "shares": 1,
       "analytics_connected": true,
       "audience": {
         "countries": [
           {
-            "code": "PH",
-            "views": 172,
-            "pct": 40.0
+            "code": "MX",
+            "views": 47,
+            "pct": 100.0
           },
           {
-            "code": "ZA",
-            "views": 65,
-            "pct": 15.1
-          },
-          {
-            "code": "ES",
-            "views": 62,
-            "pct": 14.4
-          },
-          {
-            "code": "MY",
-            "views": 53,
-            "pct": 12.3
-          },
-          {
-            "code": "ID",
-            "views": 40,
-            "pct": 9.3
-          },
-          {
-            "code": "GB",
-            "views": 38,
-            "pct": 8.8
-          },
-          {
-            "code": "IQ",
+            "code": "HN",
             "views": 0,
             "pct": 0.0
           }
@@ -432,13 +407,13 @@
         "subscribed_status": [
           {
             "label": "No suscritos (nuevos)",
-            "views": 1324,
-            "pct": 99.8
+            "views": 174,
+            "pct": 99.4
           },
           {
             "label": "Suscritos",
-            "views": 3,
-            "pct": 0.2
+            "views": 1,
+            "pct": 0.6
           }
         ]
       },
@@ -475,9 +450,9 @@
       "platforms": {
         "youtube": {
           "connected": true,
-          "subscribers": 363,
-          "views": 5537,
-          "retention_pct": 72.7
+          "subscribers": 369,
+          "views": 5812,
+          "retention_pct": 42.6
         },
         "facebook": {
           "connected": true,
@@ -515,9 +490,9 @@
         },
         {
           "date": "2026-12-31",
-          "new_views": 3579,
-          "cumulative_views": 5537,
-          "total_likes": 1251,
+          "new_views": 3854,
+          "cumulative_views": 5812,
+          "total_likes": 1295,
           "video_count": 9
         }
       ],
@@ -571,10 +546,10 @@
           "verse": "Éxodo 14:14",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 71,
+          "views": 70,
           "likes": 13,
           "comments": 1,
-          "engagement_rate": 19.72,
+          "engagement_rate": 20.0,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -591,10 +566,10 @@
           "verse": "Mateo 11:28",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 1115,
-          "likes": 258,
-          "comments": 33,
-          "engagement_rate": 26.1,
+          "views": 1128,
+          "likes": 264,
+          "comments": 35,
+          "engagement_rate": 26.51,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -611,10 +586,10 @@
           "verse": "Isaías 41:10",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 1557,
-          "likes": 423,
+          "views": 1632,
+          "likes": 436,
           "comments": 52,
-          "engagement_rate": 30.51,
+          "engagement_rate": 29.9,
           "platforms_published": {
             "youtube": true,
             "facebook": false,
@@ -651,10 +626,10 @@
           "verse": "Salmo 65:11",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 433,
-          "likes": 134,
-          "comments": 28,
-          "engagement_rate": 37.41,
+          "views": 490,
+          "likes": 146,
+          "comments": 30,
+          "engagement_rate": 35.92,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -671,10 +646,10 @@
           "verse": "Isaías 43:19",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 474,
-          "likes": 97,
+          "views": 535,
+          "likes": 98,
           "comments": 23,
-          "engagement_rate": 25.32,
+          "engagement_rate": 22.62,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -691,10 +666,10 @@
           "verse": "Lamentaciones 3:22-23",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 10,
-          "likes": 0,
-          "comments": 1,
-          "engagement_rate": 10.0,
+          "views": 80,
+          "likes": 12,
+          "comments": 3,
+          "engagement_rate": 18.75,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
