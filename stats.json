@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-31 22:07 CET",
+  "updated_at": "2026-12-31 22:40 CET",
   "recent_replies": [
+    {
+      "platform": "youtube",
+      "video_id": "blxulgt2km4",
+      "video_title": "¡La PROMESA de DIOS para tu 2027! 🙏✨ #biblia #fe #shorts",
+      "author": "@GianninaOrtiz-l1n",
+      "comment_text": "amen❤",
+      "reply_text": "Amén, Giannina. Que Dios guíe cada uno de tus pasos este año ❤️ ¿Desde qué país nos acompañas?",
+      "replied_at": "2026-12-31 22:40"
+    },
+    {
+      "platform": "youtube",
+      "video_id": "blxulgt2km4",
+      "video_title": "¡La PROMESA de DIOS para tu 2027! 🙏✨ #biblia #fe #shorts",
+      "author": "@CafeBarcenas",
+      "comment_text": "Amen",
+      "reply_text": "Amén, CafeBarcenas. Que las nuevas misericordias del Señor te alcancen hoy. ¿Desde qué parte del mundo nos acompañas tú? 🙏",
+      "replied_at": "2026-12-31 22:40"
+    },
     {
       "platform": "youtube",
       "video_id": "dREG9z4-3xQ",
@@ -9,6 +27,24 @@
       "comment_text": "Amén❤",
       "reply_text": "¡Amén para ti también, Juan! Que tengas una hermosa semana de mucha paz. ¿Desde qué país nos miras? ❤️",
       "replied_at": "2026-12-31 22:07"
+    },
+    {
+      "platform": "youtube",
+      "video_id": "blxulgt2km4",
+      "video_title": "¡La PROMESA de DIOS para tu 2027! 🙏✨ #biblia #fe #shorts",
+      "author": "@JesúsReyes-t8s",
+      "comment_text": "❤❤😊❤",
+      "reply_text": "Tus emojis me motivan a seguir, Jesús. Dime, ¿qué historia de la Biblia te gustaría que explicara en un próximo video? ❤️",
+      "replied_at": "2026-12-31 22:06"
+    },
+    {
+      "platform": "youtube",
+      "video_id": "dREG9z4-3xQ",
+      "video_title": "¡El SECRETO para tu DESCANSO hoy! 😱 #biblia #fe #shorts",
+      "author": "@JuanGuadalupeAragonAntelo",
+      "comment_text": "Amén❤",
+      "reply_text": "Bendiciones, Juan. Que hoy descanses de verdad en sus promesas ❤️ ¿Qué otra historia de la Biblia te gustaría ver pronto aquí?",
+      "replied_at": "2026-12-31 22:06"
     },
     {
       "platform": "youtube",
@@ -324,42 +360,6 @@
       "comment_text": "AMEN AMEN AMEN GLORIA A TI DIOS PADRE CELESTIAL AMEN",
       "reply_text": "Amén, que Su gloria te acompañe siempre. Cuéntame, ¿hay algún personaje de la Biblia sobre el que quieras aprender más? ❤️",
       "replied_at": "2026-12-31 12:07"
-    },
-    {
-      "platform": "youtube",
-      "video_id": "dREG9z4-3xQ",
-      "video_title": "¡El SECRETO para tu DESCANSO hoy! 😱 #biblia #fe #shorts",
-      "author": "@AlvaroRubio-g5o",
-      "comment_text": "Amén ❤❤❤❤",
-      "reply_text": "Bendiciones, Alvaro. Que el Señor te de un descanso reparador hoy. ¿Desde qué ciudad nos acompañas en el canal? 🙏",
-      "replied_at": "2026-12-31 11:00"
-    },
-    {
-      "platform": "youtube",
-      "video_id": "dREG9z4-3xQ",
-      "video_title": "¡El SECRETO para tu DESCANSO hoy! 😱 #biblia #fe #shorts",
-      "author": "@MaríaLuisaJuárez-t9q",
-      "comment_text": "Amén amén",
-      "reply_text": "Que el descanso del Señor llene tu corazón hoy mismo. ¿Hay alguna historia bíblica que te gustaría que explicara pronto en el canal? 🙏",
-      "replied_at": "2026-12-31 11:00"
-    },
-    {
-      "platform": "youtube",
-      "video_id": "dREG9z4-3xQ",
-      "video_title": "¡El SECRETO para tu DESCANSO hoy! 😱 #biblia #fe #shorts",
-      "author": "@AnaSilviaCruzGarcia",
-      "comment_text": "Amen",
-      "reply_text": "¡Así es, Ana Silvia! Que el Señor te dé mucha paz y descanso hoy. ¿Qué historia de la Biblia te gustaría ver? 🙏",
-      "replied_at": "2026-12-31 09:00"
-    },
-    {
-      "platform": "youtube",
-      "video_id": "ve-NjXvcVQY",
-      "video_title": "¡La PROMESA de DIOS para tu 2027! 🙏✨ #biblia #fe #shorts",
-      "author": "@CarlosAndrésCardonalemos-c1z2r",
-      "comment_text": "Amén amén amén amén amén amén amén",
-      "reply_text": "¡Amén, Carlos! Que Dios guíe cada paso tuyo este año. ¿Desde qué país nos acompañas? 🙏",
-      "replied_at": "2026-12-31 08:58"
     }
   ],
   "channels": [
@@ -450,8 +450,8 @@
       "platforms": {
         "youtube": {
           "connected": true,
-          "subscribers": 379,
-          "views": 6364,
+          "subscribers": 388,
+          "views": 6776,
           "retention_pct": 42.6
         },
         "facebook": {
@@ -490,10 +490,10 @@
         },
         {
           "date": "2026-12-31",
-          "new_views": 4406,
-          "cumulative_views": 6364,
-          "total_likes": 1376,
-          "video_count": 9
+          "new_views": 4818,
+          "cumulative_views": 6776,
+          "total_likes": 1425,
+          "video_count": 10
         }
       ],
       "videos": [
@@ -506,10 +506,10 @@
           "verse": "Hechos 5:15",
           "format": "curiosidad_biblica",
           "date": "2026-12-29",
-          "views": 191,
+          "views": 192,
           "likes": 12,
           "comments": 1,
-          "engagement_rate": 6.81,
+          "engagement_rate": 6.77,
           "platforms_published": {
             "youtube": true,
             "facebook": false,
@@ -566,10 +566,10 @@
           "verse": "Mateo 11:28",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 1156,
-          "likes": 269,
+          "views": 1201,
+          "likes": 276,
           "comments": 38,
-          "engagement_rate": 26.56,
+          "engagement_rate": 26.14,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -586,10 +586,10 @@
           "verse": "Isaías 41:10",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 1731,
-          "likes": 453,
+          "views": 1824,
+          "likes": 461,
           "comments": 52,
-          "engagement_rate": 29.17,
+          "engagement_rate": 28.12,
           "platforms_published": {
             "youtube": true,
             "facebook": false,
@@ -626,10 +626,10 @@
           "verse": "Salmo 65:11",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 597,
-          "likes": 171,
+          "views": 668,
+          "likes": 180,
           "comments": 30,
-          "engagement_rate": 33.67,
+          "engagement_rate": 31.44,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -646,10 +646,10 @@
           "verse": "Isaías 43:19",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 720,
-          "likes": 111,
+          "views": 818,
+          "likes": 112,
           "comments": 23,
-          "engagement_rate": 18.61,
+          "engagement_rate": 16.5,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -666,10 +666,30 @@
           "verse": "Lamentaciones 3:22-23",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 197,
-          "likes": 30,
-          "comments": 5,
-          "engagement_rate": 17.77,
+          "views": 301,
+          "likes": 54,
+          "comments": 9,
+          "engagement_rate": 20.93,
+          "platforms_published": {
+            "youtube": true,
+            "facebook": true,
+            "instagram": true,
+            "tiktok": false
+          }
+        },
+        {
+          "id": "2026-12-31_2101_promesa_nuevo_ano_2027",
+          "video_id": "jWAXtcYG1ag",
+          "fb_video_id": "1234671982565963",
+          "slot": "22:00",
+          "title": "¡La PROMESA de DIOS para tu 2027! 🙏✨ #biblia #fe #shorts",
+          "verse": "Filipenses 3:13-14",
+          "format": "mensaje_de_dios",
+          "date": "2026-12-31",
+          "views": 0,
+          "likes": 0,
+          "comments": 1,
+          "engagement_rate": 0.0,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
