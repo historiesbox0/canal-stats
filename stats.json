@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 12:21 CET",
+  "updated_at": "2026-12-31 12:28 CET",
   "recent_replies": [
     {
       "platform": "youtube",
@@ -457,7 +457,7 @@
         "youtube": {
           "connected": true,
           "subscribers": 289,
-          "views": 4702,
+          "views": 4704,
           "retention_pct": 72.7
         },
         "facebook": {
@@ -496,9 +496,9 @@
         },
         {
           "date": "2026-12-31",
-          "new_views": 2744,
-          "cumulative_views": 4702,
-          "total_likes": 930,
+          "new_views": 2746,
+          "cumulative_views": 4704,
+          "total_likes": 933,
           "video_count": 7
         }
       ],
@@ -573,9 +573,9 @@
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
           "views": 1043,
-          "likes": 216,
+          "likes": 217,
           "comments": 27,
-          "engagement_rate": 23.3,
+          "engagement_rate": 23.39,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -592,10 +592,10 @@
           "verse": "Isaías 41:10",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 1397,
-          "likes": 325,
+          "views": 1399,
+          "likes": 326,
           "comments": 30,
-          "engagement_rate": 25.41,
+          "engagement_rate": 25.45,
           "platforms_published": {
             "youtube": true,
             "facebook": false,
@@ -633,9 +633,9 @@
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
           "views": 395,
-          "likes": 60,
+          "likes": 61,
           "comments": 19,
-          "engagement_rate": 20.0,
+          "engagement_rate": 20.25,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
