@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 09:03 CET",
+  "updated_at": "2026-12-31 09:04 CET",
   "recent_replies": [
     {
       "platform": "youtube",
@@ -457,7 +457,7 @@
         "youtube": {
           "connected": true,
           "subscribers": 286,
-          "views": 4561,
+          "views": 4556,
           "retention_pct": 72.7
         },
         "facebook": {
@@ -496,8 +496,8 @@
         },
         {
           "date": "2026-12-31",
-          "new_views": 2603,
-          "cumulative_views": 4561,
+          "new_views": 2598,
+          "cumulative_views": 4556,
           "total_likes": 906,
           "video_count": 7
         }
@@ -552,10 +552,10 @@
           "verse": "Éxodo 14:14",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 59,
+          "views": 58,
           "likes": 9,
           "comments": 1,
-          "engagement_rate": 16.95,
+          "engagement_rate": 17.24,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -632,10 +632,10 @@
           "verse": "Salmo 65:11",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 367,
+          "views": 363,
           "likes": 60,
-          "comments": 19,
-          "engagement_rate": 21.53,
+          "comments": 17,
+          "engagement_rate": 21.21,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
