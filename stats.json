@@ -1,6 +1,15 @@
 {
-  "updated_at": "2026-12-31 09:01 CET",
+  "updated_at": "2026-12-31 09:03 CET",
   "recent_replies": [
+    {
+      "platform": "youtube",
+      "video_id": "dREG9z4-3xQ",
+      "video_title": "¡El SECRETO para tu DESCANSO hoy! 😱 #biblia #fe #shorts",
+      "author": "@AnaSilviaCruzGarcia",
+      "comment_text": "Amen",
+      "reply_text": "¡Así es, Ana Silvia! Que el Señor te dé mucha paz y descanso hoy. ¿Qué historia de la Biblia te gustaría ver? 🙏",
+      "replied_at": "2026-12-31 09:00"
+    },
     {
       "platform": "youtube",
       "video_id": "ve-NjXvcVQY",
@@ -351,15 +360,6 @@
       "comment_text": "Desató todo mal de mi familia amen revibiry no mi corona ceñordios amen padremio",
       "reply_text": "¡Amén, Francisca! Que Dios traiga mucha paz y protección a tu hogar este año. ¿Desde qué país nos sigues? 🙏",
       "replied_at": "2026-12-31 03:00"
-    },
-    {
-      "platform": "youtube",
-      "video_id": "ve-NjXvcVQY",
-      "video_title": "¡La PROMESA de DIOS para tu 2027! 🙏✨ #biblia #fe #shorts",
-      "author": "@MacaRamirez-l6p",
-      "comment_text": "Amen",
-      "reply_text": "¡Amén, Maca! Que Dios guíe cada uno de tus pasos este año. ¿Desde qué país nos miras? 🙏",
-      "replied_at": "2026-12-31 03:00"
     }
   ],
   "channels": [
@@ -457,7 +457,7 @@
         "youtube": {
           "connected": true,
           "subscribers": 286,
-          "views": 4578,
+          "views": 4561,
           "retention_pct": 72.7
         },
         "facebook": {
@@ -496,9 +496,9 @@
         },
         {
           "date": "2026-12-31",
-          "new_views": 2620,
-          "cumulative_views": 4578,
-          "total_likes": 905,
+          "new_views": 2603,
+          "cumulative_views": 4561,
+          "total_likes": 906,
           "video_count": 7
         }
       ],
@@ -552,10 +552,10 @@
           "verse": "Éxodo 14:14",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 60,
+          "views": 59,
           "likes": 9,
           "comments": 1,
-          "engagement_rate": 16.67,
+          "engagement_rate": 16.95,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -573,9 +573,9 @@
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
           "views": 1015,
-          "likes": 211,
+          "likes": 212,
           "comments": 23,
-          "engagement_rate": 23.05,
+          "engagement_rate": 23.15,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -592,10 +592,10 @@
           "verse": "Isaías 41:10",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 1359,
+          "views": 1360,
           "likes": 316,
           "comments": 30,
-          "engagement_rate": 25.46,
+          "engagement_rate": 25.44,
           "platforms_published": {
             "youtube": true,
             "facebook": false,
@@ -632,10 +632,10 @@
           "verse": "Salmo 65:11",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 384,
+          "views": 367,
           "likes": 60,
           "comments": 19,
-          "engagement_rate": 20.57,
+          "engagement_rate": 21.53,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
