@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 12:12 CET",
+  "updated_at": "2026-12-31 12:21 CET",
   "recent_replies": [
     {
       "platform": "youtube",
@@ -456,8 +456,8 @@
       "platforms": {
         "youtube": {
           "connected": true,
-          "subscribers": 288,
-          "views": 4699,
+          "subscribers": 289,
+          "views": 4702,
           "retention_pct": 72.7
         },
         "facebook": {
@@ -496,9 +496,9 @@
         },
         {
           "date": "2026-12-31",
-          "new_views": 2741,
-          "cumulative_views": 4699,
-          "total_likes": 927,
+          "new_views": 2744,
+          "cumulative_views": 4702,
+          "total_likes": 930,
           "video_count": 7
         }
       ],
@@ -572,10 +572,10 @@
           "verse": "Mateo 11:28",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 1042,
+          "views": 1043,
           "likes": 216,
           "comments": 27,
-          "engagement_rate": 23.32,
+          "engagement_rate": 23.3,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -592,10 +592,10 @@
           "verse": "Isaías 41:10",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 1396,
-          "likes": 324,
+          "views": 1397,
+          "likes": 325,
           "comments": 30,
-          "engagement_rate": 25.36,
+          "engagement_rate": 25.41,
           "platforms_published": {
             "youtube": true,
             "facebook": false,
@@ -612,10 +612,10 @@
           "verse": "Jeremías 29:11",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 1603,
-          "likes": 306,
+          "views": 1604,
+          "likes": 308,
           "comments": 76,
-          "engagement_rate": 23.83,
+          "engagement_rate": 23.94,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
