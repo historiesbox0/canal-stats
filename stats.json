@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 09:04 CET",
+  "updated_at": "2026-12-31 09:32 CET",
   "recent_replies": [
     {
       "platform": "youtube",
@@ -457,7 +457,7 @@
         "youtube": {
           "connected": true,
           "subscribers": 286,
-          "views": 4556,
+          "views": 4591,
           "retention_pct": 72.7
         },
         "facebook": {
@@ -496,9 +496,9 @@
         },
         {
           "date": "2026-12-31",
-          "new_views": 2598,
-          "cumulative_views": 4556,
-          "total_likes": 906,
+          "new_views": 2633,
+          "cumulative_views": 4591,
+          "total_likes": 909,
           "video_count": 7
         }
       ],
@@ -552,10 +552,10 @@
           "verse": "Éxodo 14:14",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 58,
+          "views": 57,
           "likes": 9,
           "comments": 1,
-          "engagement_rate": 17.24,
+          "engagement_rate": 17.54,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -572,10 +572,10 @@
           "verse": "Mateo 11:28",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 1015,
-          "likes": 212,
+          "views": 1019,
+          "likes": 213,
           "comments": 23,
-          "engagement_rate": 23.15,
+          "engagement_rate": 23.16,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -592,10 +592,10 @@
           "verse": "Isaías 41:10",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 1360,
+          "views": 1372,
           "likes": 316,
           "comments": 30,
-          "engagement_rate": 25.44,
+          "engagement_rate": 25.22,
           "platforms_published": {
             "youtube": true,
             "facebook": false,
@@ -612,10 +612,10 @@
           "verse": "Jeremías 29:11",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 1561,
-          "likes": 297,
+          "views": 1577,
+          "likes": 299,
           "comments": 70,
-          "engagement_rate": 23.51,
+          "engagement_rate": 23.4,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -632,10 +632,10 @@
           "verse": "Salmo 65:11",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 363,
+          "views": 367,
           "likes": 60,
-          "comments": 17,
-          "engagement_rate": 21.21,
+          "comments": 19,
+          "engagement_rate": 21.53,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
