@@ -1,6 +1,34 @@
 {
-  "updated_at": "2026-12-30 23:00 CET",
-  "recent_replies": [],
+  "updated_at": "2026-12-31 01:01 CET",
+  "recent_replies": [
+    {
+      "platform": "youtube",
+      "video_id": "ve-NjXvcVQY",
+      "video_title": "¡La PROMESA de DIOS para tu 2027! 🙏✨ #biblia #fe #shorts",
+      "author": "@YanesJavier",
+      "comment_text": "Señor guíame en este nuevo comienzo",
+      "reply_text": "Javier, confía en que Él iluminará cada uno de tus pasos. ¿Hay algún proyecto o sueño especial que estés poniendo en sus manos? 🙏",
+      "replied_at": "2026-12-31 01:01"
+    },
+    {
+      "platform": "youtube",
+      "video_id": "ve-NjXvcVQY",
+      "video_title": "¡La PROMESA de DIOS para tu 2027! 🙏✨ #biblia #fe #shorts",
+      "author": "@GiovannaGuerreros",
+      "comment_text": "Amén ❤❤❤❤te amo dios❤❤❤❤",
+      "reply_text": "¡Amén! Su amor es lo más grande que tenemos, Giovanna. ¿Cuál es ese versículo de la Biblia que más te da paz? ❤️",
+      "replied_at": "2026-12-31 01:00"
+    },
+    {
+      "platform": "youtube",
+      "video_id": "ve-NjXvcVQY",
+      "video_title": "¡La PROMESA de DIOS para tu 2027! 🙏✨ #biblia #fe #shorts",
+      "author": "@d.reneemp4156",
+      "comment_text": "amen mi dios",
+      "reply_text": "Amén, confía siempre en Sus planes perfectos. Que tengas un día muy bendecido. ¿Desde qué país nos estás viendo hoy? 🙏",
+      "replied_at": "2026-12-31 01:00"
+    }
+  ],
   "channels": [
     {
       "id": "secretos_biblia_es",
@@ -95,8 +123,8 @@
       "platforms": {
         "youtube": {
           "connected": true,
-          "subscribers": 162,
-          "views": 1958,
+          "subscribers": 177,
+          "views": 2474,
           "retention_pct": 72.7
         },
         "facebook": {
@@ -132,6 +160,13 @@
           "cumulative_views": 1958,
           "total_likes": 432,
           "video_count": 6
+        },
+        {
+          "date": "2026-12-31",
+          "new_views": 516,
+          "cumulative_views": 2474,
+          "total_likes": 510,
+          "video_count": 6
         }
       ],
       "videos": [
@@ -144,10 +179,10 @@
           "verse": "Hechos 5:15",
           "format": "curiosidad_biblica",
           "date": "2026-12-29",
-          "views": 175,
+          "views": 180,
           "likes": 12,
           "comments": 1,
-          "engagement_rate": 7.43,
+          "engagement_rate": 7.22,
           "platforms_published": {
             "youtube": true,
             "facebook": false,
@@ -164,10 +199,10 @@
           "verse": "Hechos 19:11-12",
           "format": "curiosidad_biblica",
           "date": "2026-12-29",
-          "views": 3,
+          "views": 4,
           "likes": 0,
           "comments": 1,
-          "engagement_rate": 33.33,
+          "engagement_rate": 25.0,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -184,10 +219,10 @@
           "verse": "Éxodo 14:14",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 20,
-          "likes": 2,
+          "views": 31,
+          "likes": 7,
           "comments": 1,
-          "engagement_rate": 15.0,
+          "engagement_rate": 25.81,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -204,10 +239,10 @@
           "verse": "Mateo 11:28",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 899,
-          "likes": 187,
+          "views": 949,
+          "likes": 192,
           "comments": 21,
-          "engagement_rate": 23.14,
+          "engagement_rate": 22.44,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -224,10 +259,10 @@
           "verse": "Isaías 41:10",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 853,
-          "likes": 231,
-          "comments": 23,
-          "engagement_rate": 29.78,
+          "views": 1098,
+          "likes": 239,
+          "comments": 24,
+          "engagement_rate": 23.95,
           "platforms_published": {
             "youtube": true,
             "facebook": false,
@@ -244,10 +279,10 @@
           "verse": "Jeremías 29:11",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 8,
-          "likes": 0,
-          "comments": 1,
-          "engagement_rate": 12.5,
+          "views": 212,
+          "likes": 60,
+          "comments": 7,
+          "engagement_rate": 31.6,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
