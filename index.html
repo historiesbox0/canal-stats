@@ -467,10 +467,11 @@
 
       <section class="card">
         <div class="card-head">
-          <div class="card-title">🔥 Radar automático de tendencias (24h)</div>
+          <div class="card-title">🔥 Radar automático de tendencias (24h) y horarios (7d)</div>
           <span class="card-sub" id="trend-updated">Automático cada 24h</span>
         </div>
         <p id="trend-summary" style="font-size: 13px; color: var(--text); line-height: 1.45;"></p>
+        <div id="slot-audit-box" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--card-2);border:1px solid var(--border);font-size:12.5px;color:var(--text);"></div>
         <ul class="trend-list" id="trend-topics"></ul>
       </section>
     </main>
@@ -983,6 +984,10 @@
       const tr = (channels[0] || {}).trends || {};
       document.getElementById("trend-updated").textContent = tr.updated_at ? `Actualizado: ${tr.updated_at}` : "Automático cada 24h";
       document.getElementById("trend-summary").textContent = tr.summary || "Escaneando vídeos millonarios y tendencias de las últimas 2 semanas...";
+      const slotAud = tr.weekly_slot_audit || {};
+      document.getElementById("slot-audit-box").innerHTML = slotAud.recommendation
+        ? `<strong style="color:var(--gold);">⏰ Auditoría semanal de horarios:</strong> ${slotAud.recommendation}`
+        : `<strong style="color:var(--gold);">⏰ Auditoría semanal de horarios:</strong> Analizando tus 4 franjas (14h · 19h · 22h · 01h) para proponerte el mejor horario cada semana.`;
       document.getElementById("trend-topics").innerHTML = (tr.trending_topics || []).length
         ? tr.trending_topics.map((t) => `<li>🔥 ${t}</li>`).join("")
         : `<li>Buscando temas virales de hoy...</li>`;
