@@ -1,6 +1,15 @@
 {
-  "updated_at": "2027-01-01 17:26 CET",
+  "updated_at": "2027-01-01 19:00 CET",
   "recent_replies": [
+    {
+      "platform": "youtube",
+      "video_id": "1J8l4YzTU6o",
+      "video_title": "¡LA PROMESA QUE ABRE TU 2027! 😱🙏 #biblia #fe #shorts",
+      "author": "@AngelRico-wu1fn",
+      "comment_text": "Amen",
+      "reply_text": "¡Amén! Que Dios te bendiga y guíe cada paso de tu año. ¿Desde qué país nos acompañas? 🙏",
+      "replied_at": "2027-01-01 19:00"
+    },
     {
       "platform": "youtube",
       "video_id": "1J8l4YzTU6o",
@@ -351,15 +360,6 @@
       "comment_text": "Amén",
       "reply_text": "Amén, Daniela. Que Dios te regale un descanso reparador hoy. ¿Qué historia de la Biblia te gustaría que contáramos en el canal? ❤️",
       "replied_at": "2027-01-01 09:00"
-    },
-    {
-      "platform": "youtube",
-      "video_id": "dREG9z4-3xQ",
-      "video_title": "¡El SECRETO para tu DESCANSO hoy! 😱 #biblia #fe #shorts",
-      "author": "@markhole1jeje",
-      "comment_text": "Amen con toda mi alma",
-      "reply_text": "Amén, que su descanso te renueve hoy. ¿Hay alguna historia de la Biblia que te gustaría que explicara pronto en el canal? ❤️",
-      "replied_at": "2027-01-01 09:00"
     }
   ],
   "channels": [
@@ -450,8 +450,8 @@
       "platforms": {
         "youtube": {
           "connected": true,
-          "subscribers": 570,
-          "views": 14052,
+          "subscribers": 581,
+          "views": 14636,
           "retention_pct": 42.6
         },
         "facebook": {
@@ -497,9 +497,9 @@
         },
         {
           "date": "2027-01-01",
-          "new_views": 7065,
-          "cumulative_views": 14052,
-          "total_likes": 2636,
+          "new_views": 7649,
+          "cumulative_views": 14636,
+          "total_likes": 2713,
           "video_count": 12
         }
       ],
@@ -573,10 +573,10 @@
           "verse": "Mateo 11:28",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 1636,
-          "likes": 383,
+          "views": 1645,
+          "likes": 388,
           "comments": 48,
-          "engagement_rate": 26.34,
+          "engagement_rate": 26.5,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -593,10 +593,10 @@
           "verse": "Isaías 41:10",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 2659,
-          "likes": 621,
+          "views": 2675,
+          "likes": 627,
           "comments": 66,
-          "engagement_rate": 25.84,
+          "engagement_rate": 25.91,
           "platforms_published": {
             "youtube": true,
             "facebook": false,
@@ -613,10 +613,10 @@
           "verse": "Jeremías 29:11",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 2105,
-          "likes": 427,
+          "views": 2117,
+          "likes": 437,
           "comments": 95,
-          "engagement_rate": 24.8,
+          "engagement_rate": 25.13,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -633,10 +633,10 @@
           "verse": "Salmo 65:11",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 1567,
-          "likes": 320,
+          "views": 1602,
+          "likes": 327,
           "comments": 53,
-          "engagement_rate": 23.8,
+          "engagement_rate": 23.72,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -653,10 +653,10 @@
           "verse": "Isaías 43:19",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 2616,
-          "likes": 454,
+          "views": 2737,
+          "likes": 490,
           "comments": 75,
-          "engagement_rate": 20.22,
+          "engagement_rate": 20.64,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -713,10 +713,10 @@
           "verse": "Isaías 43:19",
           "format": "mensaje_de_dios",
           "date": "2027-01-01",
-          "views": 1183,
-          "likes": 145,
+          "views": 1177,
+          "likes": 146,
           "comments": 15,
-          "engagement_rate": 13.52,
+          "engagement_rate": 13.68,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -733,10 +733,10 @@
           "verse": "Números 6:24-26",
           "format": "mensaje_de_dios",
           "date": "2027-01-01",
-          "views": 943,
-          "likes": 102,
-          "comments": 41,
-          "engagement_rate": 15.16,
+          "views": 1340,
+          "likes": 114,
+          "comments": 43,
+          "engagement_rate": 11.72,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
