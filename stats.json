@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 17:20 CET",
+  "updated_at": "2027-01-01 17:26 CET",
   "recent_replies": [
     {
       "platform": "youtube",
@@ -451,7 +451,7 @@
         "youtube": {
           "connected": true,
           "subscribers": 570,
-          "views": 14017,
+          "views": 14052,
           "retention_pct": 42.6
         },
         "facebook": {
@@ -497,9 +497,9 @@
         },
         {
           "date": "2027-01-01",
-          "new_views": 7030,
-          "cumulative_views": 14017,
-          "total_likes": 2631,
+          "new_views": 7065,
+          "cumulative_views": 14052,
+          "total_likes": 2636,
           "video_count": 12
         }
       ],
@@ -593,10 +593,10 @@
           "verse": "Isaías 41:10",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 2658,
-          "likes": 620,
+          "views": 2659,
+          "likes": 621,
           "comments": 66,
-          "engagement_rate": 25.81,
+          "engagement_rate": 25.84,
           "platforms_published": {
             "youtube": true,
             "facebook": false,
@@ -613,10 +613,10 @@
           "verse": "Jeremías 29:11",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 2104,
+          "views": 2105,
           "likes": 427,
           "comments": 95,
-          "engagement_rate": 24.81,
+          "engagement_rate": 24.8,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -633,10 +633,10 @@
           "verse": "Salmo 65:11",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 1564,
-          "likes": 318,
-          "comments": 52,
-          "engagement_rate": 23.66,
+          "views": 1567,
+          "likes": 320,
+          "comments": 53,
+          "engagement_rate": 23.8,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -653,10 +653,10 @@
           "verse": "Isaías 43:19",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 2601,
-          "likes": 453,
+          "views": 2616,
+          "likes": 454,
           "comments": 75,
-          "engagement_rate": 20.3,
+          "engagement_rate": 20.22,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -693,10 +693,10 @@
           "verse": "Filipenses 3:13-14",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 318,
+          "views": 317,
           "likes": 36,
           "comments": 5,
-          "engagement_rate": 12.89,
+          "engagement_rate": 12.93,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -714,9 +714,9 @@
           "format": "mensaje_de_dios",
           "date": "2027-01-01",
           "views": 1183,
-          "likes": 144,
+          "likes": 145,
           "comments": 15,
-          "engagement_rate": 13.44,
+          "engagement_rate": 13.52,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -733,10 +733,10 @@
           "verse": "Números 6:24-26",
           "format": "mensaje_de_dios",
           "date": "2027-01-01",
-          "views": 927,
+          "views": 943,
           "likes": 102,
           "comments": 41,
-          "engagement_rate": 15.43,
+          "engagement_rate": 15.16,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
