@@ -1,14 +1,14 @@
 {
-  "updated_at": "2027-01-01 19:00 CET",
+  "updated_at": "2027-01-01 19:06 CET",
   "recent_replies": [
     {
       "platform": "youtube",
-      "video_id": "1J8l4YzTU6o",
-      "video_title": "¡LA PROMESA QUE ABRE TU 2027! 😱🙏 #biblia #fe #shorts",
-      "author": "@AngelRico-wu1fn",
+      "video_id": "kdebs9tKExs",
+      "video_title": "¡TU PROMESA para este 2027! 🙏✨ #biblia #fe #shorts",
+      "author": "@Bayronj.n",
       "comment_text": "Amen",
-      "reply_text": "¡Amén! Que Dios te bendiga y guíe cada paso de tu año. ¿Desde qué país nos acompañas? 🙏",
-      "replied_at": "2027-01-01 19:00"
+      "reply_text": "¡Así sea, Bayron! Que el Señor te sorprenda este año con cosas nuevas. ¿Desde qué país nos acompañas en el canal? ❤️",
+      "replied_at": "2027-01-01 19:06"
     },
     {
       "platform": "youtube",
@@ -451,7 +451,7 @@
         "youtube": {
           "connected": true,
           "subscribers": 581,
-          "views": 14636,
+          "views": 14668,
           "retention_pct": 42.6
         },
         "facebook": {
@@ -497,10 +497,10 @@
         },
         {
           "date": "2027-01-01",
-          "new_views": 7649,
-          "cumulative_views": 14636,
-          "total_likes": 2713,
-          "video_count": 12
+          "new_views": 7681,
+          "cumulative_views": 14668,
+          "total_likes": 2716,
+          "video_count": 13
         }
       ],
       "videos": [
@@ -593,10 +593,10 @@
           "verse": "Isaías 41:10",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 2675,
+          "views": 2676,
           "likes": 627,
           "comments": 66,
-          "engagement_rate": 25.91,
+          "engagement_rate": 25.9,
           "platforms_published": {
             "youtube": true,
             "facebook": false,
@@ -633,10 +633,10 @@
           "verse": "Salmo 65:11",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 1602,
-          "likes": 327,
+          "views": 1604,
+          "likes": 328,
           "comments": 53,
-          "engagement_rate": 23.72,
+          "engagement_rate": 23.75,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -653,10 +653,10 @@
           "verse": "Isaías 43:19",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 2737,
-          "likes": 490,
-          "comments": 75,
-          "engagement_rate": 20.64,
+          "views": 2753,
+          "likes": 492,
+          "comments": 77,
+          "engagement_rate": 20.67,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -733,10 +733,30 @@
           "verse": "Números 6:24-26",
           "format": "mensaje_de_dios",
           "date": "2027-01-01",
-          "views": 1340,
+          "views": 1353,
           "likes": 114,
           "comments": 43,
-          "engagement_rate": 11.72,
+          "engagement_rate": 11.6,
+          "platforms_published": {
+            "youtube": true,
+            "facebook": true,
+            "instagram": true,
+            "tiktok": false
+          }
+        },
+        {
+          "id": "2027-01-01_1801_promesa_johue_1_9_ano_nuevo_2027",
+          "video_id": "UW0aTpql7Cw",
+          "fb_video_id": "1555812406410491",
+          "slot": "19:00",
+          "title": "¡La PROMESA de DIOS para este 2027! 🙏✨ #biblia #fe #dios #shorts",
+          "verse": "Josué 1:9",
+          "format": "curiosidad_biblica",
+          "date": "2027-01-01",
+          "views": 0,
+          "likes": 0,
+          "comments": 1,
+          "engagement_rate": 0.0,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
