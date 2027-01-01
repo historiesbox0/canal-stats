@@ -328,10 +328,9 @@
       <section class="row-main">
         <div class="card">
           <div class="card-head">
-            <div class="card-title" id="main-chart-title">📈 Evolución de visitas</div>
+            <div class="card-title" id="main-chart-title">📈 Visitas nuevas por día</div>
             <div class="card-sub">
-              <span style="color: var(--primary);">■</span> Nuevas/día &nbsp;
-              <span style="color: var(--gold);">━</span> Acumuladas
+              <span style="color: var(--primary);">■</span> Visitas nuevas cada día
             </div>
           </div>
           <div class="chart-box"><canvas id="viewsChart"></canvas></div>
@@ -740,24 +739,20 @@
 
       // SCREEN 1 CHARTS (only render Canvas charts when Resumen screen is visible to avoid 0x0 Chart.js bug)
       const rangeLabel = currentRange >= 9000 ? "Todo el histórico" : `Últimos ${currentRange} días`;
-      document.getElementById("main-chart-title").textContent = `📈 Evolución de visitas (${rangeLabel}${activeP ? " · " + activeP.name : ""})`;
+      document.getElementById("main-chart-title").textContent = `📈 Visitas nuevas por día (${rangeLabel}${activeP ? " · " + activeP.name : ""})`;
       const slice = currentRange >= 9000 ? dailySorted : dailySorted.slice(-currentRange);
       if (currentScreen === "resumen") {
         if (viewsChart) viewsChart.destroy();
         viewsChart = new Chart(document.getElementById("viewsChart").getContext("2d"), {
+          type: "bar",
           data: {
             labels: slice.length ? slice.map((d) => fmtDate(d.date)) : ["Hoy"],
             datasets: [
               {
-                type: "bar", label: "Nuevas ese día",
+                label: "Visitas nuevas ese día",
                 data: slice.length ? slice.map((d) => Math.round((d.new_views || 0) * ratio)) : [0],
-                backgroundColor: "#6366f1", borderRadius: 6, yAxisID: "y", order: 2,
-              },
-              {
-                type: "line", label: "Acumuladas",
-                data: slice.length ? slice.map((d) => Math.round((d.cumulative_views || 0) * ratio)) : [0],
-                borderColor: "#f59e0b", borderWidth: 3, pointRadius: 4, pointBackgroundColor: "#f59e0b",
-                tension: 0.25, yAxisID: "y1", order: 1,
+                backgroundColor: "#6366f1",
+                borderRadius: 6,
               },
             ],
           },
@@ -767,8 +762,7 @@
             plugins: { legend: { display: false } },
             scales: {
               x: { ticks: { color: "#8e8ea8" }, grid: { display: false } },
-              y: { position: "left", beginAtZero: true, ticks: { color: "#8e8ea8" }, grid: { color: "rgba(38,38,58,0.8)" } },
-              y1: { position: "right", beginAtZero: true, ticks: { color: "#f59e0b" }, grid: { display: false } },
+              y: { beginAtZero: true, ticks: { color: "#8e8ea8" }, grid: { color: "rgba(38,38,58,0.8)" } },
             },
           },
         });
