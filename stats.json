@@ -1,6 +1,42 @@
 {
-  "updated_at": "2027-01-01 07:01 CET",
+  "updated_at": "2027-01-01 09:01 CET",
   "recent_replies": [
+    {
+      "platform": "youtube",
+      "video_id": "ve-NjXvcVQY",
+      "video_title": "¡La PROMESA de DIOS para tu 2027! 🙏✨ #biblia #fe #shorts",
+      "author": "@MarianFaneite-n5b",
+      "comment_text": "❤😊😊😮🙃🥰",
+      "reply_text": "¡Cuántos corazones! Me alegra mucho que te gustara el video. ¿Desde qué parte del mundo nos estás viendo hoy para saludarte? 🙏",
+      "replied_at": "2027-01-01 09:01"
+    },
+    {
+      "platform": "youtube",
+      "video_id": "k6tnFy3lHf4",
+      "video_title": "¡El MENSAJE de Jesús para ti HOY! 😱 #biblia #fe #shorts",
+      "author": "@Jeann-marcos",
+      "comment_text": "Amén",
+      "reply_text": "Amén, Jeann-marcos. Espero que esta promesa te dé mucha paz. ¿Cuál es ese versículo bíblico que siempre llevas en tu corazón? ❤️",
+      "replied_at": "2027-01-01 09:01"
+    },
+    {
+      "platform": "youtube",
+      "video_id": "dREG9z4-3xQ",
+      "video_title": "¡El SECRETO para tu DESCANSO hoy! 😱 #biblia #fe #shorts",
+      "author": "@DanielaLandoni-l2s",
+      "comment_text": "Amén",
+      "reply_text": "Amén, Daniela. Que Dios te regale un descanso reparador hoy. ¿Qué historia de la Biblia te gustaría que contáramos en el canal? ❤️",
+      "replied_at": "2027-01-01 09:00"
+    },
+    {
+      "platform": "youtube",
+      "video_id": "dREG9z4-3xQ",
+      "video_title": "¡El SECRETO para tu DESCANSO hoy! 😱 #biblia #fe #shorts",
+      "author": "@markhole1jeje",
+      "comment_text": "Amen con toda mi alma",
+      "reply_text": "Amén, que su descanso te renueve hoy. ¿Hay alguna historia de la Biblia que te gustaría que explicara pronto en el canal? ❤️",
+      "replied_at": "2027-01-01 09:00"
+    },
     {
       "platform": "youtube",
       "video_id": "YA9EdVw1hRw",
@@ -324,42 +360,6 @@
       "comment_text": "Amén.....",
       "reply_text": "¡Amén! Espero que la promesa del Salmo 65 traiga mucha paz a tu vida. ¿Qué historia bíblica te gustaría ver pronto? ❤️",
       "replied_at": "2027-01-01 03:00"
-    },
-    {
-      "platform": "youtube",
-      "video_id": "J6Wq3GyHSb4",
-      "video_title": "¡La PROMESA de DIOS para este FIN DE AÑO! 🙏✨ #biblia #fe #shorts",
-      "author": "@irmaamavizca15",
-      "comment_text": "Amén p",
-      "reply_text": "Amén, Irma. Que Dios llene tu hogar de paz en estos días. ¿Desde qué país nos miras? ❤️",
-      "replied_at": "2027-01-01 03:00"
-    },
-    {
-      "platform": "youtube",
-      "video_id": "ve-NjXvcVQY",
-      "video_title": "¡La PROMESA de DIOS para tu 2027! 🙏✨ #biblia #fe #shorts",
-      "author": "@MartaPeraltaAdorno-b2v",
-      "comment_text": "Amen mi señor todo poderoso y creador del cielo y el la tierra 🙏🌍🌍🌍",
-      "reply_text": "¡Amén, Marta! Que Dios llene tu hogar de paz y mucha luz este año. ¿Desde qué país nos acompañas? 🙏",
-      "replied_at": "2027-01-01 03:00"
-    },
-    {
-      "platform": "youtube",
-      "video_id": "k6tnFy3lHf4",
-      "video_title": "¡El MENSAJE de Jesús para ti HOY! 😱 #biblia #fe #shorts",
-      "author": "@canaloficial890",
-      "comment_text": "❤❤❤❤❤❤❤❤❤❤❤❤",
-      "reply_text": "¡Hola! Qué lindo ver tanto cariño por aquí. ¿Desde qué país nos acompañas hoy? ❤️",
-      "replied_at": "2027-01-01 03:00"
-    },
-    {
-      "platform": "youtube",
-      "video_id": "dREG9z4-3xQ",
-      "video_title": "¡El SECRETO para tu DESCANSO hoy! 😱 #biblia #fe #shorts",
-      "author": "@MarceloParraSoteldo",
-      "comment_text": "Amen Jesús",
-      "reply_text": "Amén Marcelo, que descanses en su paz. ¿Cuál es ese versículo que siempre te da fuerzas en los momentos difíciles? ❤️",
-      "replied_at": "2027-01-01 03:00"
     }
   ],
   "channels": [
@@ -450,8 +450,8 @@
       "platforms": {
         "youtube": {
           "connected": true,
-          "subscribers": 511,
-          "views": 11535,
+          "subscribers": 530,
+          "views": 12138,
           "retention_pct": 42.6
         },
         "facebook": {
@@ -497,9 +497,9 @@
         },
         {
           "date": "2027-01-01",
-          "new_views": 4548,
-          "cumulative_views": 11535,
-          "total_likes": 2221,
+          "new_views": 5151,
+          "cumulative_views": 12138,
+          "total_likes": 2329,
           "video_count": 11
         }
       ],
@@ -553,10 +553,10 @@
           "verse": "Éxodo 14:14",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 175,
+          "views": 193,
           "likes": 30,
           "comments": 1,
-          "engagement_rate": 17.71,
+          "engagement_rate": 16.06,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -573,10 +573,10 @@
           "verse": "Mateo 11:28",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 1516,
-          "likes": 350,
-          "comments": 44,
-          "engagement_rate": 25.99,
+          "views": 1558,
+          "likes": 371,
+          "comments": 48,
+          "engagement_rate": 26.89,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -593,10 +593,10 @@
           "verse": "Isaías 41:10",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 2447,
-          "likes": 574,
-          "comments": 58,
-          "engagement_rate": 25.83,
+          "views": 2531,
+          "likes": 597,
+          "comments": 60,
+          "engagement_rate": 25.96,
           "platforms_published": {
             "youtube": true,
             "facebook": false,
@@ -613,10 +613,10 @@
           "verse": "Jeremías 29:11",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 1902,
-          "likes": 398,
-          "comments": 91,
-          "engagement_rate": 25.71,
+          "views": 1994,
+          "likes": 416,
+          "comments": 93,
+          "engagement_rate": 25.53,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -633,10 +633,10 @@
           "verse": "Salmo 65:11",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 1441,
-          "likes": 287,
+          "views": 1469,
+          "likes": 292,
           "comments": 47,
-          "engagement_rate": 23.18,
+          "engagement_rate": 23.08,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -653,10 +653,10 @@
           "verse": "Isaías 43:19",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 1913,
-          "likes": 309,
+          "views": 2208,
+          "likes": 344,
           "comments": 59,
-          "engagement_rate": 19.24,
+          "engagement_rate": 18.25,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -673,10 +673,10 @@
           "verse": "Lamentaciones 3:22-23",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 583,
-          "likes": 94,
+          "views": 589,
+          "likes": 95,
           "comments": 11,
-          "engagement_rate": 18.01,
+          "engagement_rate": 18.0,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -693,10 +693,10 @@
           "verse": "Filipenses 3:13-14",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 298,
-          "likes": 33,
+          "views": 299,
+          "likes": 34,
           "comments": 5,
-          "engagement_rate": 12.75,
+          "engagement_rate": 13.04,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -713,10 +713,10 @@
           "verse": "Isaías 43:19",
           "format": "mensaje_de_dios",
           "date": "2027-01-01",
-          "views": 1052,
-          "likes": 133,
+          "views": 1089,
+          "likes": 137,
           "comments": 13,
-          "engagement_rate": 13.88,
+          "engagement_rate": 13.77,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
