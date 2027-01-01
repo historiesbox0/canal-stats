@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 21:05 CET",
+  "updated_at": "2027-01-01 21:07 CET",
   "recent_replies": [
     {
       "platform": "youtube",
@@ -501,7 +501,7 @@
         "youtube": {
           "connected": true,
           "subscribers": 593,
-          "views": 15139,
+          "views": 15149,
           "retention_pct": 86.4
         },
         "facebook": {
@@ -547,9 +547,9 @@
         },
         {
           "date": "2027-01-01",
-          "new_views": 8152,
-          "cumulative_views": 15139,
-          "total_likes": 2839,
+          "new_views": 8162,
+          "cumulative_views": 15149,
+          "total_likes": 2842,
           "video_count": 13
         }
       ],
@@ -643,10 +643,10 @@
           "verse": "Isaías 41:10",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 2717,
+          "views": 2718,
           "likes": 639,
           "comments": 66,
-          "engagement_rate": 25.95,
+          "engagement_rate": 25.94,
           "platforms_published": {
             "youtube": true,
             "facebook": false,
@@ -664,9 +664,9 @@
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
           "views": 2138,
-          "likes": 443,
+          "likes": 444,
           "comments": 95,
-          "engagement_rate": 25.16,
+          "engagement_rate": 25.21,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -703,10 +703,10 @@
           "verse": "Isaías 43:19",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 2925,
-          "likes": 542,
+          "views": 2931,
+          "likes": 543,
           "comments": 82,
-          "engagement_rate": 21.33,
+          "engagement_rate": 21.32,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -723,10 +723,10 @@
           "verse": "Lamentaciones 3:22-23",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 640,
+          "views": 641,
           "likes": 106,
           "comments": 11,
-          "engagement_rate": 18.28,
+          "engagement_rate": 18.25,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -783,10 +783,10 @@
           "verse": "Números 6:24-26",
           "format": "mensaje_de_dios",
           "date": "2027-01-01",
-          "views": 1454,
-          "likes": 130,
+          "views": 1456,
+          "likes": 131,
           "comments": 57,
-          "engagement_rate": 12.86,
+          "engagement_rate": 12.91,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
