@@ -1,6 +1,33 @@
 {
-  "updated_at": "2027-01-01 13:13 CET",
+  "updated_at": "2027-01-01 14:06 CET",
   "recent_replies": [
+    {
+      "platform": "youtube",
+      "video_id": "YA9EdVw1hRw",
+      "video_title": "¡La PROMESA de DIOS para tu 2027! 🙏✨ #biblia #fe #shorts",
+      "author": "@TatianadelCarmenUrrutiamedina",
+      "comment_text": "Amén amén men amén amén",
+      "reply_text": "Amén, Tatiana. Que Dios guíe cada decisión que tomes hoy. ¿Hay alguna historia de la Biblia sobre la que quieras aprender más? 🙏",
+      "replied_at": "2027-01-01 14:06"
+    },
+    {
+      "platform": "youtube",
+      "video_id": "kdebs9tKExs",
+      "video_title": "¡TU PROMESA para este 2027! 🙏✨ #biblia #fe #shorts",
+      "author": "@DayanaTonta",
+      "comment_text": "Amen.    Jesus",
+      "reply_text": "Amén, Dayana. Que Dios bendiga tu camino y te llene de paz. ¿Qué otra historia de la Biblia te gustaría ver pronto? 🙏",
+      "replied_at": "2027-01-01 14:05"
+    },
+    {
+      "platform": "youtube",
+      "video_id": "J6Wq3GyHSb4",
+      "video_title": "¡La PROMESA de DIOS para este FIN DE AÑO! 🙏✨ #biblia #fe #shorts",
+      "author": "@DayanaTonta",
+      "comment_text": "Amen.  Jesus",
+      "reply_text": "Amén, Dayana. Que el Señor te bendiga mucho. ¿Hay alguna historia bíblica que te gustaría que analicemos en el canal pronto? 🙏",
+      "replied_at": "2027-01-01 14:05"
+    },
     {
       "platform": "youtube",
       "video_id": "J6Wq3GyHSb4",
@@ -333,33 +360,6 @@
       "comment_text": "Te pedo padre mío que esté 2027 sea de prosperidad y salud para toda mi familia amén 🙏 dios ❤️",
       "reply_text": "Amén, que Dios bendiga mucho a tu familia con salud y bienestar en este nuevo año. ¿Desde qué país nos miras? 🙏",
       "replied_at": "2027-01-01 03:00"
-    },
-    {
-      "platform": "youtube",
-      "video_id": "kdebs9tKExs",
-      "video_title": "¡TU PROMESA para este 2027! 🙏✨ #biblia #fe #shorts",
-      "author": "@josereyes-dr9zy",
-      "comment_text": "Amen.midios❤❤❤❤",
-      "reply_text": "Amén, José. Qué lindo leerte. ¿Desde qué país nos acompañas en este camino de fe? ❤️",
-      "replied_at": "2027-01-01 03:00"
-    },
-    {
-      "platform": "youtube",
-      "video_id": "kdebs9tKExs",
-      "video_title": "¡TU PROMESA para este 2027! 🙏✨ #biblia #fe #shorts",
-      "author": "@97souls3",
-      "comment_text": "Amén!! ❤",
-      "reply_text": "Amén, que Dios guíe cada paso tuyo en este año tan especial ❤️ ¿Desde qué país nos miras?",
-      "replied_at": "2027-01-01 03:00"
-    },
-    {
-      "platform": "youtube",
-      "video_id": "kdebs9tKExs",
-      "video_title": "¡TU PROMESA para este 2027! 🙏✨ #biblia #fe #shorts",
-      "author": "@Jonathan-h6o7n",
-      "comment_text": "Amén jesús",
-      "reply_text": "Amén, Jonathan. Que Dios guíe cada paso tuyo este año. ¿Desde qué país nos acompañas hoy? 🙏",
-      "replied_at": "2027-01-01 03:00"
     }
   ],
   "channels": [
@@ -450,8 +450,8 @@
       "platforms": {
         "youtube": {
           "connected": true,
-          "subscribers": 542,
-          "views": 12773,
+          "subscribers": 545,
+          "views": 12837,
           "retention_pct": 42.6
         },
         "facebook": {
@@ -497,10 +497,10 @@
         },
         {
           "date": "2027-01-01",
-          "new_views": 5786,
-          "cumulative_views": 12773,
-          "total_likes": 2403,
-          "video_count": 11
+          "new_views": 5850,
+          "cumulative_views": 12837,
+          "total_likes": 2419,
+          "video_count": 12
         }
       ],
       "videos": [
@@ -593,10 +593,10 @@
           "verse": "Isaías 41:10",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 2625,
-          "likes": 605,
+          "views": 2634,
+          "likes": 609,
           "comments": 62,
-          "engagement_rate": 25.41,
+          "engagement_rate": 25.47,
           "platforms_published": {
             "youtube": true,
             "facebook": false,
@@ -613,10 +613,10 @@
           "verse": "Jeremías 29:11",
           "format": "mensaje_de_dios",
           "date": "2026-12-30",
-          "views": 2077,
-          "likes": 421,
+          "views": 2084,
+          "likes": 422,
           "comments": 93,
-          "engagement_rate": 24.75,
+          "engagement_rate": 24.71,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -633,10 +633,10 @@
           "verse": "Salmo 65:11",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 1533,
-          "likes": 304,
-          "comments": 49,
-          "engagement_rate": 23.03,
+          "views": 1539,
+          "likes": 307,
+          "comments": 51,
+          "engagement_rate": 23.26,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -653,10 +653,10 @@
           "verse": "Isaías 43:19",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 2447,
-          "likes": 379,
-          "comments": 59,
-          "engagement_rate": 17.9,
+          "views": 2486,
+          "likes": 386,
+          "comments": 61,
+          "engagement_rate": 17.98,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -693,10 +693,10 @@
           "verse": "Filipenses 3:13-14",
           "format": "mensaje_de_dios",
           "date": "2026-12-31",
-          "views": 310,
-          "likes": 34,
+          "views": 312,
+          "likes": 35,
           "comments": 5,
-          "engagement_rate": 12.58,
+          "engagement_rate": 12.82,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
@@ -713,10 +713,30 @@
           "verse": "Isaías 43:19",
           "format": "mensaje_de_dios",
           "date": "2027-01-01",
-          "views": 1141,
+          "views": 1142,
           "likes": 142,
-          "comments": 13,
-          "engagement_rate": 13.58,
+          "comments": 15,
+          "engagement_rate": 13.75,
+          "platforms_published": {
+            "youtube": true,
+            "facebook": true,
+            "instagram": true,
+            "tiktok": false
+          }
+        },
+        {
+          "id": "2027-01-01_1301_bendicion_primer_dia_2027",
+          "video_id": "1J8l4YzTU6o",
+          "fb_video_id": "1922160338942019",
+          "slot": "14:00",
+          "title": "¡LA PROMESA QUE ABRE TU 2027! 😱🙏 #biblia #fe #shorts",
+          "verse": "Números 6:24-26",
+          "format": "mensaje_de_dios",
+          "date": "2027-01-01",
+          "views": 0,
+          "likes": 0,
+          "comments": 1,
+          "engagement_rate": 0.0,
           "platforms_published": {
             "youtube": true,
             "facebook": true,
